@@ -167,7 +167,7 @@ def make_payload(pack):
     files.update({"icon.png": icon, f"{resource}/pack.png": icon, f"{data}/pack.png": icon})
     for title in ["minecraft", "minceraft"]:
         files[f"{resource}/assets/minecraft/textures/gui/title/{title}.png"] = (pack.root / "assets/brand/title.png").read_bytes()
-    files[f"{resource}/assets/minecraft/textures/gui/title/edition.png"] = (pack.root / "assets/brand/subtitle.png").read_bytes()
+    files[f"{resource}/assets/minecraft/textures/gui/title/edition.png"] = (pack.root / "assets/brand/edition.png").read_bytes()
     files[f"{resource}/pack.mcmeta"] = json_bytes({"pack": {
         "pack_format": meta["resource_pack_format"], "description": f"{name} · Make it run."}})
     files[f"{resource}/assets/minecraft/texts/splashes.txt"] = (

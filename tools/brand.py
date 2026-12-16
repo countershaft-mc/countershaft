@@ -77,15 +77,19 @@ def main():
         body = tile + belt() + f'<g transform="translate(300 68)">{letters}</g>'
         (BRAND / f"lockup-{appearance}.svg").write_text(svg(body, width + 308, 256))
     letters, width = wordmark(PAPER)
-    scale = 1024 / (width + 308)
-    title = (f'<g transform="translate(0 {(256 - 256 * scale) / 2:.2f}) scale({scale:.6f})">'
-             + tile + belt() + f'<g transform="translate(300 68)" stroke="{INK}" '
-             'stroke-width="12" paint-order="stroke">' + letters + '</g></g>')
+    # Minecraft 1.21.1 samples only 44/64 texture rows: 176 of this 256px export.
+    scale = min(1024 / (width + 308), 168 / 256)
+    offset_x = (1024 - (width + 308) * scale) / 2
+    subtitle, subtitle_width = wordmark(AMBER, "CREATE AUTOMATION")
+    subtitle_scale = width * .68 / subtitle_width
+    title = (f'<g transform="translate({offset_x:.2f} 4) scale({scale:.6f})">'
+             + tile + belt() + f'<g transform="translate(300 32)" stroke="{INK}" '
+             'stroke-width="12" paint-order="stroke">' + letters + '</g>'
+             f'<g transform="translate(300 168) scale({subtitle_scale:.6f})" stroke="{INK}" '
+             'stroke-width="12" paint-order="stroke">' + subtitle + '</g></g>')
     (BRAND / "title.svg").write_text(svg(title, 1024, 256))
-    subtitle, width = wordmark(PAPER, "CREATE AUTOMATION")
-    (BRAND / "subtitle.svg").write_text(svg(
-        f'<g transform="translate({(512 - width * .5) / 2:.2f} 0) scale(.5)" '
-        f'stroke="{INK}" stroke-width="12" paint-order="stroke">{subtitle}</g>', 512, 64))
+    # Both lines live in one title texture. Suppress the separately positioned edition overlay.
+    (BRAND / "edition.svg").write_text(svg("", 512, 64))
     for number, (name, mark) in enumerate([("belt", belt()), ("transfer", transfer()), ("coupling", coupling())], 1):
         (ROOT / f"design/{number:02}-{name}.svg").write_text(svg(tile + mark))
     for size in [32, 64, 128, 256, 512, 1024]:
@@ -93,7 +97,7 @@ def main():
                         str(BRAND / "icon.svg"), "-o", str(BRAND / f"icon-{size}.png")], check=True)
     subprocess.run(["rsvg-convert", "--background-color", PAPER, str(BRAND / "lockup-light.svg"),
                     "-o", str(BRAND / "lockup.png")], check=True)
-    for name in ["title", "subtitle"]:
+    for name in ["title", "edition"]:
         subprocess.run(["rsvg-convert", str(BRAND / f"{name}.svg"),
                         "-o", str(BRAND / f"{name}.png")], check=True)
 
