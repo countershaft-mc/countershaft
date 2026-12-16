@@ -1,0 +1,115 @@
+{
+  "pack": "Countershaft",
+  "version": "0.1.0",
+  "verified_at_utc": "2026-12-16T22:55:08+00:00",
+  "tested_source_commit": "305f2974003acf164244fc2a16819833bf85986c",
+  "archive": {
+    "filename": "countershaft-0.1.0.mrpack",
+    "sha512": "bbae42246ec54f986cd9ac657efbd16a9b325432d7820f3fd68d68606f93e3e0dd0d2dcfcc442763220330ace9ddfe740a638e38e63782f2bc0cf22e93141791",
+    "bytes": 855416,
+    "entries": 480,
+    "pinned_mod_files": 88
+  },
+  "tooling": {
+    "unit_tests_passed": 18,
+    "clean_source_build_matches": true,
+    "actionlint_passed": true,
+    "main_repeat_changed_paths": 0,
+    "post_play_repeat_changed_paths": 0,
+    "post_play_settings_files_preserved": 224,
+    "system_python_version_guard_passed": true
+  },
+  "fresh_world": {
+    "passed": true,
+    "checks": {
+      "installed_archive_matches_build": true,
+      "world_entered": true,
+      "dh_renderer_initialized": true,
+      "single_mod_loading_worker": true,
+      "no_error_or_fatal_log_entries": true,
+      "no_renderer_shutdown": true,
+      "no_c2me_sampler_fallback": true,
+      "all_locked_mods_verified": true,
+      "exact_mod_set": true,
+      "dh_mac_render_fix": true,
+      "distant_terrain_generated": true,
+      "one_field_guide": true,
+      "guide_pages_match_source": true,
+      "replacement_recipe_unlocked": true,
+      "global_data_pack_enabled": true
+    },
+    "lod_sections": 27663,
+    "guide": {
+      "books": 1,
+      "pages": 6
+    },
+    "errors": [],
+    "archive_sha512": "bbae42246ec54f986cd9ac657efbd16a9b325432d7820f3fd68d68606f93e3e0dd0d2dcfcc442763220330ace9ddfe740a638e38e63782f2bc0cf22e93141791"
+  },
+  "saved_world_restart": {
+    "passed": true,
+    "checks": {
+      "installed_archive_matches_build": true,
+      "world_entered": true,
+      "dh_renderer_initialized": true,
+      "single_mod_loading_worker": true,
+      "no_error_or_fatal_log_entries": true,
+      "no_renderer_shutdown": true,
+      "no_c2me_sampler_fallback": true,
+      "all_locked_mods_verified": true,
+      "exact_mod_set": true,
+      "dh_mac_render_fix": true,
+      "distant_terrain_generated": true,
+      "one_field_guide": true,
+      "guide_pages_match_source": true,
+      "replacement_recipe_unlocked": true,
+      "global_data_pack_enabled": true
+    },
+    "lod_sections": 27663,
+    "guide": {
+      "books": 1,
+      "pages": 6
+    },
+    "errors": [],
+    "archive_sha512": "bbae42246ec54f986cd9ac657efbd16a9b325432d7820f3fd68d68606f93e3e0dd0d2dcfcc442763220330ace9ddfe740a638e38e63782f2bc0cf22e93141791"
+  },
+  "main_instance": {
+    "main_marker_matches_archive": true,
+    "all_main_mod_hashes_verified": true,
+    "main_mod_files": 88,
+    "selected_instance": "Countershaft",
+    "downloads_copy_matches": true
+  },
+  "cleanup": {
+    "qa_instance_removed": true,
+    "qa_backup_folders_removed": 5,
+    "previous_instance_archived": true,
+    "previous_save_hashes_match": true,
+    "previous_save_files_preserved": 111,
+    "temporary_display_wake_stopped": true
+  },
+  "review": {
+    "model": "Claude Opus 5.5",
+    "local_report": ".audit/review.md",
+    "resolved": [
+      "Native title bounds and live screenshot",
+      "Committed build matches installed archive",
+      "Final-build repeat-install evidence",
+      "Routine installs preserve local mod settings",
+      "Clear Python requirement and truncated-download retry",
+      "QA and display-helper cleanup"
+    ],
+    "scope_decision": "A fresh Countershaft instance replaces the old test instance; the user explicitly waived world compatibility."
+  },
+  "scope": [
+    "Actual singleplayer launch, generated fresh-world entry, DH rendering and LOD data, guide delivery, save and restart.",
+    "The native title was inspected in the running game. Detailed screenshots and logs remain local and ignored.",
+    "Prism graphical import and the Create New World screen were not automated.",
+    "Dedicated servers, shader combinations, and hosted publishing were not tested."
+  ],
+  "publication": {
+    "remote_configured": false,
+    "publishing_enabled": false,
+    "license_review_required_before_public_distribution": true
+  }
+}

@@ -50,4 +50,6 @@ python3 -m unittest discover -s tests -v
 
 `pack.toml` defines the pack identity, game versions, and release settings. `mods.lock.json` pins each mod. `pack/` contains the game configuration and data. See [maintenance](docs/MAINTAINING.md), [pack notes](docs/PACK-NOTES.md), and the [brand sources](docs/BRAND.md).
 
+The [verification record](docs/verification.json) records the tested source commit, archive checksum, installation checks, and live fresh-world/restart results. Detailed game logs and screenshots stay local in the ignored `verification/` folder.
+
 GitHub Actions can test and build the archive after the repository is hosted. The release workflow defaults to an artifact build. Publication requires explicit configuration and a manual run; it is disabled in this repository. Nothing needs to be published to use the local installer.
