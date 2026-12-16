@@ -16,4 +16,6 @@ Use `icon.svg` for the launcher tile, `mark.svg` for a single-color mark on a li
 
 The SVGs and PNGs are checked in; normal pack builds need no graphics tools. To redraw/export them, install `fonttools` in a Python virtual environment and install `rsvg-convert`, then run `python tools/brand.py`. The Barlow source font and its SIL Open Font License are included in `assets/brand/font/`.
 
+The native title texture contains both text lines. Minecraft 1.21.1 displays only the top 44 of its 64 logical texture rows, so all artwork fits in the top 176 rows of the 1024×256 export. A transparent edition texture suppresses the game's separately positioned subtitle. Check the result in a running game after changing this layout.
+
 Font source: [Google Fonts / Barlow Semi Condensed](https://github.com/google/fonts/tree/main/ofl/barlowsemicondensed). The mark and layouts are original work for this private pack.

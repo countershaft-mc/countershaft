@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+pack/config/** -whitespace
+licenses/** -whitespace
+assets/brand/font/OFL.txt -whitespace

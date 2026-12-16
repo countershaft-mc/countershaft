@@ -1,5 +1,6 @@
 import copy
 import hashlib
+from http.client import IncompleteRead
 import io
 import json
 import os
@@ -9,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -45,9 +46,9 @@ class Fixture(unittest.TestCase):
         (self.reuse / "fixture.jar").write_bytes(self.jar)
         build(self.pack)
 
-    def install(self):
+    def install(self, reset=False):
         with patch.object(prism, "require_stopped"):
-            return prism.install(self.pack, self.prism, reuse_mods=self.reuse, progress=lambda value: None)
+            return prism.install(self.pack, self.prism, reuse_mods=self.reuse, progress=lambda value: None, reset_config=reset)
 
 
 class BuildTests(Fixture):
@@ -130,7 +131,7 @@ class InstallTests(Fixture):
         super().setUp()
         self.tiny_pack()
 
-    def test_install_reapplies_preset_preserves_personal_files_and_then_is_a_noop(self):
+    def test_install_preserves_preferences_and_personal_files_and_then_is_a_noop(self):
         first = self.install()
         instance = Path(first["instance"])
         game = instance / "minecraft"
@@ -140,6 +141,12 @@ class InstallTests(Fixture):
         (game / "screenshots/photo.png").write_bytes(b"personal screenshot")
         (game / "mods/extra.jar").write_bytes(b"an unpinned extra mod")
         (game / "config/local-change.toml").write_text("local_change = true\n")
+        terrain = game / "config/terralith.json"
+        local_terrain = json.loads(terrain.read_text())
+        local_terrain["modules"]["skylands"] = True
+        terrain.write_bytes(json_bytes(local_terrain))
+        options = game / "options.txt"
+        options.write_text(options.read_text().replace("renderDistance:12", "renderDistance:20"))
         with (game / "options.txt").open("a") as output:
             output.write("key_key.forward:key.keyboard.up\nfov:0.4\n")
         second = self.install()
@@ -148,12 +155,54 @@ class InstallTests(Fixture):
         self.assertEqual([path.name for path in (game / "mods").iterdir()], ["fixture.jar"])
         self.assertIn("key_key.forward:key.keyboard.up", (game / "options.txt").read_text())
         self.assertIn("fov:0.4", (game / "options.txt").read_text())
+        self.assertIn("renderDistance:20", options.read_text())
+        self.assertTrue(json.loads(terrain.read_text())["modules"]["skylands"])
+        self.assertTrue((game / "config/local-change.toml").is_file())
         backup = Path(second["backup"]) / "instances/Countershaft/minecraft"
         self.assertEqual((backup / "mods/extra.jar").read_bytes(), b"an unpinned extra mod")
-        self.assertTrue((backup / "config/local-change.toml").is_file())
         third = self.install()
         self.assertEqual(third["changed_paths"], 0)
         self.assertIsNone(third["backup"])
+
+    def test_changed_presets_apply_once_and_reset_restores_all_settings(self):
+        result = self.install()
+        game = Path(result["instance"]) / "minecraft"
+        local = game / "config/my-mod-preferences.json"
+        local.write_text('{"preference": true}\n')
+        options = game / "options.txt"
+        options.write_text(options.read_text().replace("renderDistance:12", "renderDistance:20"))
+        source = self.root / "pack/config/terralith.json"
+        changed = json.loads(source.read_text())
+        changed["modules"]["intro_message"] = False
+        source.write_bytes(json_bytes(changed))
+        removed = self.root / "pack/config/MouseTweaks.cfg"
+        removed.unlink()
+        build(self.pack)
+        updated = self.install()
+        self.assertEqual(json.loads((game / "config/terralith.json").read_text()), changed)
+        self.assertTrue(local.is_file())
+        self.assertFalse((game / "config/MouseTweaks.cfg").exists())
+        self.assertIn("renderDistance:20", options.read_text())
+        self.assertTrue((Path(updated["backup"]) / "instances/Countershaft/minecraft/config/MouseTweaks.cfg").is_file())
+        reset = self.install(reset=True)
+        self.assertFalse(local.exists())
+        self.assertIn("renderDistance:12", options.read_text())
+        self.assertTrue((Path(reset["backup"]) / "instances/Countershaft/minecraft/config/my-mod-preferences.json").is_file())
+        self.assertEqual(self.install()["changed_paths"], 0)
+
+    def test_truncated_download_retries_and_verifies_the_replacement(self):
+        cache = self.root / ".cache/mods"
+        cache.mkdir(parents=True)
+        broken = io.BytesIO()
+        broken.geturl = lambda: "https://cdn.modrinth.com/fixture.jar"
+        broken.read = Mock(side_effect=IncompleteRead(b"partial", 20))
+        complete = io.BytesIO(self.jar)
+        complete.geturl = lambda: "https://cdn.modrinth.com/fixture.jar"
+        with patch.object(prism, "urlopen", side_effect=[broken, complete]) as request:
+            path, status = prism.fetch_mod(self.pack.mods[0], cache, [])
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(status, "downloaded")
+        self.assertTrue(prism.valid_mod(path, self.pack.mods[0]))
 
     def test_unknown_instance_and_symlink_targets_are_rejected(self):
         target = self.prism / "instances/Countershaft"
@@ -237,6 +286,18 @@ class InstallTests(Fixture):
 
 
 class ProcessTests(unittest.TestCase):
+    def test_linux_flatpak_location_is_detected_and_ambiguity_is_reported(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            flatpak = home / ".var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher"
+            (flatpak / "instances").mkdir(parents=True)
+            with patch.object(prism.sys, "platform", "linux"), patch.object(Path, "home", return_value=home), \
+                    patch.dict(os.environ, {"XDG_DATA_HOME": str(home / ".local/share")}):
+                self.assertEqual(prism.default_prism_dir(), flatpak)
+                (home / ".local/share/PrismLauncher/instances").mkdir(parents=True)
+                with self.assertRaisesRegex(PackError, "--prism-dir"):
+                    prism.default_prism_dir()
+
     def test_running_launcher_is_rejected_without_reading_process_arguments(self):
         process = subprocess.CompletedProcess([], 0, "123 /Applications/Prism Launcher.app/Contents/MacOS/prismlauncher\n", "")
         with patch.object(prism.subprocess, "run", return_value=process) as run:

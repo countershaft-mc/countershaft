@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
+from http.client import IncompleteRead
 import json
 import os
 from pathlib import Path
@@ -24,7 +25,12 @@ from packlib import PackError, atomic_write, json_bytes, safe_path, verify_archi
 def default_prism_dir():
     if sys.platform == "darwin":
         return Path.home() / "Library/Application Support/PrismLauncher"
-    return Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "PrismLauncher"
+    candidates = [Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "PrismLauncher",
+                  Path.home() / ".var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher"]
+    installed = [path for path in candidates if (path / "instances").is_dir()]
+    if len(installed) > 1:
+        raise PackError("Both standard and Flatpak Prism installations exist. Select one with --prism-dir.")
+    return installed[0] if installed else candidates[0]
 
 
 def validate_instance_name(name):
@@ -128,7 +134,7 @@ def fetch_mod(mod, cache, reuse):
                 raise PackError(f"Checksum or size mismatch: {mod['filename']}")
             os.replace(temporary, destination)
             return destination, "downloaded"
-        except (URLError, TimeoutError, ConnectionError) as error:
+        except (URLError, TimeoutError, ConnectionError, IncompleteRead) as error:
             if attempt == 2:
                 raise PackError(f"Cannot download {mod['filename']}: {error}") from error
         finally:
@@ -136,7 +142,7 @@ def fetch_mod(mod, cache, reuse):
     raise PackError(f"Cannot download {mod['filename']}")
 
 
-def merge_options(current, defaults):
+def merge_options(current, defaults, previous=None):
     old = dict(line.split(":", 1) for line in current.splitlines() if ":" in line)
     new = dict(line.split(":", 1) for line in defaults.splitlines() if ":" in line)
     try:
@@ -147,6 +153,9 @@ def merge_options(current, defaults):
     except (ValueError, TypeError) as error:
         raise PackError(f"Cannot read the existing resource-pack selection: {error}") from error
     new["resourcePacks"] = json.dumps(list(dict.fromkeys([*packs, *wanted])), separators=(",", ":"))
+    if previous is not None:
+        new = {key: value for key, value in new.items()
+               if key == "resourcePacks" or key not in old or previous.get(key) != value}
     # Keep all other controls, audio, accessibility, and display preferences.
     old.update(new)
     return "".join(f"{key}:{value}\n" for key, value in old.items())
@@ -165,13 +174,14 @@ def preserve_dh_identity(current, preset):
 
 
 def java_path(prism, explicit, major):
+    explicit = explicit.expanduser() if explicit else None
     candidates = [explicit] if explicit else sorted((prism / "java").glob("*/bin/java"))
     for candidate in candidates:
         if not candidate or not candidate.is_file():
             continue
         result = subprocess.run([str(candidate), "-version"], capture_output=True, text=True, timeout=15)
         if result.returncode == 0 and re.search(rf'version "{major}(?:\.|\")', result.stderr + result.stdout):
-            return candidate.resolve()
+            return candidate.absolute()
     if explicit:
         raise PackError(f"The supplied executable is not a working Java {major} installation.")
     return None
@@ -212,6 +222,38 @@ def same_path(left, right):
         b = {p.relative_to(right): p for p in right.rglob("*") if p.is_file()}
         return a.keys() == b.keys() and all(a[key].read_bytes() == b[key].read_bytes() for key in a)
     return False
+
+
+def prepare_configs(current, preset, previous, reset):
+    hashes = {path.relative_to(preset).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+              for path in sorted(preset.rglob("*")) if path.is_file()}
+    if current.is_dir() and not reset:
+        removed = previous.keys() - hashes.keys()
+        for path in current.rglob("*"):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(current).as_posix()
+            if relative in removed:
+                continue
+            if relative not in hashes or previous.get(relative) == hashes[relative]:
+                destination = preset / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, destination)
+    return hashes
+
+
+def component_manifest(current, components):
+    if current.is_file():
+        try:
+            old = json.loads(current.read_text())
+            existing = {item["uid"]: item for item in old["components"]}
+        except (KeyError, TypeError, ValueError) as error:
+            raise PackError("Prism's component manifest is invalid. Inspect mmc-pack.json before installing.") from error
+        if (old.get("formatVersion") == 1 and len(old["components"]) == len(components)
+                and set(existing) == {item["uid"] for item in components}
+                and all(existing[item["uid"]].get("version") == item["version"] for item in components)):
+            return current.read_bytes()
+    return json_bytes({"formatVersion": 1, "components": components})
 
 
 def remove(path):
@@ -278,7 +320,7 @@ def apply_transaction(prism, stage, paths, slug, instance):
     return backup, len(operations)
 
 
-def install(pack, prism, instance=None, reuse_mods=None, java=None, progress=print):
+def install(pack, prism, instance=None, reuse_mods=None, java=None, progress=print, reset_config=False):
     prism = prism.expanduser().resolve()
     instance = instance or pack.meta["name"]
     validate_instance_name(instance)
@@ -294,6 +336,14 @@ def install(pack, prism, instance=None, reuse_mods=None, java=None, progress=pri
         current = prism / target
         if current.exists() and not (current / ".countershaft.json").is_file():
             raise PackError(f"{instance} is not owned by this installer. Choose a new --instance name.")
+        installed = json.loads((current / ".countershaft.json").read_text()) if current.exists() else {}
+        if not isinstance(installed, dict):
+            raise PackError("The installation marker is not valid. Inspect .countershaft.json before continuing.")
+        previous_configs = installed.get("config_hashes", {})
+        if not isinstance(previous_configs, dict):
+            raise PackError("The installed config inventory is not valid. Inspect .countershaft.json before continuing.")
+        if installed.get("option_defaults") is not None and not isinstance(installed["option_defaults"], dict):
+            raise PackError("The installed options inventory is not valid. Inspect .countershaft.json before continuing.")
         cache = pack.root / ".cache/mods"
         cache.mkdir(parents=True, exist_ok=True)
         reuse = [current / "minecraft/mods"]
@@ -319,9 +369,12 @@ def install(pack, prism, instance=None, reuse_mods=None, java=None, progress=pri
                     if number % 16 == 0 or number == len(pack.mods):
                         progress(f"Verified {number}/{len(pack.mods)} mod files.")
             old_game = current / "minecraft"
+            config_hashes = prepare_configs(old_game / "config", game / "config", previous_configs, reset_config)
+            option_defaults = dict(line.split(":", 1) for line in (game / "options.txt").read_text().splitlines() if ":" in line)
             if (old_game / "options.txt").exists():
                 (game / "options.txt").write_text(merge_options(
-                    (old_game / "options.txt").read_text(), (game / "options.txt").read_text()))
+                    (old_game / "options.txt").read_text(), (game / "options.txt").read_text(),
+                    None if reset_config else installed.get("option_defaults")))
             dh = Path("config/DistantHorizons.toml")
             if (old_game / dh).is_file():
                 (game / dh).write_text(preserve_dh_identity(
@@ -332,11 +385,12 @@ def install(pack, prism, instance=None, reuse_mods=None, java=None, progress=pri
             components = [{"uid": "org.lwjgl3", "version": "3.3.3", "dependencyOnly": True},
                           {"uid": "net.minecraft", "version": pack.meta["minecraft"], "important": True},
                           {"uid": "net.neoforged", "version": pack.meta["neoforge"]}]
-            (stage / target / "mmc-pack.json").write_bytes(json_bytes({"formatVersion": 1, "components": components}))
+            (stage / target / "mmc-pack.json").write_bytes(component_manifest(current / "mmc-pack.json", components))
             with pack.archive.open("rb") as source:
                 archive_hash = hashlib.file_digest(source, "sha512").hexdigest()
             marker = {"name": pack.meta["name"], "version": pack.meta["version"],
-                      "archive_sha512": archive_hash, "mods": len(pack.mods)}
+                      "archive_sha512": archive_hash, "mods": len(pack.mods),
+                      "config_hashes": config_hashes, "option_defaults": option_defaults}
             (stage / target / ".countershaft.json").write_bytes(json_bytes(marker))
             icon = stage / "icons" / f"{slug}.png"
             icon.parent.mkdir()
@@ -349,7 +403,8 @@ def install(pack, prism, instance=None, reuse_mods=None, java=None, progress=pri
             owned.append(f"icons/{slug}.png")
             require_stopped(prism)
             backup, changed = apply_transaction(prism, stage, owned, slug, instance)
-            result = {**marker, **statuses, "instance": str(current), "changed_paths": changed,
+            result = {"name": marker["name"], "version": marker["version"], "archive_sha512": archive_hash,
+                      "mods": len(pack.mods), **statuses, "instance": str(current), "changed_paths": changed,
                       "backup": str(backup) if backup else None}
             atomic_write(pack.root / ".audit/last-install.json", json_bytes(result))
             return result

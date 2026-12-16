@@ -21,6 +21,7 @@ def main():
     setup.add_argument("--instance", help="Prism instance folder to create or update (default: pack name).")
     setup.add_argument("--reuse-mods", type=Path, help="Verify and reuse JARs in this directory before downloading.")
     setup.add_argument("--java", type=Path, help="Use this Java executable locally; never included in the archive.")
+    setup.add_argument("--reset-config", action="store_true", help="Restore all mod settings and listed game options to the pack preset.")
     args = parser.parse_args()
     try:
         pack = load_pack()
@@ -34,7 +35,7 @@ def main():
             if args.command == "install":
                 from prism import default_prism_dir, install
                 report = install(pack, args.prism_dir or default_prism_dir(), args.instance,
-                                 args.reuse_mods, args.java)
+                                 args.reuse_mods, args.java, reset_config=args.reset_config)
         print(json.dumps(report, indent=2))
         if args.command == "build":
             print(f"Built dist/{pack.filename}")

@@ -18,7 +18,9 @@ Close Minecraft and Prism, then run these commands from this repository:
 
 This builds the pack, verifies or downloads its exact mods, and creates or updates **Countershaft** in Prism. Open Prism and launch that instance. The installer sets a 6 GiB memory limit and uses a bundled Java 21 runtime when available.
 
-The installer owns the instance's mod list, configuration preset, and Countershaft resource/data packs. Installing reapplies them. Replaced files go to Prism's `backups/countershaft/` folder. Saves, screenshots, maps, other resource packs, and personal controls remain in place. Pack versions can change world generation and mod content; world compatibility is not a release requirement.
+The installer applies the exact mod list and Countershaft resources. It keeps your mod preferences and game options when the corresponding pack preset has not changed. A changed preset replaces that configuration file; replaced files go to Prism's `backups/countershaft/` folder. Saves, screenshots, maps, other resource packs, and personal controls remain in place. Pack versions can change world generation and mod content; world compatibility is not a release requirement.
+
+To restore the complete settings preset, use `./countershaft install --reset-config`.
 
 For a different launcher location or reusable mod downloads:
 
@@ -26,6 +28,8 @@ For a different launcher location or reusable mod downloads:
 ./countershaft install --prism-dir "/path/to/PrismLauncher"
 ./countershaft install --reuse-mods "/path/to/existing/minecraft/mods"
 ```
+
+The installer detects standard and Flatpak Prism locations on Linux. If both exist, select one with `--prism-dir`.
 
 ## Build an importable pack
 
