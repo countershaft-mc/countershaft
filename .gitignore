@@ -1,0 +1,11 @@
+/.cache/
+/dist/
+/.audit/
+/verification/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.jar
+*.mrpack

@@ -1,0 +1,57 @@
+name: Prepare or publish a release
+
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: Build an artifact, create a draft GitHub release, or upload an unlisted Modrinth version
+        type: choice
+        options:
+          - artifact-only
+          - github-draft
+          - modrinth
+        default: artifact-only
+        required: true
+      confirmation:
+        description: For publication, enter the exact current slug-version from pack.toml
+        type: string
+        default: ""
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: countershaft-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    needs: build
+    if: inputs.destination != 'artifact-only' && vars.COUNTERSHAFT_ENABLE_PUBLISHING == 'true'
+    runs-on: ubuntu-latest
+    environment: publishing
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: countershaft-pack-${{ github.sha }}
+          path: dist/
+      - name: Verify and send the explicitly selected release
+        env:
+          RELEASE_DESTINATION: ${{ inputs.destination }}
+          RELEASE_CONFIRMATION: ${{ inputs.confirmation }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: python3 tools/publish.py --target "$RELEASE_DESTINATION" --confirm "$RELEASE_CONFIRMATION" --publish

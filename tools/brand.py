@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Export the vector identity and design studies. Requires fonttools and rsvg-convert."""
+
+from pathlib import Path
+import math
+import subprocess
+
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parents[1]
+BRAND = ROOT / "assets/brand"
+INK = "#191c20"
+PAPER = "#f0e9df"
+AMBER = "#ed9b45"
+
+
+def svg(body, width=256, height=256):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+            f'width="{width}" height="{height}"><title>Countershaft</title>{body}</svg>\n')
+
+
+def belt(color=AMBER, hub=PAPER):
+    # Unequal pulleys make the mark a drive system rather than a chain link.
+    first, second = (83, 176, 34), (159, 90, 48)
+    angle = math.atan2(second[1] - first[1], second[0] - first[0])
+    spread = math.acos((first[2] - second[2]) / math.dist(first[:2], second[:2]))
+    def point(circle, direction):
+        return f"{circle[0] + circle[2] * math.cos(direction):.1f} {circle[1] + circle[2] * math.sin(direction):.1f}"
+    a, b = point(first, angle - spread), point(second, angle - spread)
+    c, d = point(second, angle + spread), point(first, angle + spread)
+    return (f'<path d="M{a} {b} A48 48 0 1 1 {c} L{d} A34 34 0 0 1 {a}Z" '
+            f'fill="none" stroke="{color}" stroke-width="14" stroke-linejoin="round"/>'
+            f'<g fill="none" stroke="{hub}">'
+            '<circle cx="83" cy="176" r="12" stroke-width="8"/>'
+            '<circle cx="159" cy="90" r="24" stroke-width="10"/></g>')
+
+
+def transfer():
+    return (f'<path fill="{AMBER}" d="M196 48H88L44 92v72l44 44h108v-40h-92l-20-20v-40l20-20h92Z"/>'
+            f'<path fill="{PAPER}" d="M128 112h84v32h-84Z"/>'
+            f'<circle fill="{INK}" cx="180" cy="128" r="7"/>')
+
+
+def coupling():
+    return (f'<path d="M190 74a78 78 0 1 0 0 108" fill="none" stroke="{AMBER}" '
+            'stroke-width="32" stroke-linecap="square"/>'
+            f'<path fill="{PAPER}" d="M112 112h108v32H112Z"/>'
+            f'<circle cx="128" cy="128" r="23" fill="{PAPER}"/>'
+            f'<circle cx="128" cy="128" r="9" fill="{INK}"/>')
+
+
+def wordmark(color, text="COUNTERSHAFT"):
+    font = TTFont(BRAND / "font/BarlowSemiCondensed-Bold.ttf")
+    glyphs = font.getGlyphSet()
+    cmap = font.getBestCmap()
+    advance = 0
+    paths = []
+    for letter in text:
+        glyph_name = cmap[ord(letter)]
+        pen = SVGPathPen(glyphs)
+        glyphs[glyph_name].draw(pen)
+        paths.append(f'<path transform="translate({advance} 0)" d="{pen.getCommands()}"/>')
+        advance += font["hmtx"][glyph_name][0] + 18
+    return f'<g fill="{color}" transform="translate(0 112) scale(.16 -.16)">' + ''.join(paths) + '</g>', round(advance * .16)
+
+
+def main():
+    BRAND.mkdir(parents=True, exist_ok=True)
+    tile = f'<rect width="256" height="256" rx="48" fill="{INK}"/>'
+    (BRAND / "icon.svg").write_text(svg(tile + belt()))
+    (BRAND / "mark.svg").write_text(svg(belt(INK, INK)))
+    (BRAND / "mark-light.svg").write_text(svg(belt()))
+    for appearance, color in [("dark", PAPER), ("light", INK)]:
+        letters, width = wordmark(color)
+        (BRAND / f"wordmark-{appearance}.svg").write_text(svg(letters, width, 120))
+        body = tile + belt() + f'<g transform="translate(300 68)">{letters}</g>'
+        (BRAND / f"lockup-{appearance}.svg").write_text(svg(body, width + 308, 256))
+    letters, width = wordmark(PAPER)
+    scale = 1024 / (width + 308)
+    title = (f'<g transform="translate(0 {(256 - 256 * scale) / 2:.2f}) scale({scale:.6f})">'
+             + tile + belt() + f'<g transform="translate(300 68)" stroke="{INK}" '
+             'stroke-width="12" paint-order="stroke">' + letters + '</g></g>')
+    (BRAND / "title.svg").write_text(svg(title, 1024, 256))
+    subtitle, width = wordmark(PAPER, "CREATE AUTOMATION")
+    (BRAND / "subtitle.svg").write_text(svg(
+        f'<g transform="translate({(512 - width * .5) / 2:.2f} 0) scale(.5)" '
+        f'stroke="{INK}" stroke-width="12" paint-order="stroke">{subtitle}</g>', 512, 64))
+    for number, (name, mark) in enumerate([("belt", belt()), ("transfer", transfer()), ("coupling", coupling())], 1):
+        (ROOT / f"design/{number:02}-{name}.svg").write_text(svg(tile + mark))
+    for size in [32, 64, 128, 256, 512, 1024]:
+        subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(size),
+                        str(BRAND / "icon.svg"), "-o", str(BRAND / f"icon-{size}.png")], check=True)
+    subprocess.run(["rsvg-convert", "--background-color", PAPER, str(BRAND / "lockup-light.svg"),
+                    "-o", str(BRAND / "lockup.png")], check=True)
+    for name in ["title", "subtitle"]:
+        subprocess.run(["rsvg-convert", str(BRAND / f"{name}.svg"),
+                        "-o", str(BRAND / f"{name}.png")], check=True)
+
+
+if __name__ == "__main__":
+    main()

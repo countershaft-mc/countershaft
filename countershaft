@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+COUNTERSHAFT_PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec python3 "$COUNTERSHAFT_PROJECT_DIR/tools/pack.py" "$@"

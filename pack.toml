@@ -1,0 +1,15 @@
+name = "Countershaft"
+slug = "countershaft"
+version = "0.1.0"
+summary = "A focused Create automation pack. Start with a workshop. Build a system."
+minecraft = "1.21.1"
+neoforge = "21.1.268"
+java = 21
+memory_mib = 6144
+data_pack_format = 48
+resource_pack_format = 34
+
+[publishing]
+enabled = false
+modrinth_project = ""
+channel = "alpha"

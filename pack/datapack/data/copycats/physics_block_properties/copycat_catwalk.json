@@ -1,0 +1,7 @@
+{
+  "selector": "#countershaft:catwalks",
+  "properties": {
+    "sable:mass": 0.25,
+    "sable:volume": 0.25
+  }
+}

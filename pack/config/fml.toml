@@ -1,0 +1,2 @@
+# Avoid the known Create/Registrate parallel-construction race.
+maxThreads = 1

@@ -1,0 +1,1466 @@
+{
+  "placard_recipe": true,
+  "conditional_loot_tables": [
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_amber_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_amber_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_aqua_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_aqua_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_beige_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_beige_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_coral_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_coral_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_forest_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_forest_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_ginger_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_ginger_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_indigo_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_indigo_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_maroon_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_maroon_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_mint_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_mint_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_navy_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_navy_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_olive_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_olive_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_rose_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_rose_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_slate_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_slate_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_tan_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_tan_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_teal_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_teal_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "create_connected",
+      "relative": "blocks/dye_depot_verdant_fan_dyeing_catalyst",
+      "missing_item": "create_connected:dye_depot_verdant_fan_dyeing_catalyst"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_dead",
+      "missing_item": "railways:track_biomesoplenty_dead"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_dead_narrow",
+      "missing_item": "railways:track_biomesoplenty_dead_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_dead_wide",
+      "missing_item": "railways:track_biomesoplenty_dead_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_fir",
+      "missing_item": "railways:track_biomesoplenty_fir"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_fir_narrow",
+      "missing_item": "railways:track_biomesoplenty_fir_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_fir_wide",
+      "missing_item": "railways:track_biomesoplenty_fir_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_hellbark",
+      "missing_item": "railways:track_biomesoplenty_hellbark"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_hellbark_narrow",
+      "missing_item": "railways:track_biomesoplenty_hellbark_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_hellbark_wide",
+      "missing_item": "railways:track_biomesoplenty_hellbark_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_jacaranda",
+      "missing_item": "railways:track_biomesoplenty_jacaranda"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_jacaranda_narrow",
+      "missing_item": "railways:track_biomesoplenty_jacaranda_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_jacaranda_wide",
+      "missing_item": "railways:track_biomesoplenty_jacaranda_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_magic",
+      "missing_item": "railways:track_biomesoplenty_magic"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_magic_narrow",
+      "missing_item": "railways:track_biomesoplenty_magic_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_magic_wide",
+      "missing_item": "railways:track_biomesoplenty_magic_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_mahogany",
+      "missing_item": "railways:track_biomesoplenty_mahogany"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_mahogany_narrow",
+      "missing_item": "railways:track_biomesoplenty_mahogany_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_mahogany_wide",
+      "missing_item": "railways:track_biomesoplenty_mahogany_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_palm",
+      "missing_item": "railways:track_biomesoplenty_palm"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_palm_narrow",
+      "missing_item": "railways:track_biomesoplenty_palm_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_palm_wide",
+      "missing_item": "railways:track_biomesoplenty_palm_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_redwood",
+      "missing_item": "railways:track_biomesoplenty_redwood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_redwood_narrow",
+      "missing_item": "railways:track_biomesoplenty_redwood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_redwood_wide",
+      "missing_item": "railways:track_biomesoplenty_redwood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_umbran",
+      "missing_item": "railways:track_biomesoplenty_umbran"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_umbran_narrow",
+      "missing_item": "railways:track_biomesoplenty_umbran_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_umbran_wide",
+      "missing_item": "railways:track_biomesoplenty_umbran_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_willow",
+      "missing_item": "railways:track_biomesoplenty_willow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_willow_narrow",
+      "missing_item": "railways:track_biomesoplenty_willow_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_biomesoplenty_willow_wide",
+      "missing_item": "railways:track_biomesoplenty_willow_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_bluebright",
+      "missing_item": "railways:track_blue_skies_bluebright"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_bluebright_narrow",
+      "missing_item": "railways:track_blue_skies_bluebright_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_bluebright_wide",
+      "missing_item": "railways:track_blue_skies_bluebright_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_dusk",
+      "missing_item": "railways:track_blue_skies_dusk"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_dusk_narrow",
+      "missing_item": "railways:track_blue_skies_dusk_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_dusk_wide",
+      "missing_item": "railways:track_blue_skies_dusk_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_frostbright",
+      "missing_item": "railways:track_blue_skies_frostbright"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_frostbright_narrow",
+      "missing_item": "railways:track_blue_skies_frostbright_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_frostbright_wide",
+      "missing_item": "railways:track_blue_skies_frostbright_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_lunar",
+      "missing_item": "railways:track_blue_skies_lunar"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_lunar_narrow",
+      "missing_item": "railways:track_blue_skies_lunar_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_lunar_wide",
+      "missing_item": "railways:track_blue_skies_lunar_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_maple",
+      "missing_item": "railways:track_blue_skies_maple"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_maple_narrow",
+      "missing_item": "railways:track_blue_skies_maple_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_maple_wide",
+      "missing_item": "railways:track_blue_skies_maple_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_starlit",
+      "missing_item": "railways:track_blue_skies_starlit"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_starlit_narrow",
+      "missing_item": "railways:track_blue_skies_starlit_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_blue_skies_starlit_wide",
+      "missing_item": "railways:track_blue_skies_starlit_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_aspen",
+      "missing_item": "railways:track_byg_aspen"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_aspen_narrow",
+      "missing_item": "railways:track_byg_aspen_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_aspen_wide",
+      "missing_item": "railways:track_byg_aspen_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_baobab",
+      "missing_item": "railways:track_byg_baobab"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_baobab_narrow",
+      "missing_item": "railways:track_byg_baobab_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_baobab_wide",
+      "missing_item": "railways:track_byg_baobab_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_blue_enchanted",
+      "missing_item": "railways:track_byg_blue_enchanted"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_blue_enchanted_narrow",
+      "missing_item": "railways:track_byg_blue_enchanted_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_blue_enchanted_wide",
+      "missing_item": "railways:track_byg_blue_enchanted_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_bulbis",
+      "missing_item": "railways:track_byg_bulbis"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_bulbis_narrow",
+      "missing_item": "railways:track_byg_bulbis_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_bulbis_wide",
+      "missing_item": "railways:track_byg_bulbis_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_cika",
+      "missing_item": "railways:track_byg_cika"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_cika_narrow",
+      "missing_item": "railways:track_byg_cika_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_cika_wide",
+      "missing_item": "railways:track_byg_cika_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_cypress",
+      "missing_item": "railways:track_byg_cypress"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_cypress_narrow",
+      "missing_item": "railways:track_byg_cypress_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_cypress_wide",
+      "missing_item": "railways:track_byg_cypress_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_ebony",
+      "missing_item": "railways:track_byg_ebony"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_ebony_narrow",
+      "missing_item": "railways:track_byg_ebony_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_ebony_wide",
+      "missing_item": "railways:track_byg_ebony_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_embur",
+      "missing_item": "railways:track_byg_embur"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_embur_narrow",
+      "missing_item": "railways:track_byg_embur_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_embur_wide",
+      "missing_item": "railways:track_byg_embur_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_ether",
+      "missing_item": "railways:track_byg_ether"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_ether_narrow",
+      "missing_item": "railways:track_byg_ether_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_ether_wide",
+      "missing_item": "railways:track_byg_ether_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_fir",
+      "missing_item": "railways:track_byg_fir"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_fir_narrow",
+      "missing_item": "railways:track_byg_fir_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_fir_wide",
+      "missing_item": "railways:track_byg_fir_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_green_enchanted",
+      "missing_item": "railways:track_byg_green_enchanted"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_green_enchanted_narrow",
+      "missing_item": "railways:track_byg_green_enchanted_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_green_enchanted_wide",
+      "missing_item": "railways:track_byg_green_enchanted_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_holly",
+      "missing_item": "railways:track_byg_holly"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_holly_narrow",
+      "missing_item": "railways:track_byg_holly_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_holly_wide",
+      "missing_item": "railways:track_byg_holly_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_imparius",
+      "missing_item": "railways:track_byg_imparius"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_imparius_narrow",
+      "missing_item": "railways:track_byg_imparius_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_imparius_wide",
+      "missing_item": "railways:track_byg_imparius_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_jacaranda",
+      "missing_item": "railways:track_byg_jacaranda"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_jacaranda_narrow",
+      "missing_item": "railways:track_byg_jacaranda_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_jacaranda_wide",
+      "missing_item": "railways:track_byg_jacaranda_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_lament",
+      "missing_item": "railways:track_byg_lament"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_lament_narrow",
+      "missing_item": "railways:track_byg_lament_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_lament_wide",
+      "missing_item": "railways:track_byg_lament_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_mahogany",
+      "missing_item": "railways:track_byg_mahogany"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_mahogany_narrow",
+      "missing_item": "railways:track_byg_mahogany_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_mahogany_wide",
+      "missing_item": "railways:track_byg_mahogany_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_maple",
+      "missing_item": "railways:track_byg_maple"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_maple_narrow",
+      "missing_item": "railways:track_byg_maple_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_maple_wide",
+      "missing_item": "railways:track_byg_maple_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_nightshade",
+      "missing_item": "railways:track_byg_nightshade"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_nightshade_narrow",
+      "missing_item": "railways:track_byg_nightshade_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_nightshade_wide",
+      "missing_item": "railways:track_byg_nightshade_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_palm",
+      "missing_item": "railways:track_byg_palm"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_palm_narrow",
+      "missing_item": "railways:track_byg_palm_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_palm_wide",
+      "missing_item": "railways:track_byg_palm_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_pine",
+      "missing_item": "railways:track_byg_pine"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_pine_narrow",
+      "missing_item": "railways:track_byg_pine_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_pine_wide",
+      "missing_item": "railways:track_byg_pine_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_rainbow_eucalyptus",
+      "missing_item": "railways:track_byg_rainbow_eucalyptus"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_rainbow_eucalyptus_narrow",
+      "missing_item": "railways:track_byg_rainbow_eucalyptus_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_rainbow_eucalyptus_wide",
+      "missing_item": "railways:track_byg_rainbow_eucalyptus_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_redwood",
+      "missing_item": "railways:track_byg_redwood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_redwood_narrow",
+      "missing_item": "railways:track_byg_redwood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_redwood_wide",
+      "missing_item": "railways:track_byg_redwood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_skyris",
+      "missing_item": "railways:track_byg_skyris"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_skyris_narrow",
+      "missing_item": "railways:track_byg_skyris_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_skyris_wide",
+      "missing_item": "railways:track_byg_skyris_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_sythian",
+      "missing_item": "railways:track_byg_sythian"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_sythian_narrow",
+      "missing_item": "railways:track_byg_sythian_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_sythian_wide",
+      "missing_item": "railways:track_byg_sythian_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_white_mangrove",
+      "missing_item": "railways:track_byg_white_mangrove"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_white_mangrove_narrow",
+      "missing_item": "railways:track_byg_white_mangrove_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_white_mangrove_wide",
+      "missing_item": "railways:track_byg_white_mangrove_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_willow",
+      "missing_item": "railways:track_byg_willow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_willow_narrow",
+      "missing_item": "railways:track_byg_willow_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_willow_wide",
+      "missing_item": "railways:track_byg_willow_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_witch_hazel",
+      "missing_item": "railways:track_byg_witch_hazel"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_witch_hazel_narrow",
+      "missing_item": "railways:track_byg_witch_hazel_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_witch_hazel_wide",
+      "missing_item": "railways:track_byg_witch_hazel_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_zelkova",
+      "missing_item": "railways:track_byg_zelkova"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_zelkova_narrow",
+      "missing_item": "railways:track_byg_zelkova_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_byg_zelkova_wide",
+      "missing_item": "railways:track_byg_zelkova_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_rose",
+      "missing_item": "railways:track_create_dd_rose"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_rose_narrow",
+      "missing_item": "railways:track_create_dd_rose_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_rose_wide",
+      "missing_item": "railways:track_create_dd_rose_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_rubber",
+      "missing_item": "railways:track_create_dd_rubber"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_rubber_narrow",
+      "missing_item": "railways:track_create_dd_rubber_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_rubber_wide",
+      "missing_item": "railways:track_create_dd_rubber_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_smoked",
+      "missing_item": "railways:track_create_dd_smoked"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_smoked_narrow",
+      "missing_item": "railways:track_create_dd_smoked_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_smoked_wide",
+      "missing_item": "railways:track_create_dd_smoked_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_spirit",
+      "missing_item": "railways:track_create_dd_spirit"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_spirit_narrow",
+      "missing_item": "railways:track_create_dd_spirit_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_create_dd_spirit_wide",
+      "missing_item": "railways:track_create_dd_spirit_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_hexcasting_edified",
+      "missing_item": "railways:track_hexcasting_edified"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_hexcasting_edified_narrow",
+      "missing_item": "railways:track_hexcasting_edified_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_hexcasting_edified_wide",
+      "missing_item": "railways:track_hexcasting_edified_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_aspen",
+      "missing_item": "railways:track_natures_spirit_aspen"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_aspen_narrow",
+      "missing_item": "railways:track_natures_spirit_aspen_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_aspen_wide",
+      "missing_item": "railways:track_natures_spirit_aspen_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_cypress",
+      "missing_item": "railways:track_natures_spirit_cypress"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_cypress_narrow",
+      "missing_item": "railways:track_natures_spirit_cypress_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_cypress_wide",
+      "missing_item": "railways:track_natures_spirit_cypress_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_fir",
+      "missing_item": "railways:track_natures_spirit_fir"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_fir_narrow",
+      "missing_item": "railways:track_natures_spirit_fir_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_fir_wide",
+      "missing_item": "railways:track_natures_spirit_fir_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_ghaf",
+      "missing_item": "railways:track_natures_spirit_ghaf"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_ghaf_narrow",
+      "missing_item": "railways:track_natures_spirit_ghaf_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_ghaf_wide",
+      "missing_item": "railways:track_natures_spirit_ghaf_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_joshua",
+      "missing_item": "railways:track_natures_spirit_joshua"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_joshua_narrow",
+      "missing_item": "railways:track_natures_spirit_joshua_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_joshua_wide",
+      "missing_item": "railways:track_natures_spirit_joshua_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_maple",
+      "missing_item": "railways:track_natures_spirit_maple"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_maple_narrow",
+      "missing_item": "railways:track_natures_spirit_maple_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_maple_wide",
+      "missing_item": "railways:track_natures_spirit_maple_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_olive",
+      "missing_item": "railways:track_natures_spirit_olive"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_olive_narrow",
+      "missing_item": "railways:track_natures_spirit_olive_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_olive_wide",
+      "missing_item": "railways:track_natures_spirit_olive_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_palo_verde",
+      "missing_item": "railways:track_natures_spirit_palo_verde"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_palo_verde_narrow",
+      "missing_item": "railways:track_natures_spirit_palo_verde_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_palo_verde_wide",
+      "missing_item": "railways:track_natures_spirit_palo_verde_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_redwood",
+      "missing_item": "railways:track_natures_spirit_redwood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_redwood_narrow",
+      "missing_item": "railways:track_natures_spirit_redwood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_redwood_wide",
+      "missing_item": "railways:track_natures_spirit_redwood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_sugi",
+      "missing_item": "railways:track_natures_spirit_sugi"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_sugi_narrow",
+      "missing_item": "railways:track_natures_spirit_sugi_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_sugi_wide",
+      "missing_item": "railways:track_natures_spirit_sugi_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_willow",
+      "missing_item": "railways:track_natures_spirit_willow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_willow_narrow",
+      "missing_item": "railways:track_natures_spirit_willow_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_willow_wide",
+      "missing_item": "railways:track_natures_spirit_willow_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_wisteria",
+      "missing_item": "railways:track_natures_spirit_wisteria"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_wisteria_narrow",
+      "missing_item": "railways:track_natures_spirit_wisteria_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_natures_spirit_wisteria_wide",
+      "missing_item": "railways:track_natures_spirit_wisteria_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_ancient",
+      "missing_item": "railways:track_quark_ancient"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_ancient_narrow",
+      "missing_item": "railways:track_quark_ancient_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_ancient_wide",
+      "missing_item": "railways:track_quark_ancient_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_azalea",
+      "missing_item": "railways:track_quark_azalea"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_azalea_narrow",
+      "missing_item": "railways:track_quark_azalea_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_azalea_wide",
+      "missing_item": "railways:track_quark_azalea_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_blossom",
+      "missing_item": "railways:track_quark_blossom"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_blossom_narrow",
+      "missing_item": "railways:track_quark_blossom_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_quark_blossom_wide",
+      "missing_item": "railways:track_quark_blossom_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_acacia",
+      "missing_item": "railways:track_tfc_acacia"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_acacia_narrow",
+      "missing_item": "railways:track_tfc_acacia_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_acacia_wide",
+      "missing_item": "railways:track_tfc_acacia_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_ash",
+      "missing_item": "railways:track_tfc_ash"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_ash_narrow",
+      "missing_item": "railways:track_tfc_ash_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_ash_wide",
+      "missing_item": "railways:track_tfc_ash_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_aspen",
+      "missing_item": "railways:track_tfc_aspen"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_aspen_narrow",
+      "missing_item": "railways:track_tfc_aspen_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_aspen_wide",
+      "missing_item": "railways:track_tfc_aspen_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_birch",
+      "missing_item": "railways:track_tfc_birch"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_birch_narrow",
+      "missing_item": "railways:track_tfc_birch_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_birch_wide",
+      "missing_item": "railways:track_tfc_birch_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_blackwood",
+      "missing_item": "railways:track_tfc_blackwood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_blackwood_narrow",
+      "missing_item": "railways:track_tfc_blackwood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_blackwood_wide",
+      "missing_item": "railways:track_tfc_blackwood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_chestnut",
+      "missing_item": "railways:track_tfc_chestnut"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_chestnut_narrow",
+      "missing_item": "railways:track_tfc_chestnut_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_chestnut_wide",
+      "missing_item": "railways:track_tfc_chestnut_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_douglas_fir",
+      "missing_item": "railways:track_tfc_douglas_fir"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_douglas_fir_narrow",
+      "missing_item": "railways:track_tfc_douglas_fir_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_douglas_fir_wide",
+      "missing_item": "railways:track_tfc_douglas_fir_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_hickory",
+      "missing_item": "railways:track_tfc_hickory"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_hickory_narrow",
+      "missing_item": "railways:track_tfc_hickory_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_hickory_wide",
+      "missing_item": "railways:track_tfc_hickory_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_kapok",
+      "missing_item": "railways:track_tfc_kapok"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_kapok_narrow",
+      "missing_item": "railways:track_tfc_kapok_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_kapok_wide",
+      "missing_item": "railways:track_tfc_kapok_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_mangrove",
+      "missing_item": "railways:track_tfc_mangrove"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_mangrove_narrow",
+      "missing_item": "railways:track_tfc_mangrove_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_mangrove_wide",
+      "missing_item": "railways:track_tfc_mangrove_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_maple",
+      "missing_item": "railways:track_tfc_maple"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_maple_narrow",
+      "missing_item": "railways:track_tfc_maple_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_maple_wide",
+      "missing_item": "railways:track_tfc_maple_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_oak",
+      "missing_item": "railways:track_tfc_oak"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_oak_narrow",
+      "missing_item": "railways:track_tfc_oak_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_oak_wide",
+      "missing_item": "railways:track_tfc_oak_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_palm",
+      "missing_item": "railways:track_tfc_palm"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_palm_narrow",
+      "missing_item": "railways:track_tfc_palm_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_palm_wide",
+      "missing_item": "railways:track_tfc_palm_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_pine",
+      "missing_item": "railways:track_tfc_pine"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_pine_narrow",
+      "missing_item": "railways:track_tfc_pine_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_pine_wide",
+      "missing_item": "railways:track_tfc_pine_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_rosewood",
+      "missing_item": "railways:track_tfc_rosewood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_rosewood_narrow",
+      "missing_item": "railways:track_tfc_rosewood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_rosewood_wide",
+      "missing_item": "railways:track_tfc_rosewood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_sequoia",
+      "missing_item": "railways:track_tfc_sequoia"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_sequoia_narrow",
+      "missing_item": "railways:track_tfc_sequoia_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_sequoia_wide",
+      "missing_item": "railways:track_tfc_sequoia_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_spruce",
+      "missing_item": "railways:track_tfc_spruce"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_spruce_narrow",
+      "missing_item": "railways:track_tfc_spruce_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_spruce_wide",
+      "missing_item": "railways:track_tfc_spruce_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_sycamore",
+      "missing_item": "railways:track_tfc_sycamore"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_sycamore_narrow",
+      "missing_item": "railways:track_tfc_sycamore_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_sycamore_wide",
+      "missing_item": "railways:track_tfc_sycamore_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_white_cedar",
+      "missing_item": "railways:track_tfc_white_cedar"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_white_cedar_narrow",
+      "missing_item": "railways:track_tfc_white_cedar_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_white_cedar_wide",
+      "missing_item": "railways:track_tfc_white_cedar_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_willow",
+      "missing_item": "railways:track_tfc_willow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_willow_narrow",
+      "missing_item": "railways:track_tfc_willow_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_tfc_willow_wide",
+      "missing_item": "railways:track_tfc_willow_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_canopy",
+      "missing_item": "railways:track_twilightforest_canopy"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_canopy_narrow",
+      "missing_item": "railways:track_twilightforest_canopy_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_canopy_wide",
+      "missing_item": "railways:track_twilightforest_canopy_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_darkwood",
+      "missing_item": "railways:track_twilightforest_darkwood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_darkwood_narrow",
+      "missing_item": "railways:track_twilightforest_darkwood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_darkwood_wide",
+      "missing_item": "railways:track_twilightforest_darkwood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_mangrove",
+      "missing_item": "railways:track_twilightforest_mangrove"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_mangrove_narrow",
+      "missing_item": "railways:track_twilightforest_mangrove_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_mangrove_wide",
+      "missing_item": "railways:track_twilightforest_mangrove_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_minewood",
+      "missing_item": "railways:track_twilightforest_minewood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_minewood_narrow",
+      "missing_item": "railways:track_twilightforest_minewood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_minewood_wide",
+      "missing_item": "railways:track_twilightforest_minewood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_sortingwood",
+      "missing_item": "railways:track_twilightforest_sortingwood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_sortingwood_narrow",
+      "missing_item": "railways:track_twilightforest_sortingwood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_sortingwood_wide",
+      "missing_item": "railways:track_twilightforest_sortingwood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_timewood",
+      "missing_item": "railways:track_twilightforest_timewood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_timewood_narrow",
+      "missing_item": "railways:track_twilightforest_timewood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_timewood_wide",
+      "missing_item": "railways:track_twilightforest_timewood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_transwood",
+      "missing_item": "railways:track_twilightforest_transwood"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_transwood_narrow",
+      "missing_item": "railways:track_twilightforest_transwood_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_transwood_wide",
+      "missing_item": "railways:track_twilightforest_transwood_wide"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_twilight_oak",
+      "missing_item": "railways:track_twilightforest_twilight_oak"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_twilight_oak_narrow",
+      "missing_item": "railways:track_twilightforest_twilight_oak_narrow"
+    },
+    {
+      "namespace": "railways",
+      "relative": "blocks/track_twilightforest_twilight_oak_wide",
+      "missing_item": "railways:track_twilightforest_twilight_oak_wide"
+    }
+  ],
+  "catwalk_physics_selector": "#countershaft:catwalks"
+}

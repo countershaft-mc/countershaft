@@ -1,0 +1,5 @@
+ts	phase	decision	why	evidence	result
+2026-12-16T21:17:33Z	identity	Named the pack Countershaft and centered its identity on mechanical automation	The user wants automation to lead and permits a fresh design without compatibility requirements	pack.toml; pack/guide.json; design/explorations.html	three visual directions prepared
+2026-12-16T21:30:17Z	tooling	Added a pure offline build and a staged Prism installer with rollback	Builds must use reviewed source and local installs must apply a complete pinned preset	tools/packlib.py; tools/prism.py; tests/test_pack.py	13 behavior tests pass
+2026-12-16T21:30:17Z	locking	Verified the new lock resolver against the actual 88 installed JARs	Future mod edits need a repeatable route back to official downloads and dependency checks	.audit/resolved-lock.json; tools/lock_mods.py	same files and dependency sets; API dependency order differs
+2026-12-16T21:30:17Z	publishing	Added artifact CI and a manual release workflow with publication disabled	The user wants future distribution tooling without publishing this private pack	.github/workflows/; pack.toml; tools/publish.py	actionlint passes; dry run sends no upload
