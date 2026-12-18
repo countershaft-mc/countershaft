@@ -1,0 +1,25 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:brass_ingot"
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.5
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.5
+    }
+  ],
+  "heat_requirement": "heated",
+  "type": "create:mixing"
+}

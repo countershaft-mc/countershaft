@@ -1,0 +1,24 @@
+{
+  "key": {
+    "n": {
+      "item": "create:andesite_alloy"
+    },
+    "p": {
+      "tag": "c:plates/andesite_alloy"
+    },
+    "t": {
+      "item": "minecraft:torch"
+    }
+  },
+  "pattern": [
+    "n",
+    "t",
+    "p"
+  ],
+  "result": {
+    "id": "createdeco:blue_andesite_lamp",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

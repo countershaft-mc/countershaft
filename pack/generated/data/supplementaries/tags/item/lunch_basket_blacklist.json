@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:splash_potion",
+    "minecraft:lingering_potion"
+  ]
+}

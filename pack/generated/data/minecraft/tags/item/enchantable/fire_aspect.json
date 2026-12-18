@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "create_ironworks:gold_paxel",
+    "create_ironworks:brass_paxel",
+    "create_ironworks:netherite_paxel",
+    "create_ironworks:brass_sword",
+    "farmersdelight:netherite_knife",
+    "minecraft:mace"
+  ]
+}

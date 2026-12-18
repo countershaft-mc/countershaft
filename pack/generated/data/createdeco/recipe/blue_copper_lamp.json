@@ -1,0 +1,24 @@
+{
+  "key": {
+    "n": {
+      "tag": "c:nuggets/copper"
+    },
+    "p": {
+      "tag": "c:plates/copper"
+    },
+    "t": {
+      "item": "minecraft:torch"
+    }
+  },
+  "pattern": [
+    "n",
+    "t",
+    "p"
+  ],
+  "result": {
+    "id": "createdeco:blue_copper_lamp",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

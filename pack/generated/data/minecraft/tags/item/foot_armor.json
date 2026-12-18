@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:golden_boots",
+    "minecraft:netherite_boots",
+    "create:netherite_diving_boots",
+    "create_ironworks:sturdy_armor_boots",
+    "create_ironworks:brass_armor_boots",
+    "create_ironworks:rose_quartz_armor_boots"
+  ]
+}

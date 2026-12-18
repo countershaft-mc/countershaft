@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:golden_leggings",
+    "minecraft:netherite_leggings",
+    "create_ironworks:brass_armor_leggings",
+    "create_ironworks:rose_quartz_armor_leggings",
+    "create_ironworks:sturdy_armor_leggings"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "railways:track_crimson",
+    "railways:track_warped",
+    "railways:track_ender",
+    "railways:track_crimson_wide",
+    "railways:track_ender_wide",
+    "railways:track_warped_wide",
+    "railways:track_crimson_narrow",
+    "railways:track_ender_narrow",
+    "railways:track_warped_narrow"
+  ]
+}

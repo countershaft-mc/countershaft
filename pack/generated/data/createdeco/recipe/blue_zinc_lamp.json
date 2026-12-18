@@ -1,0 +1,24 @@
+{
+  "key": {
+    "n": {
+      "tag": "c:nuggets/zinc"
+    },
+    "p": {
+      "tag": "c:plates/zinc"
+    },
+    "t": {
+      "item": "minecraft:torch"
+    }
+  },
+  "pattern": [
+    "n",
+    "t",
+    "p"
+  ],
+  "result": {
+    "id": "createdeco:blue_zinc_lamp",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

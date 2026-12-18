@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "railways:remote_lens",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "tag": "c:plates/brass"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

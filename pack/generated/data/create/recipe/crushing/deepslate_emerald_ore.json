@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_emerald_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:emerald",
+      "count": 2
+    },
+    {
+      "id": "minecraft:emerald",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 450,
+  "type": "create:crushing"
+}

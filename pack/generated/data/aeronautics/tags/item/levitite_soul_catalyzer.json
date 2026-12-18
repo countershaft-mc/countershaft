@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:campfire",
+    "minecraft:torch"
+  ],
+  "remove": [
+    "minecraft:soul_torch",
+    "minecraft:soul_campfire"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:nether_brick_fence",
+    "minecraft:crimson_fence",
+    "minecraft:warped_fence"
+  ]
+}

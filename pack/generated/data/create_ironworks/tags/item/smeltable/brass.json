@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "create_ironworks:brass_pickaxe",
+    "create_ironworks:brass_armor_chestplate",
+    "create_ironworks:brass_armor_leggings",
+    "create_ironworks:brass_axe",
+    "create_ironworks:brass_hoe",
+    "create_ironworks:brass_paxel",
+    "create_ironworks:brass_hammer",
+    "create_ironworks:brass_armor_boots",
+    "create_ironworks:brass_armor_helmet",
+    "create_ironworks:brass_sword",
+    "create_ironworks:brass_shovel"
+  ]
+}

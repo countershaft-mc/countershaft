@@ -1,0 +1,28 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "create_ironworks:coal_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:steel_nugget"
+    },
+    {
+      "id": "create_ironworks:steel_nugget",
+      "chance": 0.13
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.07
+    }
+  ],
+  "heat_requirement": "superheated",
+  "type": "create:mixing"
+}

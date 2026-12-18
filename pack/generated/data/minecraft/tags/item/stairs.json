@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:crimson_stairs",
+    "minecraft:warped_stairs",
+    "minecraft:nether_brick_stairs",
+    "minecraft:purpur_stairs",
+    "minecraft:prismarine_brick_stairs",
+    "minecraft:prismarine_stairs",
+    "minecraft:dark_prismarine_stairs",
+    "minecraft:end_stone_brick_stairs",
+    "minecraft:red_nether_brick_stairs"
+  ]
+}

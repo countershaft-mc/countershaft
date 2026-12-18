@@ -1,0 +1,25 @@
+{
+  "ingredients": [
+    {
+      "item": "create:copper_nugget"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:brass_nugget"
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.2
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.2
+    }
+  ],
+  "heat_requirement": "heated",
+  "type": "create:mixing"
+}

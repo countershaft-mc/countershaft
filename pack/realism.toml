@@ -1,0 +1,240 @@
+# Countershaft realism rules.
+#
+# `./countershaft realism` reads these rules, a runtime dump of the loaded game, and the
+# locked mod JARs, then regenerates pack/generated/. Edit the rules, never the output.
+# Patterns are Python regular expressions matched against complete namespaced IDs.
+
+[items]
+# Removed from recipes, loot, trades, creative tabs, JEI and inventories.
+ban = [
+  # Other dimensions and their materials
+  "minecraft:netherrack", "minecraft:nether_bricks", "minecraft:nether_brick", "minecraft:red_nether_bricks",
+  "minecraft:soul_sand", "minecraft:soul_soil", "minecraft:soul_torch", "minecraft:soul_lantern",
+  "minecraft:soul_campfire", "minecraft:glowstone", "minecraft:glowstone_dust", "minecraft:shroomlight",
+  "minecraft:nether_wart", "minecraft:nether_wart_block", "minecraft:nether_sprouts", "minecraft:weeping_vines",
+  "minecraft:twisting_vines", "minecraft:ancient_debris", "minecraft:nether_gold_ore", "minecraft:nether_quartz_ore",
+  "minecraft:gilded_blackstone", "minecraft:crying_obsidian", "minecraft:respawn_anchor", "minecraft:lodestone",
+  "minecraft:magma_cream", "minecraft:blaze_rod", "minecraft:blaze_powder", "minecraft:ghast_tear",
+  "minecraft:end_stone", "minecraft:end_rod", "minecraft:end_crystal", "minecraft:end_portal_frame",
+  "minecraft:chorus_plant", "minecraft:chorus_flower", "minecraft:chorus_fruit", "minecraft:popped_chorus_fruit",
+  "minecraft:dragon_egg", "minecraft:dragon_breath", "minecraft:dragon_head", "minecraft:shulker_shell",
+  "minecraft:ender_pearl", "minecraft:ender_eye", "minecraft:ender_chest", "minecraft:nether_star",
+  "minecraft:beacon", "minecraft:wither_rose",
+  # Magic: enchanting, brewing, experience, undying
+  "minecraft:enchanting_table", "minecraft:enchanted_book", "minecraft:experience_bottle",
+  "minecraft:brewing_stand", "minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion",
+  "minecraft:tipped_arrow", "minecraft:spectral_arrow", "minecraft:fermented_spider_eye",
+  "minecraft:glistering_melon_slice", "minecraft:rabbit_foot", "minecraft:totem_of_undying",
+  "minecraft:enchanted_golden_apple", "minecraft:ominous_bottle", "minecraft:conduit", "minecraft:heart_of_the_sea",
+  "minecraft:turtle_helmet", "minecraft:turtle_scute",
+  # Fantasy creatures and their drops
+  "minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:slime_ball", "minecraft:slime_block",
+  "minecraft:phantom_membrane", "minecraft:glow_ink_sac", "minecraft:glow_item_frame", "minecraft:prismarine_shard",
+  "minecraft:prismarine_crystals", "minecraft:sea_lantern", "minecraft:sniffer_egg", "minecraft:torchflower",
+  "minecraft:torchflower_seeds", "minecraft:pitcher_plant", "minecraft:pitcher_pod",
+  "minecraft:skeleton_skull", "minecraft:wither_skeleton_skull", "minecraft:zombie_head", "minecraft:creeper_head",
+  "minecraft:piglin_head",
+  # Deep dark, trial chambers and other impossible equipment
+  "minecraft:echo_shard", "minecraft:recovery_compass", "minecraft:disc_fragment_5", "minecraft:music_disc_5",
+  "minecraft:music_disc_otherside", "minecraft:music_disc_pigstep", "minecraft:music_disc_creator",
+  "minecraft:music_disc_creator_music_box", "minecraft:music_disc_precipice",
+  "minecraft:trial_key", "minecraft:ominous_trial_key", "minecraft:vault", "minecraft:trial_spawner", "minecraft:spawner",
+  "minecraft:heavy_core", "minecraft:mace", "minecraft:breeze_rod", "minecraft:wind_charge", "minecraft:elytra",
+  "minecraft:trident", "minecraft:warped_fungus_on_a_stick",
+  "minecraft:netherite_upgrade_smithing_template", "minecraft:ward_armor_trim_smithing_template",
+  "minecraft:silence_armor_trim_smithing_template", "minecraft:spire_armor_trim_smithing_template",
+  "minecraft:rib_armor_trim_smithing_template", "minecraft:snout_armor_trim_smithing_template",
+  "minecraft:eye_armor_trim_smithing_template", "minecraft:tide_armor_trim_smithing_template",
+  "minecraft:vex_armor_trim_smithing_template", "minecraft:sentry_armor_trim_smithing_template",
+  "minecraft:flow_armor_trim_smithing_template", "minecraft:bolt_armor_trim_smithing_template",
+  "minecraft:piglin_banner_pattern", "minecraft:flow_banner_pattern", "minecraft:guster_banner_pattern",
+  # Unrealistic metal tools and armor (copper, bronze, iron, steel and diamond remain)
+  "minecraft:golden_sword", "minecraft:golden_pickaxe", "minecraft:golden_axe", "minecraft:golden_shovel",
+  "minecraft:golden_hoe", "minecraft:golden_helmet", "minecraft:golden_chestplate", "minecraft:golden_leggings",
+  "minecraft:golden_boots",
+  # Create: magic heat, experience and soul processing
+  "create:blaze_cake", "create:blaze_cake_base", "create:creative_blaze_cake", "create:experience_nugget",
+  "create:experience_block", "create:haunted_bell", "create:rare_creeper_package",
+  # Add-on content tied to removed materials
+  "aeronautics:end_stone_powder", "aeronautics:levitite", "aeronautics:pearlescent_levitite",
+  "aeronautics:levitite_blend_bucket",
+  "advancedperipherals:end_automata_core", "advancedperipherals:overpowered_end_automata_core",
+  "create_connected:fan_sculking_catalyst", "create_connected:fan_ending_catalyst_dragons_breath",
+  "create_connected:fan_ending_catalyst_dragon_head", "create_connected:fan_withering_catalyst",
+  "create_connected:fan_soul_stripping_catalyst",
+  "create_new_age:incomplete_enchanted_golden_apple", "create_new_age:overcharged_diamond",
+  "create_new_age:overcharged_diamond_wire", "create_new_age:overcharged_diamond_wire_block",
+  "createdeco:decal_creeper", "farmersdelight:nether_salad", "naturalist:endermite",
+  "supplementaries:enderman_head", "supplementaries:spider_head", "supplementaries:sconce_soul",
+  "supplementaries:end_stone_lamp", "supplementaries:plunderer_spawn_egg", "supplementaries:dragon_banner_pattern",
+  "createoreexcavation:netherite_drill", "sophisticatedcore:ender_linker",
+  "sophisticatedbackpacks:alchemy_upgrade", "sophisticatedbackpacks:advanced_alchemy_upgrade",
+  "sophisticatedbackpacks:xp_pump_upgrade", "sophisticatedbackpacks:everlasting_upgrade",
+  "chipped:alchemy_bench", "sophisticatedbackpacks:chipped/alchemy_bench_upgrade",
+  "sophisticatedbackpacks:advanced_mob_catcher_upgrade", "farmersdelight:rotten_tomato", "chipped:alchemy_book",
+  "minecraft:creeper_banner_pattern", "minecraft:skull_banner_pattern", "minecraft:mojang_banner_pattern",
+  "create_new_age:copper_circuit", "create_new_age:blank_circuit",
+]
+ban_patterns = [
+  "^[a-z0-9_]+:.*(netherite|nethersteel).*",
+  "^[a-z0-9_]+:.*(crimson|warped).*",
+  "^[a-z0-9_]+:.*(purpur|end_stone|prismarine|shulker|sculk).*",
+  "^[a-z0-9_]+:.*(nether_brick|red_nether|netherrack|soul_sand|soul_soil|glowstone|shroomlight|magma_cream).*",
+  "^[a-z0-9_]+:.*(blaze_rod|blaze_powder|ender_pearl|ender_eye|wither_skull|dragon_head|chorus).*",
+  "^[a-z0-9_]+:.*(froglight|froglass|infested_).*",
+  "^railways:track_(incomplete_)?ender.*",
+  # Spawn eggs for every creature that no longer exists
+  "^minecraft:(allay|blaze|bogged|breeze|cave_spider|creeper|drowned|elder_guardian|ender_dragon|enderman|endermite|evoker|ghast|giant|glow_squid|guardian|hoglin|husk|illusioner|iron_golem|magma_cube|mooshroom|phantom|piglin|piglin_brute|pillager|ravager|shulker|silverfish|skeleton|skeleton_horse|slime|sniffer|snow_golem|spider|stray|strider|vex|vindicator|warden|witch|wither|wither_skeleton|zoglin|zombie|zombie_horse|zombie_villager|zombified_piglin)_spawn_egg$",
+  # Unrealistic Ironworks equipment
+  "^create_ironworks:(gold|golden|brass|rose_quartz|sturdy)_.*(sword|pickaxe|axe|shovel|hoe|hammer|paxel|helmet|chestplate|leggings|boots)$",
+  # Duplicate or unrealistic TFMG tools; Ironworks supplies the steel line
+  "^tfmg:(steel|aluminum|lead)_(sword|pickaxe|axe|shovel|hoe)$",
+  # Crafts & Additions electricity is replaced by TFMG; New Age keeps only its reactor and heat pipes
+  "^create_new_age:(basic|advanced|reinforced)_(motor|motor_extension|energiser)$",
+  "^create_new_age:(overcharged_.*|.*_wire|.*_wire_block|copper_wire.*|electrical_connector|generator_coil|carbon_brushes|layered_magnet|magnetite_block|fluxuated_magnetite|redstone_magnet|lamp_post|street_light|incomplete_wire)$",
+]
+# Items that match a ban pattern but stay.
+keep = []
+
+[items.substitute]
+# A removed recipe input and its real-world replacement ingredient.
+"minecraft:slime_ball" = { item = "minecraft:honey_bottle" }
+"minecraft:slime_block" = { item = "minecraft:honey_block" }
+"minecraft:glowstone_dust" = { item = "naturalist:glow_goop" }
+"minecraft:glowstone" = { item = "minecraft:redstone_lamp" }
+"minecraft:ender_pearl" = { item = "create:transmitter" }
+"minecraft:ender_eye" = { item = "create:transmitter" }
+"minecraft:blaze_rod" = { item = "tfmg:rebar" }
+"minecraft:blaze_powder" = { item = "tfmg:coal_coke_dust" }
+"minecraft:phantom_membrane" = { item = "tfmg:rubber_sheet" }
+"minecraft:prismarine_crystals" = { tag = "c:glass_blocks" }
+"minecraft:prismarine_shard" = { item = "minecraft:quartz" }
+"minecraft:end_stone" = { item = "minecraft:calcite" }
+"minecraft:chorus_fruit" = { item = "minecraft:apple" }
+"minecraft:popped_chorus_fruit" = { item = "minecraft:quartz" }
+"minecraft:shulker_shell" = { tag = "c:plates/steel" }
+"minecraft:nether_star" = { item = "minecraft:diamond_block" }
+"minecraft:ghast_tear" = { item = "minecraft:quartz" }
+"minecraft:magma_cream" = { item = "minecraft:honey_bottle" }
+"minecraft:netherite_ingot" = { tag = "c:ingots/steel" }
+"minecraft:netherite_scrap" = { tag = "c:ingots/steel" }
+"minecraft:echo_shard" = { item = "minecraft:amethyst_shard" }
+"minecraft:rotten_flesh" = { item = "minecraft:leather" }
+"minecraft:spider_eye" = { item = "minecraft:sweet_berries" }
+"minecraft:soul_sand" = { item = "minecraft:sand" }
+"minecraft:soul_soil" = { item = "minecraft:dirt" }
+"minecraft:nether_bricks" = { item = "minecraft:bricks" }
+"minecraft:nether_brick" = { item = "minecraft:brick" }
+"minecraft:crying_obsidian" = { item = "minecraft:obsidian" }
+"minecraft:heart_of_the_sea" = { item = "minecraft:nautilus_shell" }
+"minecraft:sea_lantern" = { item = "minecraft:redstone_lamp" }
+"minecraft:soul_torch" = { item = "minecraft:torch" }
+"minecraft:soul_lantern" = { item = "minecraft:lantern" }
+"minecraft:soul_campfire" = { item = "minecraft:campfire" }
+"minecraft:glistering_melon_slice" = { item = "minecraft:melon_slice" }
+"minecraft:nether_wart_block" = { item = "minecraft:clay" }
+"minecraft:potion" = { item = "minecraft:honey_bottle" }
+"minecraft:respawn_anchor" = { item = "create:precision_mechanism" }
+"minecraft:netherite_block" = { tag = "c:storage_blocks/steel" }
+"minecraft:netherite_sword" = { item = "create_ironworks:steel_sword" }
+"minecraft:netherite_pickaxe" = { item = "create_ironworks:steel_pickaxe" }
+"minecraft:netherite_axe" = { item = "create_ironworks:steel_axe" }
+"minecraft:netherite_shovel" = { item = "create_ironworks:steel_shovel" }
+"minecraft:netherite_hoe" = { item = "create_ironworks:steel_hoe" }
+"tfmg:steel_sword" = { item = "create_ironworks:steel_sword" }
+"tfmg:steel_pickaxe" = { item = "create_ironworks:steel_pickaxe" }
+"tfmg:steel_axe" = { item = "create_ironworks:steel_axe" }
+"tfmg:steel_shovel" = { item = "create_ironworks:steel_shovel" }
+"tfmg:steel_hoe" = { item = "create_ironworks:steel_hoe" }
+
+[fluids]
+# Recipes that consume or produce these fluids are disabled.
+ban = ["create:potion", "tfmg:molten_nethersteel", "createbigcannons:molten_nethersteel", "aeronautics:levitite_blend"]
+
+[recipes]
+# Hand-written replacements in pack/datapack own these recipe IDs; the generator leaves them alone.
+skip = [
+  "create:crafting/kinetics/empty_blaze_burner",
+  "create_new_age:shaped/heater",
+  "create_new_age:shaped/advanced_solar_heating_plate",
+  "create_new_age:sequenced_assembly/reactor_casing",
+]
+# Recipes removed outright. Steel comes from TFMG's blast and arc furnaces, not quick mixing.
+disable = [
+  "create_ironworks:misc/crafting/gunpowder", "create_ironworks:misc/mixing/mixing_gunpowder",
+  "create_ironworks:materials/alloys/steel_charcoal_from_crushed", "create_ironworks:materials/alloys/steel_charcoal_from_ingots",
+  "create_ironworks:materials/alloys/steel_coal_from_crushed", "create_ironworks:materials/alloys/steel_coal_from_ingots",
+  "createbigcannons:mixing/alloy_steel",
+  # Diamond tools and armor are steel pieces tipped with diamonds (countershaft:diamond_tipping/*).
+  "minecraft:diamond_sword", "minecraft:diamond_pickaxe", "minecraft:diamond_axe", "minecraft:diamond_shovel",
+  "minecraft:diamond_hoe", "minecraft:diamond_helmet", "minecraft:diamond_chestplate", "minecraft:diamond_leggings",
+  "minecraft:diamond_boots",
+]
+
+# Replacements that apply only to matching recipe IDs, ahead of the general substitutes.
+[[recipes.substitute]]
+recipes = "^minecraft:(waxed_)?(exposed_|weathered_|oxidized_)?copper_bulb$"
+item = "minecraft:blaze_rod"
+with = { item = "minecraft:redstone_torch" }
+
+[[recipes.substitute]]
+recipes = "^createoreexcavation:drilling/hardened_diamond$"
+item = "createoreexcavation:netherite_drill"
+with = { item = "createoreexcavation:diamond_drill" }
+
+[[recipes.substitute]]
+recipes = "^create_connected:item_application/smoking_catalyst_from_empty$"
+item = "minecraft:netherrack"
+with = { item = "minecraft:coal_block" }
+
+[[recipes.substitute]]
+recipes = "^supplementaries:grouper$"
+item = "minecraft:prismarine"
+with = { item = "minecraft:stone_bricks" }
+
+[entities]
+ban = [
+  "minecraft:allay", "minecraft:blaze", "minecraft:bogged", "minecraft:breeze", "minecraft:cave_spider",
+  "minecraft:creeper", "minecraft:drowned", "minecraft:elder_guardian", "minecraft:ender_dragon", "minecraft:enderman",
+  "minecraft:endermite", "minecraft:evoker", "minecraft:evoker_fangs", "minecraft:ghast", "minecraft:giant",
+  "minecraft:glow_squid", "minecraft:guardian", "minecraft:hoglin", "minecraft:husk", "minecraft:illusioner",
+  "minecraft:iron_golem", "minecraft:magma_cube", "minecraft:mooshroom", "minecraft:phantom", "minecraft:piglin",
+  "minecraft:piglin_brute", "minecraft:pillager", "minecraft:ravager", "minecraft:shulker", "minecraft:silverfish",
+  "minecraft:skeleton", "minecraft:skeleton_horse", "minecraft:slime", "minecraft:sniffer", "minecraft:snow_golem",
+  "minecraft:spider", "minecraft:stray", "minecraft:strider", "minecraft:vex", "minecraft:vindicator",
+  "minecraft:warden", "minecraft:witch", "minecraft:wither", "minecraft:wither_skeleton", "minecraft:zoglin",
+  "minecraft:zombie", "minecraft:zombie_horse", "minecraft:zombie_villager", "minecraft:zombified_piglin",
+  "minecraft:end_crystal", "minecraft:eye_of_ender", "minecraft:ender_pearl", "minecraft:experience_bottle",
+  "minecraft:trident", "minecraft:wind_charge", "minecraft:breeze_wind_charge", "minecraft:shulker_bullet",
+  "minecraft:wither_skull", "minecraft:dragon_fireball", "minecraft:ominous_item_spawner",
+  "supplementaries:plunderer", "supplementaries:red_merchant",
+]
+
+[structures]
+ban = [
+  "minecraft:ancient_city", "minecraft:bastion_remnant", "minecraft:end_city", "minecraft:fortress",
+  "minecraft:mansion", "minecraft:monument", "minecraft:nether_fossil", "minecraft:pillager_outpost",
+  "minecraft:stronghold", "minecraft:swamp_hut", "minecraft:trial_chambers",
+  "terralith:desert_outpost", "terralith:mage_complex", "terralith:spire", "terralith:witch_hut",
+  "terralith:underground/frosted_dungeon", "terralith:underground/witch_hut",
+  "structory:graveyard", "towns_and_towers:mimic_desert", "towns_and_towers:exclusives/village_piglin",
+]
+ban_patterns = [
+  "^minecraft:ruined_portal.*",
+  "^terralith:mage_tower.*",
+  "^towns_and_towers:(exclusives/)?pillager_outpost.*",
+]
+
+[recipe_types]
+# Every recipe of these types is disabled.
+# A sequenced assembly with a banned step is disabled as well.
+ban = ["create:haunting", "minecraft:brewing", "create_new_age:energising"]
+
+[worldgen]
+# Placed features removed from every biome: spawner rooms and ores that now come from deposits.
+remove_features = [
+  "minecraft:monster_room", "minecraft:monster_room_deep",
+  "minecraft:ore_gold", "minecraft:ore_gold_lower", "minecraft:ore_gold_extra", "minecraft:ore_infested",
+  "create:zinc_ore", "create_ironworks:tin_ore", "create_ironworks:deepslate_tin_ore", "create_ironworks:raw_tin_block",
+  "tfmg:lead_ore", "tfmg:nickel_ore", "tfmg:lithium_ore", "create_new_age:thorium_ore", "create_new_age:magnetite_block",
+]

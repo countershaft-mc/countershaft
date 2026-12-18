@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "create_ironworks:gold_paxel",
+    "create_ironworks:brass_paxel",
+    "create_ironworks:brass_axe",
+    "create_ironworks:netherite_paxel",
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "create_ironworks:netherite_hammer",
+    "create_ironworks:brass_hammer",
+    "create_ironworks:brass_pickaxe",
+    "create_ironworks:gold_hammer",
+    "minecraft:golden_shovel",
+    "minecraft:netherite_shovel",
+    "create_ironworks:brass_shovel",
+    "minecraft:golden_hoe",
+    "minecraft:netherite_hoe",
+    "create_ironworks:brass_hoe",
+    "farmersdelight:netherite_knife"
+  ]
+}

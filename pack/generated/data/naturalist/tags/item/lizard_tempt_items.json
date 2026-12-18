@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sweet_berries"
+  ],
+  "remove": [
+    "minecraft:spider_eye"
+  ]
+}

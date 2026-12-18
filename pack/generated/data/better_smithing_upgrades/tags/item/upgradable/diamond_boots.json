@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "create_ironworks:sturdy_armor_boots",
+    "create_ironworks:brass_armor_boots",
+    "create_ironworks:rose_quartz_armor_boots"
+  ]
+}

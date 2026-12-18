@@ -1,0 +1,28 @@
+{
+  "key": {
+    "a": {
+      "tag": "c:gems/amethyst"
+    },
+    "e": {
+      "item": "create:transmitter"
+    },
+    "r": {
+      "tag": "c:ores/redstone"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "ea ",
+    "rs ",
+    "  s"
+  ],
+  "result": {
+    "id": "createoreexcavation:vein_finder",
+    "count": 1
+  },
+  "group": "create",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

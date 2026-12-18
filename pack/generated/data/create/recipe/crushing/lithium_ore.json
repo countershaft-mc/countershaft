@@ -1,0 +1,21 @@
+{
+  "ingredients": [
+    {
+      "item": "tfmg:lithium_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:crushed_raw_lithium"
+    },
+    {
+      "id": "tfmg:crushed_raw_lithium",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "chance": 0.12
+    }
+  ],
+  "type": "create:crushing"
+}

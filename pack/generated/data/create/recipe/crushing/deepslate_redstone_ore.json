@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_redstone_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 7
+    },
+    {
+      "id": "minecraft:redstone",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 350,
+  "type": "create:crushing"
+}

@@ -1,0 +1,19 @@
+{
+  "key": {
+    "E": {
+      "item": "create:transmitter"
+    },
+    "X": {
+      "item": "storagedrawers:remote_upgrade"
+    }
+  },
+  "pattern": [
+    "EXE"
+  ],
+  "result": {
+    "id": "storagedrawers:remote_group_upgrade",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

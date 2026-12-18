@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ironworks:steel_armor_boots"
+  },
+  "transitional_item": {
+    "id": "create_ironworks:steel_armor_boots"
+  },
+  "loops": 4,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_armor_boots"
+        },
+        {
+          "tag": "c:gems/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_armor_boots"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_armor_boots"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_armor_boots"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond_boots"
+    }
+  ]
+}

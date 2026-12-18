@@ -1,0 +1,16 @@
+{
+  "category": "redstone",
+  "result": {
+    "id": "advancedperipherals:overpowered_husbandry_automata_core",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "advancedperipherals:husbandry_automata_core"
+    },
+    {
+      "item": "minecraft:diamond_block"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

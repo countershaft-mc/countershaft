@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:pitcher_plant",
+    "minecraft:twisting_vines",
+    "minecraft:weeping_vines"
+  ]
+}

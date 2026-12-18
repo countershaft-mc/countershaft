@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_copper",
+      "count": 5
+    },
+    {
+      "id": "create:crushed_raw_copper",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 250,
+  "type": "create:crushing"
+}

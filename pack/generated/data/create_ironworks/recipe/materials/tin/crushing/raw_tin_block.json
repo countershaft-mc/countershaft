@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "item": "create_ironworks:raw_tin_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:crushed_raw_tin",
+      "count": 9
+    }
+  ],
+  "processing_time": 400,
+  "type": "create:crushing"
+}

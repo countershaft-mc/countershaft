@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:wither_rose",
+    "minecraft:torchflower",
+    "minecraft:pitcher_plant",
+    "minecraft:chorus_flower"
+  ]
+}

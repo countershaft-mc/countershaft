@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "item": "create_ironworks:raw_tin"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:crushed_raw_tin"
+    }
+  ],
+  "processing_time": 400,
+  "type": "create:crushing"
+}

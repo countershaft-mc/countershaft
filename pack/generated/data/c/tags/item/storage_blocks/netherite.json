@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:storage_blocks/steel"
+  ],
+  "remove": [
+    "minecraft:netherite_block"
+  ]
+}

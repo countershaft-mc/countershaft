@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#countershaft:has_sulfur",
+  "features": "countershaft:outcrop_sulfur",
+  "step": "local_modifications"
+}

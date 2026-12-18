@@ -1,0 +1,21 @@
+{
+  "key": {
+    "O": {
+      "item": "minecraft:honey_bottle"
+    },
+    "~": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "~~ ",
+    "~O ",
+    "  ~"
+  ],
+  "result": {
+    "id": "minecraft:lead",
+    "count": 2
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

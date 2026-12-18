@@ -1,0 +1,15 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "farmersdelight:tomato_seeds",
+    "count": 1
+  },
+  "ingredients": [
+    [
+      {
+        "item": "farmersdelight:tomato"
+      }
+    ]
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

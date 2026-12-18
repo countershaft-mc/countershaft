@@ -1,0 +1,27 @@
+{
+  "key": {
+    "B": {
+      "item": "sophisticatedbackpacks:upgrade_base"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "E": {
+      "item": "create:transmitter"
+    },
+    "S": {
+      "tag": "c:nether_stars"
+    }
+  },
+  "pattern": [
+    "ESE",
+    "DBD",
+    "EDE"
+  ],
+  "result": {
+    "id": "sophisticatedbackpacks:inception_upgrade",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

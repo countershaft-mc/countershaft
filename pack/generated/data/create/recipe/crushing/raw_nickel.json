@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/nickel"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_nickel"
+    }
+  ],
+  "processing_time": 400,
+  "type": "create:crushing"
+}

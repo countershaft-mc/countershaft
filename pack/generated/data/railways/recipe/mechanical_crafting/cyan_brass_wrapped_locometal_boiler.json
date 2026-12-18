@@ -1,0 +1,27 @@
+{
+  "key": {
+    "#": {
+      "item": "railways:cyan_brass_wrapped_locometal"
+    },
+    "/": {
+      "item": "tfmg:rebar"
+    },
+    "u": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "pattern": [
+    "  #  ",
+    " #u# ",
+    "#///#",
+    " #/# ",
+    "  #  "
+  ],
+  "result": {
+    "id": "railways:cyan_brass_wrapped_locometal_boiler",
+    "count": 4
+  },
+  "category": "misc",
+  "accept_mirrored": true,
+  "type": "create:mechanical_crafting"
+}

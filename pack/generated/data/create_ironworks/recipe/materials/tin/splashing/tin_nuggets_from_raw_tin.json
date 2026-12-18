@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "item": "create_ironworks:crushed_raw_tin"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:tin_nugget",
+      "count": 9
+    }
+  ],
+  "type": "create:splashing"
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:yellow_shulker_box"
+  ]
+}

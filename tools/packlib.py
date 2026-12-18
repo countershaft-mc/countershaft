@@ -145,12 +145,15 @@ def credits(pack):
     return ("\n".join(lines) + "\n").encode()
 
 
-def add_tree(files, source, destination):
+def add_tree(files, source, destination, merge=False):
     for path in sorted(source.rglob("*")):
         if path.is_symlink():
             raise PackError(f"Symlinks cannot be packed: {path.relative_to(source)}")
         if path.is_file():
-            files[f"{destination}/{path.relative_to(source).as_posix()}"] = path.read_bytes()
+            name = f"{destination}/{path.relative_to(source).as_posix()}"
+            if merge and name in files:
+                raise PackError(f"Generated data collides with hand-written data: {name}")
+            files[name] = path.read_bytes()
 
 
 def make_payload(pack):
@@ -161,8 +164,11 @@ def make_payload(pack):
     files = {"modrinth.index.json": json_bytes(make_index(pack))}
     add_tree(files, pack.root / "pack/config", "overrides/config")
     add_tree(files, pack.root / "pack/defaultconfigs", "overrides/defaultconfigs")
+    add_tree(files, pack.root / "pack/kubejs", "overrides/kubejs")
     add_tree(files, pack.root / "pack/datapack", data)
+    add_tree(files, pack.root / "pack/generated", data, merge=True)
     add_tree(files, pack.root / "licenses", f"{data}/licenses")
+    add_tree(files, pack.root / "pack/resourcepack", resource)
     icon = (pack.root / "assets/brand/icon-256.png").read_bytes()
     files.update({"icon.png": icon, f"{resource}/pack.png": icon, f"{data}/pack.png": icon})
     for title in ["minecraft", "minceraft"]:

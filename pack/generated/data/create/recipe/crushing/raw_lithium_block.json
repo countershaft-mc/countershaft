@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "item": "tfmg:raw_lithium_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:crushed_raw_lithium",
+      "count": 9
+    }
+  ],
+  "type": "create:crushing"
+}

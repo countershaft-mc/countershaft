@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "create:haunted_bell",
+    "minecraft:soul_campfire"
+  ]
+}

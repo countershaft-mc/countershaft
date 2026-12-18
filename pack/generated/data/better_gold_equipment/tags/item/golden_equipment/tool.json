@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "create_ironworks:gold_paxel",
+    "create_ironworks:gold_hammer"
+  ]
+}

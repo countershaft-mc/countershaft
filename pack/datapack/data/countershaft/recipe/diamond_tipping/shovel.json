@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ironworks:steel_shovel"
+  },
+  "transitional_item": {
+    "id": "create_ironworks:steel_shovel"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_shovel"
+        },
+        {
+          "tag": "c:gems/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_shovel"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_shovel"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_shovel"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond_shovel"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "countershaft:outcrop_lithium",
+  "step": "local_modifications"
+}

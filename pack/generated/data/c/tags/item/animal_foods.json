@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:spider_eye",
+    "minecraft:pitcher_pod",
+    "minecraft:torchflower_seeds",
+    "minecraft:rabbit_foot",
+    "minecraft:wither_rose",
+    "minecraft:torchflower",
+    "minecraft:pitcher_plant",
+    "minecraft:chorus_flower",
+    "minecraft:slime_ball",
+    "minecraft:crimson_fungus",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:warped_fungus",
+    "minecraft:rotten_flesh"
+  ]
+}

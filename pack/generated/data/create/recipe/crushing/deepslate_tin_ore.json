@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "item": "create_ironworks:deepslate_tin_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:crushed_raw_tin",
+      "count": 7
+    },
+    {
+      "id": "create_ironworks:crushed_raw_tin",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 350,
+  "type": "create:crushing"
+}

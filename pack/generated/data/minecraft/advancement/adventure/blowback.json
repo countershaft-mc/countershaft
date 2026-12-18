@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "removed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "minecraft:adventure/minecraft_trials_edition"
+}

@@ -1,0 +1,16 @@
+{
+  "ingredients": [
+    {
+      "item": "create_connected:empty_fan_catalyst"
+    },
+    {
+      "item": "minecraft:sand"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_connected:fan_haunting_catalyst"
+    }
+  ],
+  "type": "create:item_application"
+}

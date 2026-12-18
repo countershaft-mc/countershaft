@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ironworks:steel_pickaxe"
+  },
+  "transitional_item": {
+    "id": "create_ironworks:steel_pickaxe"
+  },
+  "loops": 3,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_pickaxe"
+        },
+        {
+          "tag": "c:gems/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_pickaxe"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_pickaxe"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_pickaxe"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond_pickaxe"
+    }
+  ]
+}

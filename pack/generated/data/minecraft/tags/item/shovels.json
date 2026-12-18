@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:golden_shovel",
+    "minecraft:netherite_shovel",
+    "create_ironworks:brass_shovel"
+  ]
+}

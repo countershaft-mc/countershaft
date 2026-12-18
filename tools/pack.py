@@ -16,6 +16,10 @@ def main():
     commands.add_parser("check", help="Check the built archive against the current source.")
     lock = commands.add_parser("lock", help="Resolve an installed mod set to pinned official downloads.")
     lock.add_argument("--mods", type=Path, required=True, help="The test instance's enabled-mod directory.")
+    realism = commands.add_parser("realism", help="Regenerate pack/generated from pack/realism.toml.")
+    realism.add_argument("--dump", type=Path, required=True, help="Runtime dump written by the maintainer KubeJS script.")
+    realism.add_argument("--mods", type=Path, required=True, help="Directory with the locked mod JARs.")
+    realism.add_argument("--minecraft-data", type=Path, required=True, help="Minecraft's data JAR (the server '-extra' JAR).")
     setup = commands.add_parser("install", help="Build, download pinned mods, and install in Prism.")
     setup.add_argument("--prism-dir", type=Path, help="Prism data directory; defaults to this user's normal installation.")
     setup.add_argument("--instance", help="Prism instance folder to create or update (default: pack name).")
@@ -28,6 +32,11 @@ def main():
         if args.command == "lock":
             from lock_mods import update_lock
             report = update_lock(pack, args.mods)
+        elif args.command == "realism":
+            from realism import write
+            locked = {mod["filename"] for mod in pack.mods}
+            jars = [args.minecraft_data] + sorted(p for p in args.mods.glob("*.jar") if p.name in locked)
+            report = write(pack.root, args.dump, jars)
         elif args.command == "check":
             report = verify_archive(pack, pack.archive)
         else:

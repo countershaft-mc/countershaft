@@ -1,0 +1,24 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/tin"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:bronze_ingot"
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.5
+    },
+    {
+      "id": "create_ironworks:tin_nugget",
+      "chance": 0.5
+    }
+  ],
+  "type": "create:mixing"
+}

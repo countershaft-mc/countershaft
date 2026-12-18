@@ -1,0 +1,21 @@
+{
+  "key": {
+    "P": {
+      "item": "minecraft:honey_bottle"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    " W ",
+    " P ",
+    " W "
+  ],
+  "result": {
+    "id": "tfmg:unfinished_resistor",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

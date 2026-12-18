@@ -1,0 +1,137 @@
+{
+  "textures": {
+    "coals": "minecraft:block/coal_block",
+    "particle": "minecraft:block/coal_block"
+  },
+  "elements": [
+    {
+      "name": "Coal bed",
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ],
+          "texture": "#coals"
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ],
+          "texture": "#coals"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ],
+          "texture": "#coals"
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ],
+          "texture": "#coals"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#coals"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#coals"
+        }
+      }
+    },
+    {
+      "name": "Embers",
+      "from": [
+        5,
+        6,
+        5
+      ],
+      "to": [
+        11,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            5,
+            11,
+            7
+          ],
+          "texture": "#coals"
+        },
+        "east": {
+          "uv": [
+            5,
+            5,
+            11,
+            7
+          ],
+          "texture": "#coals"
+        },
+        "south": {
+          "uv": [
+            5,
+            5,
+            11,
+            7
+          ],
+          "texture": "#coals"
+        },
+        "west": {
+          "uv": [
+            5,
+            5,
+            11,
+            7
+          ],
+          "texture": "#coals"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#coals"
+        }
+      }
+    }
+  ]
+}

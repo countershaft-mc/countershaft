@@ -1,0 +1,24 @@
+{
+  "key": {
+    "n": {
+      "tag": "c:nuggets/brass"
+    },
+    "p": {
+      "tag": "c:plates/brass"
+    },
+    "t": {
+      "item": "minecraft:torch"
+    }
+  },
+  "pattern": [
+    "n",
+    "t",
+    "p"
+  ],
+  "result": {
+    "id": "createdeco:blue_brass_lamp",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

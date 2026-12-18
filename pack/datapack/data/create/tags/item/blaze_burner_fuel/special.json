@@ -1,0 +1,12 @@
+{
+    "values": [
+        {
+            "id": "tfmg:coal_coke",
+            "required": false
+        },
+        {
+            "id": "tfmg:coal_coke_block",
+            "required": false
+        }
+    ]
+}

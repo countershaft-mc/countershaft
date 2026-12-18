@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "removed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "minecraft:nether/summon_wither"
+}

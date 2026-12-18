@@ -1,0 +1,16 @@
+{
+  "ingredients": [
+    {
+      "item": "create_connected:empty_fan_catalyst"
+    },
+    {
+      "item": "minecraft:coal_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_connected:fan_smoking_catalyst"
+    }
+  ],
+  "type": "create:item_application"
+}

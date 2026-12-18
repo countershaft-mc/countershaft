@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:brick"
+  ],
+  "remove": [
+    "minecraft:nether_brick"
+  ]
+}

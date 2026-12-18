@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "item": "create_ironworks:tin_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:crushed_raw_tin",
+      "count": 5
+    },
+    {
+      "id": "create_ironworks:crushed_raw_tin",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 250,
+  "type": "create:crushing"
+}

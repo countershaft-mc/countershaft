@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "farmersdelight:nether_salad",
+    "create:blaze_cake_base",
+    "create:blaze_cake",
+    "create:creative_blaze_cake",
+    "minecraft:potion",
+    "minecraft:splash_potion",
+    "minecraft:lingering_potion"
+  ]
+}

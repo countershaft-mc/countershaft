@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:golden_chestplate",
+    "minecraft:netherite_chestplate",
+    "create:netherite_backtank",
+    "create_ironworks:brass_armor_chestplate",
+    "create_ironworks:rose_quartz_armor_chestplate",
+    "create_ironworks:sturdy_armor_chestplate"
+  ]
+}

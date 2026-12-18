@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "minecraft:fire_charge",
+    "count": 3
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "tfmg:coal_coke_dust"
+    },
+    [
+      {
+        "item": "minecraft:coal"
+      },
+      {
+        "item": "minecraft:charcoal"
+      }
+    ]
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

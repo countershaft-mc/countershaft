@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ironworks:steel_sword"
+  },
+  "transitional_item": {
+    "id": "create_ironworks:steel_sword"
+  },
+  "loops": 2,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_sword"
+        },
+        {
+          "tag": "c:gems/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_sword"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_sword"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_sword"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond_sword"
+    }
+  ]
+}

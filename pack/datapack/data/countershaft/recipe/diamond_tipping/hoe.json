@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ironworks:steel_hoe"
+  },
+  "transitional_item": {
+    "id": "create_ironworks:steel_hoe"
+  },
+  "loops": 2,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_hoe"
+        },
+        {
+          "tag": "c:gems/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_hoe"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_hoe"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_hoe"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond_hoe"
+    }
+  ]
+}

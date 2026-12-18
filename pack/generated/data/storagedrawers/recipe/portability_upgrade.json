@@ -1,0 +1,24 @@
+{
+  "key": {
+    "/": {
+      "tag": "c:rods/wooden"
+    },
+    "#": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "storagedrawers:upgrade_template"
+    }
+  },
+  "pattern": [
+    "///",
+    "#X#",
+    "///"
+  ],
+  "result": {
+    "id": "storagedrawers:portability_upgrade",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

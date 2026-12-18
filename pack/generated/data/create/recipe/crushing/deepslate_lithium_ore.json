@@ -1,0 +1,22 @@
+{
+  "ingredients": [
+    {
+      "item": "tfmg:deepslate_lithium_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:crushed_raw_lithium",
+      "count": 2
+    },
+    {
+      "id": "tfmg:crushed_raw_lithium",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "chance": 0.12
+    }
+  ],
+  "type": "create:crushing"
+}

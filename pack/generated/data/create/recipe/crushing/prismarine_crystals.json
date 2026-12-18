@@ -1,0 +1,19 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:glass_blocks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:quartz"
+    },
+    {
+      "id": "minecraft:quartz",
+      "count": 2,
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 150,
+  "type": "create:crushing"
+}

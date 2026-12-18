@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:nether_wart_block",
+    "chipped:seared_nether_wart_block"
+  ]
+}

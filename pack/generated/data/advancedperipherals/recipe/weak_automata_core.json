@@ -1,0 +1,30 @@
+{
+  "key": {
+    "A": {
+      "item": "advancedperipherals:peripheral_casing"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "L": {
+      "item": "minecraft:honey_bottle"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "S": {
+      "item": "minecraft:lantern"
+    }
+  },
+  "pattern": [
+    "RAR",
+    "DSD",
+    "RLR"
+  ],
+  "result": {
+    "id": "advancedperipherals:weak_automata_core",
+    "count": 1
+  },
+  "category": "redstone",
+  "type": "minecraft:crafting_shaped"
+}

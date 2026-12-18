@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:empty_blaze_burner"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    },
+    "P": {
+      "item": "create_new_age:heat_pipe"
+    }
+  },
+  "pattern": [
+    "N N",
+    "NBN",
+    "PSP"
+  ],
+  "result": {
+    "id": "create_new_age:heater",
+    "count": 1
+  }
+}

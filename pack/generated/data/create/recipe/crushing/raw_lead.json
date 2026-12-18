@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/lead"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_lead"
+    }
+  ],
+  "processing_time": 400,
+  "type": "create:crushing"
+}

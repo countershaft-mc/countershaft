@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:nether_wart",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod"
+  ]
+}

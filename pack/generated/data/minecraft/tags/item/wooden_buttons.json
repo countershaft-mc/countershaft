@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:crimson_button",
+    "minecraft:warped_button"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "key": {
+    "B": {
+      "item": "tfmg:cinderflourblock"
+    },
+    "C": {
+      "item": "minecraft:clay"
+    },
+    "R": {
+      "item": "tfmg:rebar"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "RCR",
+    "BBB"
+  ],
+  "result": {
+    "id": "tfmg:cinderflour_block",
+    "count": 8
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

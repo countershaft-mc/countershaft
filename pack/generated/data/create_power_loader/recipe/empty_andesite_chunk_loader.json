@@ -1,0 +1,27 @@
+{
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "R": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GRG",
+    "CSC"
+  ],
+  "result": {
+    "id": "create_power_loader:empty_andesite_chunk_loader",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

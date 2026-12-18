@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "create_ironworks:brass_armor_helmet",
+    "create_ironworks:sturdy_armor_helmet",
+    "create_ironworks:rose_quartz_armor_helmet"
+  ]
+}

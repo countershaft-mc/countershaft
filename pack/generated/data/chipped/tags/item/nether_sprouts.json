@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:nether_sprouts",
+    "chipped:fired_nether_sprouts"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    }
+  ],
+  "result": {
+    "id": "minecraft:string",
+    "count": 1
+  }
+}

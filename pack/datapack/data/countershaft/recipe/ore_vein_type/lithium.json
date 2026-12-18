@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 9.0,
+  "amountMultiplierMin": 3.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "default",
+  "icon": {
+    "count": 1,
+    "id": "tfmg:raw_lithium"
+  },
+  "name": "{\"translate\": \"item.tfmg.raw_lithium\"}",
+  "placement": {
+    "salt": 590768263,
+    "separation": 32,
+    "spacing": 256
+  },
+  "priority": 0
+}

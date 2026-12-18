@@ -1,0 +1,16 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "storagedrawers:shroud_key",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "storagedrawers:drawer_key"
+    },
+    {
+      "item": "create:transmitter"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

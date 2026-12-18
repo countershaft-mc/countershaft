@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "create_ironworks:gold_paxel",
+    "create_ironworks:brass_paxel",
+    "create_ironworks:netherite_paxel"
+  ]
+}

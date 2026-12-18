@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "chipped:crimson_barrel",
+    "chipped:crimson_crate",
+    "chipped:netherite_safe",
+    "chipped:reinforced_crimson_crate",
+    "chipped:reinforced_warped_crate",
+    "chipped:warped_crate"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 18.0,
+  "amountMultiplierMin": 6.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "default",
+  "icon": {
+    "count": 1,
+    "id": "tfmg:sulfur_dust"
+  },
+  "name": "{\"translate\": \"item.tfmg.sulfur_dust\"}",
+  "placement": {
+    "salt": 900911968,
+    "separation": 24,
+    "spacing": 192
+  },
+  "priority": 0
+}

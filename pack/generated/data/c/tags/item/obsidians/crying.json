@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:obsidian"
+  ],
+  "remove": [
+    "minecraft:crying_obsidian"
+  ]
+}

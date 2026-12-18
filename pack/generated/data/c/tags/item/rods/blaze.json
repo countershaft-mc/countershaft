@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tfmg:rebar"
+  ],
+  "remove": [
+    "minecraft:blaze_rod"
+  ]
+}

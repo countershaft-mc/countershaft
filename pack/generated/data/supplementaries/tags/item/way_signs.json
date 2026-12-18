@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "supplementaries:way_sign_warped",
+    "supplementaries:way_sign_crimson"
+  ]
+}

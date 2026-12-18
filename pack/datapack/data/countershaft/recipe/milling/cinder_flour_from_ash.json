@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "supplementaries:ash"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:cinder_flour"
+    }
+  ]
+}

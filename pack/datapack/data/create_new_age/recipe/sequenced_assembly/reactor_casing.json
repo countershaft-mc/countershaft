@@ -1,0 +1,63 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:bricks"
+  },
+  "transitional_item": {
+    "id": "create_new_age:incomplete_reactor_casing"
+  },
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "create_new_age:incomplete_reactor_casing"
+        },
+        {
+          "tag": "c:plates/lead"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_new_age:incomplete_reactor_casing"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "create_new_age:incomplete_reactor_casing"
+        },
+        {
+          "tag": "c:plates/steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_new_age:incomplete_reactor_casing"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "create_new_age:incomplete_reactor_casing"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_new_age:incomplete_reactor_casing"
+        }
+      ],
+      "type": "create:pressing"
+    }
+  ],
+  "loops": 1,
+  "results": [
+    {
+      "id": "create_new_age:reactor_casing",
+      "count": 4
+    }
+  ]
+}

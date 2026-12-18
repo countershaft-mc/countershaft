@@ -1,0 +1,33 @@
+{
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "C": {
+      "item": "tfmg:circuit_board"
+    },
+    "M": {
+      "item": "create_ironworks:steel_sword"
+    },
+    "P": {
+      "item": "tfmg:heavy_plate"
+    },
+    "S": {
+      "item": "tfmg:spark_plug"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    " P ",
+    "AMS",
+    "ACW"
+  ],
+  "result": {
+    "id": "tfmg:lithium_blade",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

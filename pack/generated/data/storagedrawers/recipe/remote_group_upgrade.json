@@ -1,0 +1,27 @@
+{
+  "key": {
+    "/": {
+      "tag": "c:rods/wooden"
+    },
+    "E": {
+      "item": "create:transmitter"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "X": {
+      "item": "storagedrawers:upgrade_template"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "RXR",
+    "///"
+  ],
+  "result": {
+    "id": "storagedrawers:remote_group_upgrade",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

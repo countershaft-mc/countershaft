@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "P": {
+      "item": "create_new_age:heat_pipe"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "APA",
+    "APA"
+  ],
+  "result": {
+    "id": "create_new_age:advanced_solar_heating_plate",
+    "count": 1
+  }
+}

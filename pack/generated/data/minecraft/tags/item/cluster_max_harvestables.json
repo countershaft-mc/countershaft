@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "create_ironworks:gold_paxel",
+    "create_ironworks:netherite_hammer",
+    "create_ironworks:brass_hammer",
+    "create_ironworks:netherite_paxel",
+    "create_ironworks:brass_pickaxe",
+    "create_ironworks:brass_paxel",
+    "create_ironworks:gold_hammer"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "key": {
+    "1": {
+      "item": "minecraft:redstone"
+    },
+    "3": {
+      "item": "minecraft:redstone"
+    },
+    "4": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "5": {
+      "item": "minecraft:redstone"
+    },
+    "7": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    " 1 ",
+    "345",
+    " 7 "
+  ],
+  "result": {
+    "id": "supplementaries:redstone_illuminator",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:netherite_block",
+    "minecraft:slime_block",
+    "create:experience_block"
+  ]
+}

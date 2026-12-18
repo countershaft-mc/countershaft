@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "chipped:crimson_dried_kelp_block",
+    "chipped:rough_crimson_dried_kelp_block"
+  ]
+}

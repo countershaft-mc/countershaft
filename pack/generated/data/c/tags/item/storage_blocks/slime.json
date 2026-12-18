@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:honey_block"
+  ],
+  "remove": [
+    "minecraft:slime_block"
+  ]
+}

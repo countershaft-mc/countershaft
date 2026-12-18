@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "create:transmitter"
+  ],
+  "remove": [
+    "minecraft:ender_pearl"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "sophisticatedbackpacks:advanced_mob_catcher_upgrade",
+    "sophisticatedbackpacks:chipped/alchemy_bench_upgrade",
+    "sophisticatedbackpacks:advanced_alchemy_upgrade",
+    "sophisticatedbackpacks:xp_pump_upgrade",
+    "sophisticatedbackpacks:alchemy_upgrade",
+    "sophisticatedbackpacks:everlasting_upgrade"
+  ]
+}

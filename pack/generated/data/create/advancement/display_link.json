@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "removed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "create:clockwork_bearing"
+}

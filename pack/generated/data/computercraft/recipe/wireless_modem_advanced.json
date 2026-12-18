@@ -1,0 +1,21 @@
+{
+  "key": {
+    "#": {
+      "tag": "c:ingots/gold"
+    },
+    "E": {
+      "item": "create:transmitter"
+    }
+  },
+  "pattern": [
+    "###",
+    "#E#",
+    "###"
+  ],
+  "result": {
+    "id": "computercraft:wireless_modem_advanced",
+    "count": 1
+  },
+  "category": "redstone",
+  "type": "minecraft:crafting_shaped"
+}

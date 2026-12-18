@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_ironworks:steel_armor_leggings"
+  },
+  "transitional_item": {
+    "id": "create_ironworks:steel_armor_leggings"
+  },
+  "loops": 7,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_armor_leggings"
+        },
+        {
+          "tag": "c:gems/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_armor_leggings"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_ironworks:steel_armor_leggings"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_ironworks:steel_armor_leggings"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond_leggings"
+    }
+  ]
+}

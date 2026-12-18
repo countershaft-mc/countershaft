@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "naturalist:glow_goop"
+  ],
+  "remove": [
+    "minecraft:glowstone_dust"
+  ]
+}

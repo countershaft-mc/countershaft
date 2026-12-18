@@ -1,0 +1,19 @@
+{
+  "ingredients": [
+    {
+      "item": "create_new_age:thorium"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_new_age:radioactive_thorium",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.7
+    }
+  ],
+  "processing_time": 400,
+  "type": "create:crushing"
+}

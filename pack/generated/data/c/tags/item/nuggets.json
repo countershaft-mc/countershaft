@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "createdeco:netherite_nugget",
+    "create:experience_nugget"
+  ]
+}

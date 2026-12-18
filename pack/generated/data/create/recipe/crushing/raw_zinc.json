@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_zinc"
+    }
+  ],
+  "processing_time": 400,
+  "type": "create:crushing"
+}

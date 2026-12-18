@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/steel"
+  ],
+  "remove": [
+    "minecraft:netherite_ingot"
+  ]
+}

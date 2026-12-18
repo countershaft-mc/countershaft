@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_copper"
+    }
+  ],
+  "processing_time": 400,
+  "type": "create:crushing"
+}

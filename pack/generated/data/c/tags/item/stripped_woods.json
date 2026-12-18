@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:stripped_crimson_hyphae",
+    "minecraft:stripped_warped_hyphae"
+  ]
+}

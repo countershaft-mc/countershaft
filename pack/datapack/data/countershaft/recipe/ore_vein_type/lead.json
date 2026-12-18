@@ -1,0 +1,18 @@
+{
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 18.0,
+  "amountMultiplierMin": 6.0,
+  "biomeWhitelist": "minecraft:is_overworld",
+  "finite": "default",
+  "icon": {
+    "count": 1,
+    "id": "tfmg:raw_lead"
+  },
+  "name": "{\"translate\": \"item.tfmg.raw_lead\"}",
+  "placement": {
+    "salt": 1010948806,
+    "separation": 16,
+    "spacing": 160
+  },
+  "priority": 0
+}

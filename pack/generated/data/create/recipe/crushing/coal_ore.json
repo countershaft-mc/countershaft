@@ -1,0 +1,22 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:coal_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:coal"
+    },
+    {
+      "id": "minecraft:coal",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 150,
+  "type": "create:crushing"
+}

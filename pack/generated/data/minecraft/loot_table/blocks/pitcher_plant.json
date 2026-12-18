@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "function": "minecraft:explosion_decay"
+    }
+  ],
+  "pools": [],
+  "random_sequence": "minecraft:blocks/pitcher_plant"
+}

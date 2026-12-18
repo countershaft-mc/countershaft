@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:crimson_slab",
+    "minecraft:warped_slab",
+    "minecraft:purpur_slab",
+    "minecraft:nether_brick_slab",
+    "minecraft:prismarine_slab",
+    "minecraft:prismarine_brick_slab",
+    "minecraft:dark_prismarine_slab",
+    "minecraft:end_stone_brick_slab",
+    "minecraft:red_nether_brick_slab"
+  ]
+}

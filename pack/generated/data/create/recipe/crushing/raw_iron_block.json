@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/raw_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_iron",
+      "count": 9
+    }
+  ],
+  "processing_time": 400,
+  "type": "create:crushing"
+}

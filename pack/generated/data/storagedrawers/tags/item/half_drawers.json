@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "storagedrawers:crimson_half_drawers_1",
+    "storagedrawers:crimson_half_drawers_2",
+    "storagedrawers:crimson_half_drawers_4",
+    "storagedrawers:warped_half_drawers_1",
+    "storagedrawers:warped_half_drawers_2",
+    "storagedrawers:warped_half_drawers_4"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "sequence": [
+    {
+      "ingredients": [
+        [
+          {
+            "item": "railways:track_incomplete_phantom_narrow"
+          },
+          {
+            "item": "tfmg:rubber_sheet"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_phantom_narrow"
+        }
+      ],
+      "type": "create:cutting"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_phantom_narrow"
+        },
+        {
+          "tag": "c:ingots/iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_phantom_narrow"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_phantom_narrow"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_phantom_narrow"
+        }
+      ],
+      "type": "create:pressing"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:track_phantom_narrow",
+      "count": 32
+    }
+  ],
+  "ingredient": {
+    "item": "tfmg:rubber_sheet"
+  },
+  "transitional_item": {
+    "id": "railways:track_incomplete_phantom_narrow"
+  },
+  "type": "create:sequenced_assembly"
+}

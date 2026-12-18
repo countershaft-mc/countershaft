@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    {
+      "item": "tfmg:raw_lithium"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:crushed_raw_lithium"
+    }
+  ],
+  "type": "create:crushing"
+}

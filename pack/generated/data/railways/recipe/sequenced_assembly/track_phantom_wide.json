@@ -1,0 +1,63 @@
+{
+  "sequence": [
+    {
+      "ingredients": [
+        [
+          {
+            "item": "railways:track_incomplete_phantom_wide"
+          },
+          {
+            "item": "railways:track_phantom"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_phantom_wide"
+        }
+      ],
+      "type": "create:cutting"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_phantom_wide"
+        },
+        {
+          "item": "tfmg:rubber_sheet"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_phantom_wide"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "railways:track_incomplete_phantom_wide"
+        }
+      ],
+      "results": [
+        {
+          "id": "railways:track_incomplete_phantom_wide"
+        }
+      ],
+      "type": "create:pressing"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:track_phantom_wide"
+    }
+  ],
+  "ingredient": {
+    "item": "railways:track_phantom"
+  },
+  "transitional_item": {
+    "id": "railways:track_incomplete_phantom_wide"
+  },
+  "type": "create:sequenced_assembly"
+}

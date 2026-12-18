@@ -1,0 +1,10 @@
+{
+  "block.numismatics.blaze_banker": "Banker Kiosk",
+  "block.numismatics.blaze_banker.tooltip": "BANKER KIOSK",
+  "item.numismatics.banking_guide.tooltip.summary": "Use on a _Burner_ to convert it into a _Banker Kiosk_.",
+  "numismatics.ponder.blaze_banker.header": "Banking Kiosks",
+  "numismatics.ponder.blaze_banker.text_1": "Create a Banker Kiosk by applying a Banking Guide to a Burner",
+  "numismatics.ponder.blaze_banker.text_2": "The Banker Kiosk is a way for players to manage money without using their own account.",
+  "numismatics.ponder.blaze_banker.text_3": "Players with access can use Banker Kiosks to configure them.",
+  "numismatics.ponder.blaze_banker.text_5": "Unlike with Sub Accounts, players trusted directly in a Banker Kiosk have full access, including to a Bank Terminal when using a bound Card."
+}

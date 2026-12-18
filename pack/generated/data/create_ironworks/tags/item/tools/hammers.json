@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "create_ironworks:netherite_hammer",
+    "create_ironworks:gold_hammer",
+    "create_ironworks:brass_hammer"
+  ]
+}

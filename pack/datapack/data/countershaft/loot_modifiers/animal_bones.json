@@ -1,0 +1,123 @@
+{
+  "type": "neoforge:add_table",
+  "table": "countershaft:entities/animal_bones",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/cow"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/pig"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/sheep"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/goat"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/horse"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/donkey"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/mule"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/llama"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/camel"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/polar_bear"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/wolf"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/fox"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/panda"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/bear"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/black_bear"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/deer"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/boar"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/elephant"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/giraffe"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/rhino"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/hippo"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/zebra"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/lion"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/tiger"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/mammoth"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/capybara"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/alligator"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/komodo_dragon"
+        }
+      ]
+    }
+  ]
+}

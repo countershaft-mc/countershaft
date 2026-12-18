@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "minecraft:golden_hoe",
+    "minecraft:netherite_hoe",
+    "create_ironworks:brass_hoe"
+  ]
+}

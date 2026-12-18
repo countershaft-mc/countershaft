@@ -126,19 +126,19 @@
       ]
     },
     {
-      "filename": "CreateDragonsPlus-1.11.9.jar",
-      "size": 1085674,
-      "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb",
-      "sha512": "43299e49afe7132515aa8ad545b8c9566d90f12cfb39456b3d6e1ebc8e03f05787fbc420e7cc9495df4d6b585d13e7a4c4c7385f82f20aeb829c9491b725af53",
-      "project_id": "dzb1a5WV",
-      "slug": "create-dragons-plus",
-      "title": "Create: Dragons Plus",
-      "version_id": "b0u9vk8C",
-      "version_number": "1.11.9",
-      "download": "https://cdn.modrinth.com/data/dzb1a5WV/versions/b0u9vk8C/CreateDragonsPlus-1.11.9.jar",
+      "filename": "CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar",
+      "size": 1894517,
+      "sha1": "5cd4817442ae95f886a2d31534166e9883ed4bb2",
+      "sha512": "f0a8e65828f4a36c500f4f2cad99dce89f4899711f3ebe4b8a691bf26a8be9ac8f83386507f87aaead712ab8c5f8a847cd06befb1927cb1f81de95f6cb6b7754",
+      "project_id": "Jdbbtt0i",
+      "slug": "numismatics",
+      "title": "Create: Numismatics",
+      "version_id": "kVi3TESX",
+      "version_number": "1.1.0+neoforge-mc1.21.1",
+      "download": "https://cdn.modrinth.com/data/Jdbbtt0i/versions/kVi3TESX/CreateNumismatics-1.1.0%2Bneoforge-mc1.21.1.jar",
       "client_side": "required",
       "server_side": "required",
-      "license": "LGPL-3.0-or-later",
+      "license": "LGPL-3.0-only",
       "dependencies": [
         {
           "version_id": null,
@@ -197,6 +197,22 @@
       "dependencies": []
     },
     {
+      "filename": "GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+      "size": 90717,
+      "sha1": "e3d4bb80a06f619be989ab529d0cd4e33e076943",
+      "sha512": "7a009ed163d03536fdfaee7b37cb1ec3073204dffcb06a683369aa88da8dbc3780b0ac69d466bb32a3ad9394c97b698d0fda676e1b4dd4edfc50ac5aa2283c32",
+      "project_id": "s3dmwKy5",
+      "slug": "glitchcore",
+      "title": "GlitchCore",
+      "version_id": "S2TfWrZR",
+      "version_number": "2.1.0.2",
+      "download": "https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "dependencies": []
+    },
+    {
       "filename": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
       "size": 368896,
       "sha1": "f991166f7c82b493481c876e3c83c9fac4159671",
@@ -213,13 +229,36 @@
       "dependencies": []
     },
     {
+      "filename": "Item-Obliterator-NeoForge-MC1.21.1-2.3.0.jar",
+      "size": 24037,
+      "sha1": "0cb46a873376d7ded387e175bf30181fcc079c15",
+      "sha512": "b6d3cc651fa76c03d6845dd667fc673b74bd7409e7a1631907d82200b15ae50d76dd018c9224bc9314a46314bb478c0a48cc7b37d717e70f05dad8fb2878ac77",
+      "project_id": "3ESR84kR",
+      "slug": "item-obliterator",
+      "title": "Item Obliterator",
+      "version_id": "jy3ApWAm",
+      "version_number": "2.3.0",
+      "download": "https://cdn.modrinth.com/data/3ESR84kR/versions/jy3ApWAm/Item-Obliterator-NeoForge-MC1.21.1-2.3.0.jar",
+      "client_side": "optional",
+      "server_side": "required",
+      "license": "LicenseRef-AGNYA-License",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "P1Kv5EAO",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
       "filename": "Jade-1.21.1-NeoForge-15.11.0.jar",
       "size": 738061,
       "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
       "sha512": "c26cc015e2282eaad9e8810e78bbb418cdfeb4393734ef7bcfeafa8217769fdf297b03e11613457a34f06350f8ef6984c118dfb7324f8dd22a95cbc65db4ddf4",
       "project_id": "nvQzSEkH",
       "slug": "jade",
-      "title": "Jade \ud83d\udd0d",
+      "title": "Jade 🔍",
       "version_id": "j3kLnyzH",
       "version_number": "15.11.0+neoforge",
       "download": "https://cdn.modrinth.com/data/nvQzSEkH/versions/j3kLnyzH/Jade-1.21.1-NeoForge-15.11.0.jar",
@@ -291,19 +330,35 @@
       "dependencies": []
     },
     {
-      "filename": "Nullscape_1.21.x_v1.2.14.jar",
-      "size": 355748,
-      "sha1": "ae8e1cbd5de6cf6f450bb44cd69cd284dad690dd",
-      "sha512": "b35a9dfdc7180ca851aea378ee4687e18b3aae717c16870a7762afc67dc0c77598fb2c4a62cb12d6ed0eacf7c9166520e0a3e7dce20da09817065d27e62c8b44",
-      "project_id": "LPjGiSO4",
-      "slug": "nullscape",
-      "title": "Nullscape",
-      "version_id": "3fv8O3xX",
-      "version_number": "1.2.14",
-      "download": "https://cdn.modrinth.com/data/LPjGiSO4/versions/3fv8O3xX/Nullscape_1.21.x_v1.2.14.jar",
-      "client_side": "optional",
+      "filename": "Necronomicon-NeoForge-1.6.0+1.21.jar",
+      "size": 29865,
+      "sha1": "4d81055810e07a94b68d16ab20ec298ad0d597a0",
+      "sha512": "fc564e55e8cc2050261db9540afbdbab9ebf6559c1c5cae58ab4a3d4d1b7f1b0842459e5ea1bc780e03fed620a0a2af6bbe1eace037d6a1411ae853dc5e77dae",
+      "project_id": "P1Kv5EAO",
+      "slug": "necronomicon",
+      "title": "Necronomicon API",
+      "version_id": "4iO8Tbfj",
+      "version_number": "1.6.0+1.21",
+      "download": "https://cdn.modrinth.com/data/P1Kv5EAO/versions/4iO8Tbfj/Necronomicon-NeoForge-1.6.0%2B1.21.jar",
+      "client_side": "required",
       "server_side": "required",
-      "license": "LicenseRef-Stardust-Labs-License",
+      "license": "MIT",
+      "dependencies": []
+    },
+    {
+      "filename": "Patchouli-1.21.1-93-NEOFORGE.jar",
+      "size": 646777,
+      "sha1": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140",
+      "sha512": "0b5c172db9a6eeecb5ca44b359a83548c3a60be7ff313959acdfc1e5b8039736c18e57e947d435b52d06da31159d2d02ea36e5742668dbc826308a4c99e4039f",
+      "project_id": "nU0bVIaL",
+      "slug": "patchouli",
+      "title": "Patchouli",
+      "version_id": "BIogJv2D",
+      "version_number": "1.21.1-93-neoforge",
+      "download": "https://cdn.modrinth.com/data/nU0bVIaL/versions/BIogJv2D/Patchouli-1.21.1-93-NEOFORGE.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "CC-BY-NC-SA-3.0",
       "dependencies": []
     },
     {
@@ -321,6 +376,29 @@
       "server_side": "unsupported",
       "license": "MIT",
       "dependencies": []
+    },
+    {
+      "filename": "SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+      "size": 163020,
+      "sha1": "6b98eb4e64344bb8aba424187ed08bf04e59dccf",
+      "sha512": "a85209de65af7999b29af850e05ad3a045c208a005ec3a7e4e66a58f1c9d90fda501ba80a6245209a4aad856ee053c21c4f679efe8c02981746e907915e31fe1",
+      "project_id": "e0bNACJD",
+      "slug": "serene-seasons",
+      "title": "Serene Seasons",
+      "version_id": "pHEgQQUE",
+      "version_number": "10.1.0.9",
+      "download": "https://cdn.modrinth.com/data/e0bNACJD/versions/pHEgQQUE/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "s3dmwKy5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
     },
     {
       "filename": "StorageDrawers-neoforge-1.21.1-13.11.4.jar",
@@ -433,52 +511,6 @@
       ]
     },
     {
-      "filename": "YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
-      "size": 782160,
-      "sha1": "73a660c13063450e555e5e2c015ae24d606b32b4",
-      "sha512": "40513bacd13fa9860abcab507b1fc09dc51649af4b615ce466e0ec361557f02d35e6e44bea1cc17cb4120805f862aad01394eb185f46611e7be63dfd97f272df",
-      "project_id": "o1C1Dkj5",
-      "slug": "yungs-better-dungeons",
-      "title": "YUNG's Better Dungeons",
-      "version_id": "D6aZn0Em",
-      "version_number": "1.21.1-NeoForge-5.1.4",
-      "download": "https://cdn.modrinth.com/data/o1C1Dkj5/versions/D6aZn0Em/YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
-      "client_side": "unsupported",
-      "server_side": "required",
-      "license": "LGPL-3.0-only",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "Ua7DFN59",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ]
-    },
-    {
-      "filename": "YungsBetterEndIsland-1.21.1-NeoForge-3.1.2.jar",
-      "size": 398130,
-      "sha1": "832f2c17425debe74a9f267f4136f1a0f0221d19",
-      "sha512": "02923a1a97eb81ec13d69bdc6b7e8b36dfb9e6f1a98adfcf103707ec3afde35831ccd4b210e9b3a9c7662541c38ea593a3d94c12171b4072ea7feafa75c95f96",
-      "project_id": "2BwBOmBQ",
-      "slug": "yungs-better-end-island",
-      "title": "YUNG's Better End Island",
-      "version_id": "I52NZ1qK",
-      "version_number": "1.21.1-NeoForge-3.1.2",
-      "download": "https://cdn.modrinth.com/data/2BwBOmBQ/versions/I52NZ1qK/YungsBetterEndIsland-1.21.1-NeoForge-3.1.2.jar",
-      "client_side": "unsupported",
-      "server_side": "required",
-      "license": "LGPL-3.0-only",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "Ua7DFN59",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ]
-    },
-    {
       "filename": "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
       "size": 795839,
       "sha1": "d6b7ce6cf351b09cbd23147ff166c35cfdc572e8",
@@ -525,98 +557,6 @@
       ]
     },
     {
-      "filename": "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar",
-      "size": 609639,
-      "sha1": "4061ece2141475227646649046fc14c2da505922",
-      "sha512": "18b461298d3df1215fa3b4d2c0cb2ef1c7ed76701d8a0bb140277b21923e31abd939f0fd9b400c5bd676d739f1cda31c43b4dc753f9187251542223f3424d336",
-      "project_id": "Z2mXHnxP",
-      "slug": "yungs-better-nether-fortresses",
-      "title": "YUNG's Better Nether Fortresses",
-      "version_id": "iopJiJQp",
-      "version_number": "1.21.1-NeoForge-3.1.5",
-      "download": "https://cdn.modrinth.com/data/Z2mXHnxP/versions/iopJiJQp/YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar",
-      "client_side": "unsupported",
-      "server_side": "required",
-      "license": "LGPL-3.0-only",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "Ua7DFN59",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ]
-    },
-    {
-      "filename": "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
-      "size": 1025571,
-      "sha1": "fba629defdb92ad99ec4f411895afb6e19555a18",
-      "sha512": "77c864da36f1d2173e6460dc335996893a804954b8a5c274173fc95dfdbf437e80d9dce32f6060306a662fc35322566eecf5dfe24e2d3fab79bf7e0ff9fa4db6",
-      "project_id": "3dT9sgt4",
-      "slug": "yungs-better-ocean-monuments",
-      "title": "YUNG's Better Ocean Monuments",
-      "version_id": "yFjEcj2g",
-      "version_number": "1.21.1-NeoForge-4.1.2",
-      "download": "https://cdn.modrinth.com/data/3dT9sgt4/versions/yFjEcj2g/YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
-      "client_side": "unsupported",
-      "server_side": "required",
-      "license": "LGPL-3.0-only",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "Ua7DFN59",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ]
-    },
-    {
-      "filename": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-      "size": 461244,
-      "sha1": "5d06a5850af7c577612d4592706a8e156bbe1cbf",
-      "sha512": "385d67e07f2c67af5ea387d92d92949d8f671e8f99204457b6396dbe987ac3b14c2bff765df5fcbaa68016604f82a1fc6ec5a69c012ca22ad088d1a7c9bc135d",
-      "project_id": "kidLKymU",
-      "slug": "yungs-better-strongholds",
-      "title": "YUNG's Better Strongholds",
-      "version_id": "8U0dIfSM",
-      "version_number": "1.21.1-NeoForge-5.1.3",
-      "download": "https://cdn.modrinth.com/data/kidLKymU/versions/8U0dIfSM/YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-      "client_side": "unsupported",
-      "server_side": "required",
-      "license": "LGPL-3.0-only",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "Ua7DFN59",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ]
-    },
-    {
-      "filename": "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
-      "size": 174789,
-      "sha1": "bbf6c91f4a2829c58bc024eaaab821986bc93de6",
-      "sha512": "9baa8a1f36a2a36efc3df58ab9347fd9f326b551ad78e3f600ed9d68862c619752ac0770804807efb15a46fcb4d9f6e2baf6a11f622d3ebb6c865662f6c7bcfd",
-      "project_id": "t5FRdP87",
-      "slug": "yungs-better-witch-huts",
-      "title": "YUNG's Better Witch Huts",
-      "version_id": "AvedwcIe",
-      "version_number": "1.21.1-NeoForge-4.1.1",
-      "download": "https://cdn.modrinth.com/data/t5FRdP87/versions/AvedwcIe/YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
-      "client_side": "unsupported",
-      "server_side": "required",
-      "license": "LGPL-3.0-only",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "Ua7DFN59",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ]
-    },
-    {
       "filename": "YungsBridges-1.21.1-NeoForge-5.1.1.jar",
       "size": 136820,
       "sha1": "18099c2d54acd16bb8ab90a66f40fa16496d065e",
@@ -636,6 +576,47 @@
           "project_id": "Ua7DFN59",
           "file_name": null,
           "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "filename": "almostunified-neoforge-1.21.1-1.4.2.jar",
+      "size": 295093,
+      "sha1": "f9a58fa95780f4b045d30559c1fdaedaa7f0fba3",
+      "sha512": "82ddfb82b86dcbf62c729ebbb2ed571bf284d31a8ad494b7e10db2da24a87e7887969e6092b78e79053ea0279c75de58dc548d30eca6ba60c2816a9bd3e436fd",
+      "project_id": "sdaSaQEz",
+      "slug": "almostunified",
+      "title": "Almost Unified",
+      "version_id": "e8iYxxI3",
+      "version_number": "1.21.1-1.4.2+neoforge",
+      "download": "https://cdn.modrinth.com/data/sdaSaQEz/versions/e8iYxxI3/almostunified-neoforge-1.21.1-1.4.2.jar",
+      "client_side": "optional",
+      "server_side": "required",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "fRiHVvU7",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "nfn13YXA",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "umyGl7zF",
+          "file_name": null,
+          "dependency_type": "optional"
         }
       ]
     },
@@ -709,6 +690,38 @@
           "dependency_type": "required"
         }
       ]
+    },
+    {
+      "filename": "better-advanced-tooltips-2101.1.0-build.5.jar",
+      "size": 37653,
+      "sha1": "5b73537b908764f2d3fd593a0f56a8b1b034bc50",
+      "sha512": "05b5cdad948d1735eab7a67a16aaf32814678c392014ec2ada61b8341c0ed1c1ac181cab1de9da3f2c4632592f4a1a5db254bd0543e6778897c8ccd260894142",
+      "project_id": "iHLDc0eo",
+      "slug": "better-advanced-tooltips",
+      "title": "Better Advanced Tooltips",
+      "version_id": "uPFbnD32",
+      "version_number": "2101.1.0-build.5",
+      "download": "https://cdn.modrinth.com/data/iHLDc0eo/versions/uPFbnD32/better-advanced-tooltips-2101.1.0-build.5.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "MIT",
+      "dependencies": []
+    },
+    {
+      "filename": "bountiful-neoforge-8.0.0-beta.2.jar",
+      "size": 721006,
+      "sha1": "8c1786d2850bd15c3a2dd0f50fccfda09125faa5",
+      "sha512": "a30c55813348a1f1f2869996e627f7357b9a47de478c477ef02b767d36a33f4ffad8836c60974146d4c6be3e75e42eba9285a84ad95e544c6f0549a12ceb08fb",
+      "project_id": "BpwWFOVM",
+      "slug": "bountiful",
+      "title": "Bountiful",
+      "version_id": "swTb6NU9",
+      "version_number": "8.0.0-beta.2",
+      "download": "https://cdn.modrinth.com/data/BpwWFOVM/versions/swTb6NU9/bountiful-neoforge-8.0.0-beta.2.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "LGPL-3.0-only",
+      "dependencies": []
     },
     {
       "filename": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
@@ -942,29 +955,23 @@
       ]
     },
     {
-      "filename": "create-enchantment-industry-2.5.4b.jar",
-      "size": 1607432,
-      "sha1": "48be078caf6be2b3e43787418625618dc39b7ae1",
-      "sha512": "c3d8511f5eec5a4ec7240f69cf6952038d72d4e32b48a0ace7b10d729a4073c1181e6dbcb2f1a1841480e5fc7bc7da3833b8ed4793dd0c3cc057eb8ac488eb3d",
-      "project_id": "JWGBpFUP",
-      "slug": "create-enchantment-industry",
-      "title": "Create: Enchantment Industry",
-      "version_id": "L6VSDdC4",
-      "version_number": "2.5.4b",
-      "download": "https://cdn.modrinth.com/data/JWGBpFUP/versions/L6VSDdC4/create-enchantment-industry-2.5.4b.jar",
+      "filename": "create-new-age-1.2.0+neoforge-mc1.21.1.jar",
+      "size": 1644485,
+      "sha1": "849df57070ffa75c2446b9c460d03f6b49fa089e",
+      "sha512": "5075c6482b800af7044b594ad694855e7d56f386cb0354967eafe99d77e84b4e26ee7f880d287672d24d84ea8086fd074b7695e46632f32f215b31ce859ada72",
+      "project_id": "FTeXqI9v",
+      "slug": "create-new-age",
+      "title": "Create: New Age",
+      "version_id": "IwtuwMZy",
+      "version_number": "1.2.0+mc1.21.1",
+      "download": "https://cdn.modrinth.com/data/FTeXqI9v/versions/IwtuwMZy/create-new-age-1.2.0%2Bneoforge-mc1.21.1.jar",
       "client_side": "required",
       "server_side": "required",
-      "license": "LGPL-3.0-or-later",
+      "license": "BSD-3-Clause",
       "dependencies": [
         {
           "version_id": null,
           "project_id": "LNytGWDc",
-          "file_name": null,
-          "dependency_type": "required"
-        },
-        {
-          "version_id": null,
-          "project_id": "dzb1a5WV",
           "file_name": null,
           "dependency_type": "required"
         }
@@ -977,7 +984,7 @@
       "sha512": "64723fe03ce3e2aaeb623bf7976c4ff088b43e1ed8730a4394489d3c77e952547b64a913929da489454e3c5bbd4925e76a3e71eeaf74f5fb933c3b81dd22dc04",
       "project_id": "h4nsLvjf",
       "slug": "create-avionics",
-      "title": "Create: Avionics \u2014 ComputerCraft for Aeronautics",
+      "title": "Create: Avionics — ComputerCraft for Aeronautics",
       "version_id": "5ONoEedX",
       "version_number": "0.7.0",
       "download": "https://cdn.modrinth.com/data/h4nsLvjf/versions/5ONoEedX/create_avionics-neoforge-1.21.1-0.7.0.jar",
@@ -1041,6 +1048,29 @@
       ]
     },
     {
+      "filename": "create_ironworks-4.0.3-neoforge-1.21.1.jar",
+      "size": 824925,
+      "sha1": "c9b0802126a463af3670143c2fd8d0cfef58d1ae",
+      "sha512": "1d121e4f6ba2464976a83925053a0d28a43e692d337890c33a24ce4cf7fb8fd34abfd3ce37293bf18b14ff45a665e29a8d6ff71212a0a75404d9e1c24a22347f",
+      "project_id": "FZb6dmQf",
+      "slug": "create-ironworks",
+      "title": "Create: Ironworks",
+      "version_id": "91r9PehB",
+      "version_number": "4.0.3",
+      "download": "https://cdn.modrinth.com/data/FZb6dmQf/versions/91r9PehB/create_ironworks-4.0.3-neoforge-1.21.1.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
       "filename": "create_power_loader-2.0.5-mc1.21.1.jar",
       "size": 442369,
       "sha1": "5bd3ecef6fc66985e6fdf416706c98fb774ba03d",
@@ -1070,20 +1100,33 @@
       ]
     },
     {
-      "filename": "createaddition-1.7.2.jar",
-      "size": 1772844,
-      "sha1": "8e7158d3144b1ee97e58092fe006675b0e09f6d8",
-      "sha512": "f3a3ddb5600189da818fc71ea659d17f0d1097c5ad664433eed400b3ecc67d0f9305b348e5b7c5fd872d7a6e51330c7158b3181e77192c576c205a74dd0298ff",
-      "project_id": "kU1G12Nn",
-      "slug": "createaddition",
-      "title": "Create Crafts & Additions",
-      "version_id": "hsjVajlP",
-      "version_number": "neoforge-1.21.1-1.7.2",
-      "download": "https://cdn.modrinth.com/data/kU1G12Nn/versions/hsjVajlP/createaddition-1.7.2.jar",
+      "filename": "createbigcannons-5.11.7+mc.1.21.1.jar",
+      "size": 3771506,
+      "sha1": "c90ee0b2142e2c58d233e150cb3a24c7cb07eb2d",
+      "sha512": "24f414dfbb973a0f4d9c9b2aa059edc7bed4d23b4f39eb1f7d23a1d6b437e3b5d64cca6e4b85ff7eb2815743fa711d54ad652bffe96d1eb1234544716006440d",
+      "project_id": "GWp4jCJj",
+      "slug": "create-big-cannons",
+      "title": "Create Big Cannons",
+      "version_id": "bOiDu0LS",
+      "version_number": "5.11.7",
+      "download": "https://cdn.modrinth.com/data/GWp4jCJj/versions/bOiDu0LS/createbigcannons-5.11.7%2Bmc.1.21.1.jar",
       "client_side": "required",
       "server_side": "required",
-      "license": "MIT",
-      "dependencies": []
+      "license": "LicenseRef-Create-Big-Cannons-License",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "B3pb093D",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
     },
     {
       "filename": "createdeco-2.1.3.jar",
@@ -1338,6 +1381,22 @@
       ]
     },
     {
+      "filename": "kambrik-neoforge-8.0.0-beta.2.jar",
+      "size": 436428,
+      "sha1": "9e41688287925e7a65375d96f32eefca7ab2a821",
+      "sha512": "c110728232ca6eb63df43c404cc1e9c6c4e1ba22f266de71faa665a2a07efaef2941fae13117a496782747ae3f84b1706fb017a860cc0ff7876077d4f0d91984",
+      "project_id": "zfbCkvdZ",
+      "slug": "kambrik",
+      "title": "Kambrik",
+      "version_id": "rCSmCZpX",
+      "version_number": "8.0.0-beta.2",
+      "download": "https://cdn.modrinth.com/data/zfbCkvdZ/versions/rCSmCZpX/kambrik-neoforge-8.0.0-beta.2.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "MPL-2.0",
+      "dependencies": []
+    },
+    {
       "filename": "kotlinforforge-5.13.0-all.jar",
       "size": 7364729,
       "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237",
@@ -1352,6 +1411,35 @@
       "server_side": "optional",
       "license": "LGPL-2.1-only",
       "dependencies": []
+    },
+    {
+      "filename": "kubejs-neoforge-2101.7.2-build.381.jar",
+      "size": 2295092,
+      "sha1": "b282ba250cdd247f319c016df02ff9e600caadb1",
+      "sha512": "f8286f9f371d0c1fb2b37e56b1dbb359dcfc5a9064a7384cbf6722450f5b5a77f05f55688d7a338b500a6f49590d51e3d3541664dfc0296e50fe573a34e5a529",
+      "project_id": "umyGl7zF",
+      "slug": "kubejs",
+      "title": "KubeJS",
+      "version_id": "GDXCpKlp",
+      "version_number": "2101.7.2-build.381",
+      "download": "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": "LGPL-3.0-only",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "iHLDc0eo",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "sk9knFPE",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
     },
     {
       "filename": "lithium-neoforge-0.15.4+mc1.21.1.jar",
@@ -1534,6 +1622,38 @@
       "version_id": "x99nCLTm",
       "version_number": "3.0.12",
       "download": "https://cdn.modrinth.com/data/G1hIVOrD/versions/x99nCLTm/resourcefullib-neoforge-1.21-3.0.12.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "MIT",
+      "dependencies": []
+    },
+    {
+      "filename": "rhino-2101.2.8-build.91.jar",
+      "size": 980936,
+      "sha1": "56eab1d464ed0811c64040c64bd047df5cbc3aad",
+      "sha512": "e3d92f663bc07872a83b0a6474b30a75230e9f92a2844fd98da1842ec9a79712bcb7d8e76574cc11ae3aeceb47f2933c60ddd6cf41f3ad7027bd573623730945",
+      "project_id": "sk9knFPE",
+      "slug": "rhino",
+      "title": "Rhino",
+      "version_id": "SqkDvOLG",
+      "version_number": "2101.2.8-build.91+Rhino-1.21",
+      "download": "https://cdn.modrinth.com/data/sk9knFPE/versions/SqkDvOLG/rhino-2101.2.8-build.91.jar",
+      "client_side": "optional",
+      "server_side": "optional",
+      "license": "MPL-2.0",
+      "dependencies": []
+    },
+    {
+      "filename": "ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar",
+      "size": 76369,
+      "sha1": "ec2e4996f8bee8714173e603e379fef8a6901765",
+      "sha512": "6d64c84505a5a8fbb96d106603065465c5a2314ec09636900c5c1a31014c12fa68f1a41e758313cbf0d6f95d9a1f53bd67339020f7d8db0e184c23f66aee0330",
+      "project_id": "B3pb093D",
+      "slug": "rpl",
+      "title": "Ritchie's Projectile Library",
+      "version_id": "hZ6B2Z0x",
+      "version_number": "2.1.2",
+      "download": "https://cdn.modrinth.com/data/B3pb093D/versions/hZ6B2Z0x/ritchiesprojectilelib-2.1.2%2Bmc.1.21.1-neoforge.jar",
       "client_side": "required",
       "server_side": "required",
       "license": "MIT",
@@ -1862,6 +1982,52 @@
         {
           "version_id": null,
           "project_id": "XaDC71GB",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "filename": "tfmg-1.2.0.jar",
+      "size": 4924243,
+      "sha1": "b520f3687f60a69eb265ff5b9a16759b9e124103",
+      "sha512": "03f2ad28c78ef565ef203c5650280acb0b846d6105dc5c84b2e31187f501be5c59733ef3adb623fbaa32c3233d113d608905259128661ffab06b26b270b1b38c",
+      "project_id": "USgVjXsk",
+      "slug": "create-tfmg",
+      "title": "Create: The Factory Must Grow",
+      "version_id": "uDi14nbt",
+      "version_number": "1.2.0",
+      "download": "https://cdn.modrinth.com/data/USgVjXsk/versions/uDi14nbt/tfmg-1.2.0.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "LicenseRef-MIT-NON-AI-License",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "filename": "villagernames-neoforge-4.6.0+1.21.1.jar",
+      "size": 587723,
+      "sha1": "a482a30a08f858cdd8361b3ca6510c23d235b86d",
+      "sha512": "118e7bbb290fee385bb008559565fb8f219a5da262595c47a85ce0977534cb58c9bd71b14daf0d93459d3362e2c0764cd9863d3012f89bc54276a6b826639c2d",
+      "project_id": "ip56ktP9",
+      "slug": "villager-names",
+      "title": "YANDO's Villager Names",
+      "version_id": "z1yoQaRd",
+      "version_number": "4.6.0+1.21.1-neoforge",
+      "download": "https://cdn.modrinth.com/data/ip56ktP9/versions/z1yoQaRd/villagernames-neoforge-4.6.0%2B1.21.1.jar",
+      "client_side": "optional",
+      "server_side": "required",
+      "license": "MIT",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
           "file_name": null,
           "dependency_type": "required"
         }

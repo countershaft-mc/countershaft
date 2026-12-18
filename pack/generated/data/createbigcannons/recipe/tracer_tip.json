@@ -1,0 +1,16 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "createbigcannons:tracer_tip",
+    "count": 4
+  },
+  "ingredients": [
+    {
+      "tag": "createbigcannons:dust_glowstone"
+    },
+    {
+      "item": "tfmg:coal_coke_dust"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

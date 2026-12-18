@@ -1,0 +1,24 @@
+{
+  "ingredients": [
+    {
+      "item": "tfmg:coal_coke_dust"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "tag": "createbigcannons:gunpowder"
+    },
+    {
+      "tag": "createbigcannons:gunpowder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createbigcannons:congealed_nitro",
+      "count": 2
+    }
+  ],
+  "processing_time": 200,
+  "type": "create:mixing"
+}

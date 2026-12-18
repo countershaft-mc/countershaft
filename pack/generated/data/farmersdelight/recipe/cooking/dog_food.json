@@ -1,0 +1,22 @@
+{
+  "result": {
+    "id": "farmersdelight:dog_food",
+    "count": 1
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "tag": "c:foods/raw_meat"
+    },
+    {
+      "tag": "c:crops/rice"
+    }
+  ],
+  "type": "farmersdelight:cooking"
+}

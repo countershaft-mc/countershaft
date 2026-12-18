@@ -1,0 +1,15 @@
+{
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "tag": "createoreexcavation:drills"
+  },
+  "output": [
+    {
+      "id": "create_new_age:thorium"
+    }
+  ],
+  "priority": 0,
+  "stress": 512,
+  "ticks": 600,
+  "veinId": "countershaft:ore_vein_type/thorium"
+}

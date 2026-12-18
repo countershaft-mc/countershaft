@@ -1,0 +1,133 @@
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from realism import Rules, clean_loot, rewrite_recipe  # noqa: E402
+
+
+def rules(**overrides):
+    data = {
+        "items": {"ban": ["m:ender_pearl", "m:blaze_cake", "m:slime_ball", "m:gold_sword"], "ban_patterns": ["^m:.*crimson.*"],
+                  "substitute": {"m:slime_ball": {"item": "m:honey_bottle"}}},
+        "fluids": {"ban": ["m:potion"]},
+        "recipes": {"skip": [], "disable": ["m:disabled"],
+                    "substitute": [{"recipes": "^m:bulb$", "item": "m:ender_pearl", "with": {"item": "m:torch"}}]},
+        "entities": {"ban": ["m:zombie"]},
+        "structures": {"ban": ["m:mansion"]},
+        "recipe_types": {"ban": ["m:energising"]},
+        "worldgen": {"remove_features": []},
+    }
+    data.update(overrides)
+    dump = {"items": ["m:ender_pearl", "m:blaze_cake", "m:slime_ball", "m:honey_bottle", "m:crimson_planks",
+                      "m:torch", "m:iron", "m:gold_sword", "m:iron_sword", "m:stick"],
+            "entities": ["m:zombie", "m:cow"], "structures": ["m:mansion", "m:village"],
+            "placed_features": [], "biomes": ["m:plains"]}
+    return Rules(data, dump)
+
+
+class RecipeRewriteTest(unittest.TestCase):
+    def test_substitutes_removed_ingredient(self):
+        recipe = {"type": "m:shaped", "key": {"S": {"item": "m:slime_ball"}}, "result": {"id": "m:piston"}}
+        new, notes = rewrite_recipe(recipe, rules(), {})
+        self.assertEqual(new["key"]["S"], {"item": "m:honey_bottle"})
+        self.assertIn("m:slime_ball -> m:honey_bottle", notes)
+
+    def test_disables_recipe_without_replacement(self):
+        recipe = {"type": "m:shaped", "key": {"E": {"item": "m:ender_pearl"}}, "result": {"id": "m:chest"}}
+        self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
+
+    def test_recipe_specific_substitute(self):
+        recipe = {"type": "m:shaped", "key": {"E": {"item": "m:ender_pearl"}}, "result": {"id": "m:bulb"}}
+        new, _ = rewrite_recipe(recipe, rules(), {}, "m:bulb")
+        self.assertEqual(new["key"]["E"], {"item": "m:torch"})
+
+    def test_disables_removed_output(self):
+        recipe = {"type": "m:shapeless", "ingredients": [{"item": "m:iron"}], "result": {"id": "m:blaze_cake"}}
+        self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
+
+    def test_drops_removed_byproduct_but_keeps_recipe(self):
+        recipe = {"type": "m:crushing", "ingredients": [{"item": "m:iron"}],
+                  "results": [{"id": "m:iron"}, {"id": "m:blaze_cake", "chance": 0.5}]}
+        new, _ = rewrite_recipe(recipe, rules(), {})
+        self.assertEqual(new["results"], [{"id": "m:iron"}])
+
+    def test_drops_removed_alternative(self):
+        recipe = {"type": "m:crushing", "ingredients": [[{"item": "m:gold_sword"}, {"item": "m:iron_sword"}]],
+                  "results": [{"id": "m:iron"}]}
+        new, _ = rewrite_recipe(recipe, rules(), {})
+        self.assertEqual(new["ingredients"], [[{"item": "m:iron_sword"}]])
+
+    def test_slots_are_not_alternatives(self):
+        recipe = {"type": "m:shapeless", "ingredients": [{"item": "m:gold_sword"}, {"item": "m:stick"}],
+                  "result": {"id": "m:iron"}}
+        self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
+
+    def test_disables_banned_step_in_sequence(self):
+        recipe = {"type": "m:sequenced_assembly", "sequence": [{"type": "m:energising"}], "results": [{"id": "m:iron"}]}
+        self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
+
+    def test_disables_removed_fluid(self):
+        recipe = {"type": "m:filling", "ingredients": [{"item": "m:iron"}, {"fluids": "m:potion", "amount": 25}],
+                  "results": [{"id": "m:iron"}]}
+        self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
+
+    def test_tag_of_only_removed_items_is_dead(self):
+        recipe = {"type": "m:shaped", "key": {"P": {"tag": "c:planks/crimson"}}, "result": {"id": "m:iron"}}
+        self.assertIsNone(rewrite_recipe(recipe, rules(), {"c:planks/crimson": ["m:crimson_planks"]})[0])
+
+    def test_explicit_disable(self):
+        recipe = {"type": "m:shaped", "key": {"I": {"item": "m:iron"}}, "result": {"id": "m:iron"}}
+        self.assertIsNone(rewrite_recipe(recipe, rules(), {}, "m:disabled")[0])
+
+    def test_unknown_substitute_is_rejected(self):
+        with self.assertRaises(Exception):
+            rules(items={"ban": ["m:slime_ball"], "substitute": {"m:slime_ball": {"item": "m:missing"}}})
+
+
+class LootTest(unittest.TestCase):
+    def test_removes_items_enchantments_and_empty_pools(self):
+        table = {"pools": [
+            {"entries": [{"type": "minecraft:item", "name": "m:ender_pearl"}]},
+            {"entries": [{"type": "minecraft:item", "name": "m:iron",
+                          "functions": [{"function": "minecraft:enchant_randomly"}, {"function": "minecraft:set_count"}]}]}]}
+        cleaned = clean_loot(table, rules())
+        self.assertEqual(len(cleaned["pools"]), 1)
+        self.assertEqual(cleaned["pools"][0]["entries"][0]["functions"], [{"function": "minecraft:set_count"}])
+
+    def test_untouched_table_is_not_rewritten(self):
+        self.assertIsNone(clean_loot({"pools": [{"entries": [{"type": "minecraft:item", "name": "m:iron"}]}]}, rules()))
+
+
+class GeneratedOutputTest(unittest.TestCase):
+    """The committed output must agree with the committed rules."""
+
+    def setUp(self):
+        config = (ROOT / "pack/config/item_obliterator.json5").read_text().split("\n", 1)[1]
+        self.removed = set(json.loads(config)["blacklisted_items"])
+
+    def test_generated_recipes_only_disable_or_avoid_removed_items(self):
+        for path in (ROOT / "pack/generated/data").glob("*/recipe/**/*.json"):
+            recipe = json.loads(path.read_text())
+            if "neoforge:conditions" in recipe:
+                continue
+            named = {value for value in json.dumps(recipe).replace('"', " ").split() if ":" in value}
+            self.assertFalse(named & self.removed, path)
+
+    def test_hand_written_recipes_avoid_removed_items(self):
+        for path in (ROOT / "pack/datapack/data").glob("*/recipe/**/*.json"):
+            named = {value for value in path.read_text().replace('"', " ").split() if ":" in value}
+            self.assertFalse(named & self.removed, path)
+
+    def test_spawn_guard_matches_rules(self):
+        guard = json.loads((ROOT / "pack/kubejs/config/countershaft-realism.json").read_text())
+        modifier = json.loads((ROOT / "pack/generated/data/countershaft/neoforge/biome_modifier/remove_fantasy_spawns.json").read_text())
+        self.assertEqual(guard["entities"], modifier["entity_types"])
+        self.assertIn("minecraft:creeper", guard["entities"])
+
+
+if __name__ == "__main__":
+    unittest.main()
