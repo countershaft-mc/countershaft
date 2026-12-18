@@ -4,7 +4,7 @@
       "id": "create:cogwheel"
     },
     "title": "Countershaft",
-    "description": "Milestones with no rewards and no required order.",
+    "description": "Work your way from andesite alloy to nuclear power.",
     "background": "minecraft:textures/block/polished_deepslate.png",
     "show_toast": false,
     "announce_to_chat": false

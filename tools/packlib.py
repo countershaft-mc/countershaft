@@ -178,13 +178,9 @@ def make_payload(pack):
         files[f"{resource}/assets/minecraft/textures/gui/title/background/panorama_{face}.png"] = (
             pack.root / f"assets/brand/panorama/panorama_{face}.png").read_bytes()
     files[f"{resource}/pack.mcmeta"] = json_bytes({"pack": {
-        "pack_format": meta["resource_pack_format"], "description": f"{name} · Make it run."}})
-    files[f"{resource}/assets/minecraft/texts/splashes.txt"] = (
-        "Make it run.\nOne more production line.\nHold W to Ponder.\n"
-        "Leave room for the railway.\nStart with one useful machine.\n"
-        "From the quarry to the kitchen.\nMind the stress capacity!\n").encode()
+        "pack_format": meta["resource_pack_format"], "description": f"{name} textures, names and handbook"}})
     files[f"{data}/pack.mcmeta"] = json_bytes({"pack": {
-        "pack_format": meta["data_pack_format"], "description": f"{name} handbook milestones and compatibility data"}})
+        "pack_format": meta["data_pack_format"], "description": f"{name} recipes, world changes and milestones"}})
     prefix = f"{data}/data/{namespace}"
     add_tree(files, pack.root / "pack/patchouli_books", "overrides/patchouli_books")
     book = {"patchouli:book": f"patchouli:{namespace}"}

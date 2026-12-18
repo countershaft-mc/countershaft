@@ -4,8 +4,8 @@
     "icon": {
       "id": "create:water_wheel"
     },
-    "title": "First Rotation",
-    "description": "Build a water wheel or windmill.",
+    "title": "First power",
+    "description": "Build a water wheel or a windmill.",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false

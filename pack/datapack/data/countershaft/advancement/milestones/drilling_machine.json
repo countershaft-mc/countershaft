@@ -4,7 +4,7 @@
     "icon": {
       "id": "createoreexcavation:drilling_machine"
     },
-    "title": "Deep Deposits",
+    "title": "Drilling machine",
     "description": "Build a drilling machine.",
     "frame": "goal",
     "show_toast": true,

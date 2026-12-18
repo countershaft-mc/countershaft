@@ -1,12 +1,12 @@
 {
-  "name": "Finding Answers",
+  "name": "Looking things up",
   "icon": "minecraft:spyglass",
   "category": "patchouli:basics",
   "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(li)Hover an item and press $(k:jei.showRecipe)$() for recipes or $(k:jei.showUses)$() for uses.$(li)Hold $(thing)W$() on a Create item to Ponder a working example.$(li)Jade names the block you point at and shows its status.$(br2)If a recipe looks unfamiliar, trust JEI. This pack rewrites many of them."
+      "text": "Hover over an item and press $(k:jei.showRecipe) to see how it's made, or $(k:jei.showUses) to see what it's used in.$(br2)Hold $(thing)W$() over a Create item to watch a Ponder scene showing how it works.$(br2)Jade shows the name and status of whatever block you're looking at."
     }
   ]
 }

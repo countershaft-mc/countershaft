@@ -1,29 +1,29 @@
-# Your first Countershaft workshop
+# Player guide
 
-Countershaft is an industrial pack set entirely in the Overworld. There is no magic, no monsters, and no other dimensions. Better tools come from better metals, and machines run on rotation, heat, or one electrical grid.
+Countershaft is a Create pack set in a more realistic Minecraft. The Nether, the End, monsters and magic are gone. You make progress by building machines and making better metals.
 
-The **Countershaft Handbook** arrives once per player when entering a world. It explains what works differently and tracks optional milestones, which also appear in the Countershaft advancement tab. Milestones have no rewards and no required order. Craft another handbook with a book and one block of andesite.
+You get the Countershaft Handbook the first time you join a world. It covers the same things as this page and has a list of milestones to work toward. If you lose it, craft a new one from a book and a block of andesite.
 
-## What is different
+## What's different
 
-- **One world.** Portals cannot be lit. Strongholds, fortresses, mansions, ancient cities, trial chambers, and ruined portals are gone.
-- **Real wildlife.** Zombies, skeletons, creepers, spiders, illagers, and raids are gone. Predators from Naturalist are the danger at night and in the wild. Animals drop bones.
-- **Seasons.** Crops grow only in some seasons. Hover a seed to see which, and check a calendar.
-- **No enchanting or potions.** Tools progress through wood, stone, copper, bronze, iron, steel, and diamond-tipped steel. Diamond tools and armor are made by tipping steel ones with diamonds on a sequenced assembly line.
-- **Deposits.** Only coal, iron, and copper generate as ordinary ore. Other metals appear as rare surface outcrops and as deposits you find with a vein finder and mine with a drilling machine.
-- **Industrial replacements.** Recipes that used fantasy items now use real materials. Burners replace Blaze Burners: light one with coal and flint, and superheat it with coal coke.
-- **One of each material.** Steel, bronze, tin, and the other metals exist once, whichever mod adds them.
-- **One grid.** TFMG electricity powers everything electric. Computers need no power.
-- **Trade.** Villagers trade emeralds. Village bounty boards ask for goods, including factory output, and top up rewards in Numismatics coins.
+- Portals won't light, so the Overworld is the only dimension. Strongholds, fortresses, mansions, ancient cities, trial chambers and ruined portals don't generate.
+- Zombies, skeletons, creepers, spiders and illagers are gone, and there are no raids. Bears, big cats, alligators and snakes from Naturalist will attack you instead.
+- Crops only grow in some seasons. Hover over a seed to see which.
+- Enchanting and brewing are gone. Tools go from wood and stone to copper, bronze, iron, steel and then diamond-tipped steel. You make diamond tools and armor by putting steel ones on a sequenced assembly line with a deployer holding diamonds.
+- Coal, iron and copper are the only ores that generate normally. Other metals show up as small surface outcrops, and you can drill a steady supply from deposits with a vein finder and a drilling machine.
+- Recipes that used fantasy items use real materials instead. The blaze burner is now a coal burner. Light it by crafting it with coal and flint, and feed it coal coke to superheat it.
+- Each metal exists as a single item, even when several mods add it.
+- TFMG is the only electrical system. Computers don't need power.
+- Villagers still trade for emeralds. Bounty boards in villages ask for goods and pay part of the reward in Numismatics coins.
 
-## First steps
+## Getting started
 
-1. Gather wood, iron, and andesite. Make andesite alloy, then shafts, cogwheels, and casings.
-2. Put a water wheel in flowing water and press iron into sheets.
-3. Find a tin outcrop, mix bronze, and build a burner.
-4. Make brass, survey a deposit, and build a drilling machine.
+1. Collect wood, iron and andesite, and make andesite alloy.
+2. Put a water wheel in flowing water and use it to press iron into sheets.
+3. Find a tin outcrop, make bronze, and build a burner.
+4. Make brass, find a deposit, and build a drilling machine.
 5. Build a blast furnace for steel, then a generator for electricity.
 
-Hover an item and press **R** for recipes or **U** for uses. For Create items, hold **W** to Ponder a working example. Jade explains the block you point at. Many recipes differ from their usual form, so trust JEI.
+Hover over an item and press **R** to see its recipes or **U** to see its uses. Hold **W** over a Create item to watch a Ponder scene. Jade shows the block you're looking at. Many recipes are different from usual, so check JEI.
 
-Create a fresh world for this pack. Minecraft may show an experimental-settings notice because of modded terrain. Distant Horizons builds distant terrain in the background; the first views need time to fill in. Shaders are disabled in the tested preset.
+Start a new world for this pack. Minecraft may warn about experimental settings because of the modded terrain. Distant Horizons fills in faraway terrain in the background, which takes a while the first time. Shaders are off in the tested settings.

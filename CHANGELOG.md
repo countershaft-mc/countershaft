@@ -2,16 +2,18 @@
 
 ## Unreleased
 
-- Removed fantasy: the Nether and End, hostile fantasy mobs, illagers and raids, enchanting, potions, and their structures and items.
-- Added TFMG, Create Ironworks, Create New Age, Create Big Cannons, Serene Seasons, Naturalist predators, Numismatics, Bountiful, and Villager Names, with one unified set of metals.
-- Replaced fantasy ingredients in every recipe, added coal burners, surface outcrops, drilled deposits, and a copper-to-diamond-tipped tool progression.
-- Replaced the written field guide with the Countershaft Handbook and optional reward-free milestones.
-- Replaced the title-screen panorama with dark stone tiles.
+- Removed the Nether, the End, monsters, illagers, raids, enchanting, brewing, and the items and structures that went with them.
+- Added TFMG, Create Ironworks, Create New Age, Create Big Cannons, Serene Seasons, Naturalist, Numismatics, Bountiful and Villager Names. Shared metals are merged into one item each.
+- Replaced fantasy ingredients in recipes and replaced the blaze burner with a coal burner.
+- Metals other than coal, iron and copper now come from surface outcrops and drilled deposits.
+- Added copper, bronze, steel and diamond-tipped steel tools.
+- Replaced the written guide with the Countershaft Handbook and a set of milestones.
+- Changed the title screen background to dark stone tiles.
 
 ## 0.1.0
 
-- Introduced Countershaft, a focused Create automation pack with 88 pinned upstream mods.
-- Added a mechanical belt-drive identity, launcher icon, pack resources, and an in-game field guide.
-- Set up bulk storage, grounded terrain defaults, and the tested Distant Horizons, C2ME, and mod-loading workarounds.
-- Included the placard, optional-loot, and catwalk compatibility data without modifying upstream mod JARs.
-- Added reproducible offline builds, a verified local Prism installer, and optional manual release workflows.
+- First version, a Create automation pack with 88 mods.
+- Added the belt-drive logo, launcher icon, title screen and an in-game guide.
+- Set up bulk storage, terrain settings, and fixes for Distant Horizons, C2ME and mod loading.
+- Fixed the Create Deco placard recipe, optional loot tables and catwalk collision without changing any mod JARs.
+- Added offline builds, a Prism installer and manual release workflows.

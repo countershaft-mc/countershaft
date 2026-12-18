@@ -1,10 +1,10 @@
 {
-  "parent": "countershaft:milestones/iron_sheet",
+  "parent": "countershaft:milestones/iron_sheets",
   "display": {
     "icon": {
       "id": "create:blaze_burner"
     },
-    "title": "Controlled Fire",
+    "title": "Burner",
     "description": "Light a burner.",
     "frame": "task",
     "show_toast": true,

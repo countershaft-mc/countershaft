@@ -4,8 +4,8 @@
     "icon": {
       "id": "minecraft:diamond_pickaxe"
     },
-    "title": "Diamond Edge",
-    "description": "Tip a steel tool with diamond.",
+    "title": "Diamond tools",
+    "description": "Make a diamond tool.",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false

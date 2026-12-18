@@ -1,0 +1,13 @@
+{
+  "name": "Iron sheets",
+  "icon": "create:iron_sheet",
+  "category": "patchouli:milestones",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:quest",
+      "trigger": "countershaft:milestones/iron_sheets",
+      "text": "Put a mechanical press over a depot or belt and feed it iron ingots."
+    }
+  ]
+}

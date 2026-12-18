@@ -57,6 +57,7 @@ class Rules:
         self.local_substitutes = [(re.compile(r["recipes"]), r["item"], r["with"]) for r in recipes.get("substitute", [])]
         self.features = [f for f in data["worldgen"]["remove_features"] if f in dump["placed_features"]]
         self.biomes = sorted(dump["biomes"])
+        self.blocks = data["worldgen"].get("replace_blocks", {})
         self.criteria = set(data.get("bounties", {}).get("ban_criteria", []))
         self.id_pattern = re.compile(r'"([a-z0-9_.-]+:[a-z0-9_./-]+)"')
 
@@ -252,6 +253,15 @@ def clean_loot(table, rules):
 
 # ---------------------------------------------------------------- data JARs
 
+def replace_blocks(node, blocks):
+    """Swap whole block IDs anywhere in a world-feature definition."""
+    if isinstance(node, dict):
+        return {key: replace_blocks(value, blocks) for key, value in node.items()}
+    if isinstance(node, list):
+        return [replace_blocks(value, blocks) for value in node]
+    return blocks.get(node, node) if isinstance(node, str) else node
+
+
 def clean_bounty_pool(pool, rules):
     """Drop Bountiful objectives and rewards that name removed content; None when nothing changes."""
     def removed(entry):
@@ -373,6 +383,7 @@ def generate(root, dump_path, jars):
     # Loot tables, structures, advancements, loot modifiers and bounty pools from the data JARs.
     advancements, hidden = {}, set()
     report["bounty_entries_removed"] = 0
+    report["replaced_block_features"] = []
     for name, data, text in read_data(jars):
         namespace, folder = name.split("/")[1:3]
         relative = "/".join(name.split("/")[3:])[:-5]
@@ -385,6 +396,12 @@ def generate(root, dump_path, jars):
             if isinstance(data, dict):
                 data = dict(data, biomes=[])
                 out[name] = data
+        elif (folder == "worldgen" and namespace != "minecraft" and isinstance(data, dict)
+              and relative.startswith(("configured_feature/", "placed_feature/"))):
+            replaced = replace_blocks(data, rules.blocks)
+            if replaced != data:
+                out[name] = replaced
+                report["replaced_block_features"].append(identifier)
         elif folder == "advancement" and isinstance(data, dict):
             advancements[identifier] = data
             if rules.mentions(text):

@@ -1,0 +1,17 @@
+{
+  "name": "Villages",
+  "icon": "numismatics:cog",
+  "category": "patchouli:world",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Villagers still trade for emeralds, and each one has a name.$(br2)Villages have bounty boards with requests for goods. Fill a request to get its reward plus some coins. From smallest to largest, the coins are the spur, bevel, sprocket, cog, crown and sun."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Many bounties ask for things a factory makes, like alloys, sheets, casings, mechanisms and tools.$(br2)Vendors and bank terminals let players buy and sell with each other using coins.",
+      "title": "Selling goods"
+    }
+  ]
+}

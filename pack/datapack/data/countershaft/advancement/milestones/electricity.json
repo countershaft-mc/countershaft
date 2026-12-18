@@ -4,7 +4,7 @@
     "icon": {
       "id": "tfmg:generator"
     },
-    "title": "Live Wire",
+    "title": "Electricity",
     "description": "Build a generator.",
     "frame": "goal",
     "show_toast": true,

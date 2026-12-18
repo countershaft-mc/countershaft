@@ -83,6 +83,8 @@ ban_patterns = [
   "^[a-z0-9_]+:.*(blaze_rod|blaze_powder|ender_pearl|ender_eye|wither_skull|dragon_head|chorus).*",
   "^[a-z0-9_]+:.*(froglight|froglass|infested_).*",
   "^railways:track_(incomplete_)?ender.*",
+  # Chipped variants of removed blocks. Basalt, blackstone, obsidian, magma and quartz stay for building.
+  "^chipped:.*(ancient_debris|crying_obsidian|gilded_blackstone|nether_wart|nether_vine|nether_pumpkin|end_pumpkin|end_purple|soul_lantern|lodestone).*",
   # Spawn eggs for every creature that no longer exists
   "^minecraft:(allay|blaze|bogged|breeze|cave_spider|creeper|drowned|elder_guardian|ender_dragon|enderman|endermite|evoker|ghast|giant|glow_squid|guardian|hoglin|husk|illusioner|iron_golem|magma_cube|mooshroom|phantom|piglin|piglin_brute|pillager|ravager|shulker|silverfish|skeleton|skeleton_horse|slime|sniffer|snow_golem|spider|stray|strider|vex|vindicator|warden|witch|wither|wither_skeleton|zoglin|zombie|zombie_horse|zombie_villager|zombified_piglin)_spawn_egg$",
   # Unrealistic Ironworks equipment
@@ -241,4 +243,15 @@ remove_features = [
   "minecraft:ore_gold", "minecraft:ore_gold_lower", "minecraft:ore_gold_extra", "minecraft:ore_infested",
   "create:zinc_ore", "create_ironworks:tin_ore", "create_ironworks:deepslate_tin_ore", "create_ironworks:raw_tin_block",
   "tfmg:lead_ore", "tfmg:nickel_ore", "tfmg:lithium_ore", "create_new_age:thorium_ore", "create_new_age:magnetite_block",
+  "terralith:cave/frostfire/frostfire_patch",
 ]
+
+# Nether blocks that mod world features place in the Overworld, and what they place instead.
+[worldgen.replace_blocks]
+"minecraft:crimson_nylium" = "minecraft:podzol"
+"minecraft:netherrack" = "minecraft:granite"
+"minecraft:crimson_roots" = "minecraft:fern"
+"minecraft:warped_nylium" = "minecraft:moss_block"
+"minecraft:warped_roots" = "minecraft:cornflower"
+"minecraft:soul_lantern" = "minecraft:lantern"
+"minecraft:stripped_warped_stem" = "minecraft:stripped_dark_oak_log"

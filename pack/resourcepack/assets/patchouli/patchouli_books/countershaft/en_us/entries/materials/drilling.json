@@ -1,17 +1,17 @@
 {
-  "name": "Surveying and Drilling",
+  "name": "Surveying and drilling",
   "icon": "createoreexcavation:vein_finder",
   "category": "patchouli:materials",
   "sortnum": 8,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Use a $(item)vein finder$() on the ground to see whether a deposit lies under the current chunk.$(br2)Place a $(item)drilling machine$() in that chunk and give it rotation. It produces ore for as long as it turns. Some deposits also need drilling fluid; JEI lists the needs of each one."
+      "text": "Use a $(item)vein finder$() on the ground to check for a deposit under the chunk you're in.$(br2)If there is one, put a $(item)drilling machine$() in that chunk and power it. It produces ore for as long as it runs. Some deposits also need drilling fluid. JEI lists what each one needs."
     },
     {
       "type": "patchouli:spotlight",
       "item": "createoreexcavation:drilling_machine",
-      "text": "Every metal beyond coal, iron and copper has a deposit."
+      "text": "Every ore that doesn't generate normally has its own deposit."
     }
   ]
 }

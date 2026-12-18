@@ -293,9 +293,9 @@ class InstallTests(Fixture):
         merged = prism.preserve_dh_identity(old, preset)
         self.assertIn('serverId = "local-id"', merged)
         self.assertEqual(merged, prism.preserve_dh_identity(merged, preset))
-        options = prism.merge_options('fov:0.2\nresourcePacks:["vanilla","file/UserPack"]\n',
-                                      'fov:0.5\nresourcePacks:["vanilla","file/Countershaft"]\n')
-        self.assertIn('resourcePacks:["vanilla","file/UserPack","file/Countershaft"]', options)
+        options = prism.merge_options('fov:0.2\nresourcePacks:["vanilla","file/Countershaft","file/UserPack","mod_resources"]\n',
+                                      'fov:0.5\nresourcePacks:["vanilla","mod_resources","file/Countershaft"]\n')
+        self.assertIn('resourcePacks:["vanilla","file/UserPack","mod_resources","file/Countershaft"]', options)
 
 
 class ProcessTests(unittest.TestCase):

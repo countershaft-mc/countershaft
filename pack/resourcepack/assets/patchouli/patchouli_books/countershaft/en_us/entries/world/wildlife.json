@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Zombies, skeletons, creepers, spiders and the rest are gone, along with illagers and raids. Nights are dark but not haunted.$(br2)The danger comes from real animals: bears, big cats, alligators, snakes and other predators. Give them room, and carry a weapon in the wild."
+      "text": "Zombies, skeletons, creepers, spiders and illagers are gone, and there are no raids.$(br2)Bears, big cats, alligators and snakes will attack you, so give them space and keep a weapon on you when you travel."
     },
     {
       "type": "patchouli:text",
-      "text": "Animals drop bones as well as meat and hides. Crush or craft them into bone meal for your farms.",
+      "text": "Animals drop bones as well as meat and hides. Turn them into bone meal for your crops.",
       "title": "Bones"
     }
   ]

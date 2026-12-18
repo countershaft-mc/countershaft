@@ -1,7 +1,7 @@
 name = "Countershaft"
 slug = "countershaft"
 version = "0.1.0"
-summary = "A focused Create automation pack. Start with a workshop. Build a system."
+summary = "A Create automation pack for a more realistic Minecraft, with no Nether, End, monsters or magic."
 minecraft = "1.21.1"
 neoforge = "21.1.268"
 java = 21

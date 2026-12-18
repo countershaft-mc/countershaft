@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from realism import Rules, clean_bounty_pool, clean_loot, rewrite_recipe  # noqa: E402
+from realism import Rules, clean_bounty_pool, clean_loot, replace_blocks, rewrite_recipe  # noqa: E402
 
 
 def rules(**overrides):
@@ -115,6 +115,13 @@ class BountyPoolTest(unittest.TestCase):
 
     def test_untouched_pool_is_not_rewritten(self):
         self.assertIsNone(clean_bounty_pool({"content": {"iron": {"type": "item", "content": "m:iron"}}}, rules()))
+
+
+class WorldFeatureTest(unittest.TestCase):
+    def test_replaces_whole_block_ids_only(self):
+        feature = {"state": {"Name": "minecraft:netherrack"}, "targets": ["minecraft:netherrack_slab", "minecraft:stone"]}
+        self.assertEqual(replace_blocks(feature, {"minecraft:netherrack": "minecraft:granite"}),
+                         {"state": {"Name": "minecraft:granite"}, "targets": ["minecraft:netherrack_slab", "minecraft:stone"]})
 
 
 class GeneratedOutputTest(unittest.TestCase):

@@ -1,5 +1,5 @@
 {
-  "name": "Deep Deposits",
+  "name": "Drilling machine",
   "icon": "createoreexcavation:drilling_machine",
   "category": "patchouli:milestones",
   "sortnum": 7,
@@ -7,7 +7,7 @@
     {
       "type": "patchouli:quest",
       "trigger": "countershaft:milestones/drilling_machine",
-      "text": "A drilling machine over a deposit produces ore for as long as it turns. This is the dependable source of every metal beyond coal, iron and copper."
+      "text": "Place it in a chunk with a deposit and power it to start mining ore."
     }
   ]
 }

@@ -152,7 +152,10 @@ def merge_options(current, defaults, previous=None):
             raise ValueError("resourcePacks must be an array of names")
     except (ValueError, TypeError) as error:
         raise PackError(f"Cannot read the existing resource-pack selection: {error}") from error
-    new["resourcePacks"] = json.dumps(list(dict.fromkeys([*packs, *wanted])), separators=(",", ":"))
+    # The pack's own resource pack goes last so it overrides mod resources such as Create's models and names.
+    own = [name for name in wanted if name.startswith("file/")]
+    order = [name for name in packs if name not in own] + [name for name in wanted if name not in own] + own
+    new["resourcePacks"] = json.dumps(list(dict.fromkeys(order)), separators=(",", ":"))
     if previous is not None:
         new = {key: value for key, value in new.items()
                if key == "resourcePacks" or key not in old or previous.get(key) != value}
@@ -198,7 +201,7 @@ def instance_config(current, pack, java, instance):
                 "ExportName": pack.meta["name"], "ExportVersion": pack.meta["version"],
                 "ExportSummary": pack.meta["summary"], "ManagedPack": "false", "AutomaticJava": "true",
                 "OverrideMemory": "true", "MaxMemAlloc": str(pack.meta["memory_mib"]), "MinMemAlloc": "512",
-                "notes": f"{pack.meta['name']} {pack.meta['version']} | Make it run. | Rebuild with ./countershaft install."}
+                "notes": f"{pack.meta['name']} {pack.meta['version']}. Update it with ./countershaft install."}
     if java:
         settings.update(OverrideJavaLocation="true", JavaPath=str(java))
     elif "JavaPath=" not in body:

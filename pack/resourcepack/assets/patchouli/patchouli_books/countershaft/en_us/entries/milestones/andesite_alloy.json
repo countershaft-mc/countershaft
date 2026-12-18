@@ -1,5 +1,5 @@
 {
-  "name": "Andesite Age",
+  "name": "Andesite alloy",
   "icon": "create:andesite_alloy",
   "category": "patchouli:milestones",
   "sortnum": 0,
@@ -7,7 +7,7 @@
     {
       "type": "patchouli:quest",
       "trigger": "countershaft:milestones/andesite_alloy",
-      "text": "Mix andesite with iron nuggets to make andesite alloy. It builds shafts, cogwheels and casings, so this is the first material worth automating."
+      "text": "Combine andesite with iron nuggets. Shafts, cogwheels and casings all need andesite alloy."
     }
   ]
 }

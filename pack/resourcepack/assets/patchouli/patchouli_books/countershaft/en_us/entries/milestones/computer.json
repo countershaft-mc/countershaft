@@ -1,5 +1,5 @@
 {
-  "name": "Automated Control",
+  "name": "Computers",
   "icon": "computercraft:computer_normal",
   "category": "patchouli:milestones",
   "sortnum": 11,
@@ -7,7 +7,7 @@
     {
       "type": "patchouli:quest",
       "trigger": "countershaft:milestones/computer",
-      "text": "Computers need no power. They read and control machines through redstone and peripherals."
+      "text": "Computers don't need power. Connect one to your machines with redstone or peripherals."
     }
   ]
 }

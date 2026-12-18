@@ -1,6 +1,6 @@
 {
   "name": "Milestones",
-  "description": "Optional goals. Completed milestones are checked off here and in the Countershaft advancement tab. None give rewards.",
+  "description": "Goals to work toward, roughly in order.",
   "icon": "create:clipboard",
   "sortnum": 4
 }

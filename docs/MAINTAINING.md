@@ -1,10 +1,12 @@
-# Maintain Countershaft
+# Maintaining Countershaft
 
 ## Change the pack
 
-Keep identity and version numbers in `pack.toml`. The builder reads that file for the archive name, manifest, guide title, resource-pack descriptions, launcher metadata, and publishing plan.
+Keep the pack name and version numbers in `pack.toml`. The build uses it for the archive name, the manifest, pack descriptions, launcher details and publishing.
 
-Edit the presets in `pack/config/`, the handbook in `pack/patchouli_books/` and `pack/resourcepack/assets/patchouli/`, and the player documentation in `docs/`. Handbook milestones are advancements in `pack/datapack/data/countershaft/advancement/milestones/`; the build rejects broken links, missing categories, missing milestones, and milestone rewards. Build output belongs in `dist/`; do not edit it. `pack/datapack/` holds adapted upstream compatibility data. `pack/compatibility-patches.json` records the patches to recheck when their mods change.
+Settings live in `pack/config/` and player docs in `docs/`. The handbook's `book.json` is in `pack/patchouli_books/`, and its pages are in `pack/resourcepack/assets/patchouli/`. Milestones are advancements in `pack/datapack/data/countershaft/advancement/milestones/`. The build fails on broken handbook links, missing categories or milestones, and milestones with rewards.
+
+The build writes to `dist/`, so don't edit anything there. `pack/datapack/` holds hand-written data and fixes for other mods. `pack/compatibility-patches.json` lists the fixes to recheck when those mods update.
 
 To change mods, test a separate Prism instance first. Then resolve its enabled JARs into a new lock:
 
@@ -12,20 +14,27 @@ To change mods, test a separate Prism instance first. Then resolve its enabled J
 ./countershaft lock --mods "/path/to/test-instance/minecraft/mods"
 ```
 
-The resolver matches file hashes against Modrinth, records the exact official files and licenses, and checks required dependencies before replacing `mods.lock.json`. It refuses unresolved mods and incompatible game/loader metadata. Disabled JARs are excluded. It never updates or installs the source instance.
+The resolver looks up each file's hash on Modrinth, records the official download and license, and checks dependencies before it replaces `mods.lock.json`. It stops if a mod isn't on Modrinth or doesn't support this game and loader version. It skips disabled JARs and never changes the test instance.
 
-Recheck compatibility data whenever Create Deco, Copycats+, Create: Connected, Steam 'n' Rails, or their optional integrations change. Remove obsolete patches instead of carrying stale overrides forward.
+Recheck the compatibility data when Create Deco, Copycats+, Create: Connected or Steam 'n' Rails update. Delete fixes that are no longer needed.
 
 ## Regenerate the realism data
 
-Edit `pack/realism.toml`, not `pack/generated/`. The generator needs a dump of the loaded game data, taken from a dedicated server with every locked mod and a KubeJS dump script. Take the dump **without** `pack/generated/`, Almost Unified, and the Item Obliterator config: each hides recipes the generator must see. Then run:
+Edit `pack/realism.toml`, not `pack/generated/`. The generator reads a dump of a running server's data:
+
+1. Set up a NeoForge dedicated server with the locked mods and the built pack's `overrides/` folder.
+2. Delete the files from `pack/generated/`, the Almost Unified JAR and `config/item_obliterator.json5` from that server. Each of them hides recipes the generator needs to see.
+3. Copy `tools/realism-dump.js` into the server's `kubejs/server_scripts/`, start the server once, and stop it. The dump is `kubejs/dump.json`.
+4. Run the generator:
 
 ```sh
-./countershaft realism --dump baseline-dump.json --mods /path/to/locked/mods \
+./countershaft realism --dump kubejs/dump.json --mods /path/to/locked/mods \
   --minecraft-data /path/to/server-1.21.1-extra.jar
 ```
 
-The command rewrites `pack/generated/`, the Item Obliterator config, and the KubeJS spawn list, and writes a review report to `.audit/realism-report.json`. Check its orphaned items and hand-written data problems. Recipes that mods generate at runtime cannot be overridden by file; the report lists them. Rerun the generator after any mod change, then boot a server with the built pack and confirm no loaded recipe or tag still names a removed item.
+The generator rewrites `pack/generated/`, the Item Obliterator config and the KubeJS spawn list. It also writes `.audit/realism-report.json`. Look at the orphaned items and hand-written data problems in that report. Some mods create recipes while the game loads, and those can't be overridden by a file. The report lists them.
+
+Run the generator again after any mod change. Then start a server with the full built pack and check that no loaded recipe or tag still uses a removed item.
 
 ## Verify a release
 
@@ -36,36 +45,36 @@ python3 -m unittest discover -s tests -v
 ./countershaft install --instance "Countershaft QA"
 ```
 
-Close Prism and Minecraft before installing. Open the QA instance, create a fresh world, check Ponder and recipes, build a small powered machine, and wait for DH terrain. Save, restart, and confirm the handbook was delivered once and its milestones appear. Inspect `logs/latest.log` and `logs/debug.log` for new failures. Keep evidence in `verification/`, which is ignored by Git. Delete only the disposable QA instance after testing.
+Close Prism and Minecraft before installing. In the QA instance, create a new world, check Ponder and some recipes, build a small powered machine, and wait for Distant Horizons to load terrain. Save and restart, then check that you got one handbook and that the milestones show up. Look through `logs/latest.log` and `logs/debug.log` for new errors. Keep screenshots and notes in `verification/`, which Git ignores. When you're done, delete the QA instance and nothing else.
 
-The local installer replaces the entire mod list and the pack's named data/resource directories. Additional JARs are backed up and removed from the active mod list. Saves and other personal folders remain.
+The installer replaces the whole mod list and the pack's own data and resource folders. It backs up any extra JARs and takes them out of the mods folder. Saves and other personal folders aren't touched.
 
-The installation marker records hashes of the shipped config files and the original game-option defaults. On later installs, unchanged presets keep the current local settings, including mod-generated files. A changed preset replaces that file, and a removed preset file is removed from active config. A newly introduced preset applies once. Changed game-option defaults also apply once. The Countershaft resource pack stays enabled, and DH's generated local identity is retained. Use `--reset-config` to restore all mod settings and listed game options to the source preset. The transaction backs up every replaced directory before either operation.
+Each install records hashes of the config files it shipped and of the default game options. On the next install, a config file whose preset hasn't changed keeps the player's version. A changed preset replaces the file, and a preset deleted from the pack is deleted from the instance. New presets and changed game-option defaults apply once. The Countershaft resource pack is always enabled and loads after the mods' resources. Distant Horizons keeps its local ID. `--reset-config` puts every mod setting and listed game option back to the preset. Either way, the installer backs up each folder it replaces first.
 
-Prism's component caches are retained when their game and loader versions match. The installer prefers the stable entry path for a bundled Java runtime. If Prism removes that runtime, rerun the installer or let Prism select Java 21 in the instance settings.
+Prism's cached game and loader files are kept when their versions match. The installer points the instance at Prism's bundled Java 21 when it exists. If Prism removes that Java, run the installer again or pick Java 21 in the instance settings.
 
-Installations are staged on the Prism filesystem. Each changed path has a backup and a write-ahead journal. Normal failures roll back immediately. After an interrupted process, the next install restores the pending transaction before trying again. Do not open Prism while installation is running. Backups are retained until you remove them.
+The installer stages files on the same disk as Prism and keeps a backup and a journal entry for each change. If something fails, it rolls back right away. If the process is killed partway through, the next install finishes the rollback before it starts again. Don't open Prism during an install. Backups stay until you delete them.
 
-## Future GitHub workflows
+## GitHub workflows
 
-`build.yml` tests on Linux and macOS, builds the pack, and retains a downloadable artifact. It runs on pushes, pull requests, or manual requests. No account secrets are needed.
+`build.yml` runs the tests on Linux and macOS, builds the pack, and saves it as a downloadable artifact. It runs on pushes, pull requests and manual runs, and needs no secrets.
 
-`release.yml` runs manually. Its default destination is **artifact-only**. Other choices are a draft GitHub release or an unlisted version on an existing Modrinth project. A tag or push never publishes anything.
+`release.yml` only runs manually. By default it just builds an artifact. It can also make a draft GitHub release or an unlisted version on an existing Modrinth project. Tags and pushes never publish anything.
 
-Before enabling a destination:
+Before turning on publishing:
 
-1. Resolve distribution permissions for adapted third-party data, especially the reserved Copycats+ data. Preserve applicable source and license obligations. Hosting the repository or uploading CI artifacts also distributes that data; keep both private until this is settled.
-2. Host the repository yourself. Configure a protected GitHub environment named `publishing`, preferably with a required reviewer.
+1. Get permission to redistribute the third-party data, especially the Copycats+ data, which is all rights reserved, and meet each license's terms. Hosting the repository or uploading CI artifacts also counts as distributing it, so keep both private until this is sorted out.
+2. Host the repository yourself and create a protected GitHub environment named `publishing`, ideally with a required reviewer.
 3. Set the repository variable `COUNTERSHAFT_ENABLE_PUBLISHING` to `true` and set `publishing.enabled = true` in `pack.toml`.
-4. For Modrinth, enter its project ID in `pack.toml` and add an environment secret named `MODRINTH_TOKEN` with version-creation permission. No secret is needed for GitHub's built-in token.
-5. Run the release workflow manually, choose a destination, and enter the exact current `slug-version` as confirmation.
+4. For Modrinth, put the project ID in `pack.toml` and add an environment secret named `MODRINTH_TOKEN` that can create versions. GitHub releases use the built-in token.
+5. Run the release workflow, choose where to publish, and type the current `slug-version` to confirm.
 
-Preview release metadata locally without sending a request:
+To preview the release details without sending anything:
 
 ```sh
 python3 tools/publish.py --target modrinth
 ```
 
-The default is a dry run. The script also checks the source publication switch and exact version confirmation before accepting `--publish`. Publication has not been tested against a hosted project; no remote, credential, or hosted project is created by local setup.
+This is a dry run by default. With `--publish`, the script still requires the publishing switch in `pack.toml` and the exact version confirmation. Publishing hasn't been tested against a real project yet.
 
-CurseForge needs a separate export format and project mapping. The Modrinth-format archive is not claimed to be a CurseForge distribution.
+CurseForge needs its own export format and project setup. The Modrinth archive won't work there.

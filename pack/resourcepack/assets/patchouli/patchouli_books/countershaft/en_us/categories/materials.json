@@ -1,6 +1,6 @@
 {
   "name": "Materials",
-  "description": "Ores, deposits, alloys and the tool tiers.",
+  "description": "Where metals come from, how to make alloys, and which tools to make with them.",
   "icon": "create:crushed_raw_iron",
   "sortnum": 2
 }

@@ -6,17 +6,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Countershaft keeps the parts of Minecraft that feel like work you could actually do: building, farming, mining and trade. It removes the magic around them.$(br2)The game is about machines. Start with one useful one, automate what you keep running short of, and grow from there."
+      "text": "Countershaft is a Create pack set in a more realistic Minecraft. The Nether, the End, monsters and magic are gone. You make progress by building machines and making better metals.$(br2)This book only covers what's different from regular Minecraft and Create. For recipes and how machines work, use JEI and Ponder."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(thing)Overworld only.$() Portals cannot be lit.$(li)$(thing)No monsters.$() Predators replace them.$(li)$(thing)No enchanting or potions.$() Better tools come from better metals.$(li)$(thing)Deposits.$() Most metals are drilled, not mined.$(li)$(thing)One grid.$() TFMG electricity powers everything electric.",
-      "title": "What Changed"
+      "text": "$(li)Portals won't light, so the Overworld is the only dimension.$(li)There are no monsters. Predators are the danger now.$(li)Enchanting and brewing are gone. Better tools come from better metals.$(li)Most metals are drilled from deposits instead of mined from ore.$(li)TFMG is the only electrical system.",
+      "title": "What's changed"
     },
     {
       "type": "patchouli:text",
-      "text": "Fantasy ingredients have industrial replacements. Recipes that used blaze rods, ender pearls, slime or similar now use rebar, transmitters, honey and other real materials.$(br2)Lost this handbook? Craft another from a book and a block of andesite.",
-      "title": "Replacements"
+      "text": "Recipes that used fantasy items use real materials instead. For example, blaze rods became rebar, ender pearls became transmitters, and slime became honey. JEI always shows the current recipe.$(br2)If you lose this book, craft a new one from a book and a block of andesite.",
+      "title": "Replaced items"
     }
   ]
 }

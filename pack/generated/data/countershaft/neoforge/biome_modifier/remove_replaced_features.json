@@ -177,6 +177,7 @@
     "tfmg:nickel_ore",
     "tfmg:lithium_ore",
     "create_new_age:thorium_ore",
-    "create_new_age:magnetite_block"
+    "create_new_age:magnetite_block",
+    "terralith:cave/frostfire/frostfire_patch"
   ]
 }

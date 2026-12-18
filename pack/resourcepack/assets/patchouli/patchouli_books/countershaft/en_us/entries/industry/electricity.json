@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "TFMG electricity is the only grid. A $(item)generator$() turns rotation into power. Cables carry it to electric machines, and electric motors turn it back into rotation.$(br2)A $(item)converter$() feeds devices that use other mods' energy."
+      "text": "TFMG's grid is the only electrical system in the pack. A $(item)generator$() turns rotation into electricity, cables carry it, and electric motors turn it back into rotation.$(br2)Use a $(item)converter$() to power machines from other mods that run on FE."
     },
     {
       "type": "patchouli:text",
-      "text": "Computers and their peripherals need no power. They read and control machines through redstone and peripherals, so they fit any build.",
+      "text": "Computers don't need power. They connect to machines through redstone and peripherals.",
       "title": "Computers"
     }
   ]

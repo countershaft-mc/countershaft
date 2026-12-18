@@ -1,6 +1,8 @@
 {
   "replace": false,
-  "values": [],
+  "values": [
+    "minecraft:redstone_lamp"
+  ],
   "remove": [
     "minecraft:glowstone",
     "chipped:broken_glowstone",
@@ -10,6 +12,7 @@
     "chipped:edged_glowstone_lantern",
     "chipped:fancy_glowstone_lantern",
     "chipped:framed_glowstone_lantern",
+    "chipped:glowing_lodestone_side",
     "chipped:glowstone_lantern",
     "chipped:hived_glowstone",
     "chipped:inlayed_glowstone",

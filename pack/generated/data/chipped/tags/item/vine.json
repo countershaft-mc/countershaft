@@ -2,6 +2,7 @@
   "replace": false,
   "values": [],
   "remove": [
+    "chipped:nether_vine",
     "chipped:warped_vine"
   ]
 }

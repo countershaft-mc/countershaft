@@ -1,5 +1,5 @@
 {
-  "name": "Live Wire",
+  "name": "Electricity",
   "icon": "tfmg:generator",
   "category": "patchouli:milestones",
   "sortnum": 10,
@@ -7,7 +7,7 @@
     {
       "type": "patchouli:quest",
       "trigger": "countershaft:milestones/electricity",
-      "text": "A generator turns rotation into electricity for the TFMG grid, the only electrical system in the pack."
+      "text": "Connect a generator to a rotating shaft to start producing electricity."
     }
   ]
 }

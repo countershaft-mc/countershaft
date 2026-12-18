@@ -4,8 +4,8 @@
     "icon": {
       "id": "tfmg:steel_ingot"
     },
-    "title": "Industrial Steel",
-    "description": "Cast your first steel ingot.",
+    "title": "Steel",
+    "description": "Make a steel ingot.",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false

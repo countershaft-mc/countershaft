@@ -4,7 +4,7 @@
     "icon": {
       "id": "computercraft:computer_normal"
     },
-    "title": "Automated Control",
+    "title": "Computers",
     "description": "Build a computer.",
     "frame": "task",
     "show_toast": true,

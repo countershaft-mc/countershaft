@@ -1,21 +1,24 @@
 # Pack notes
 
-Countershaft keeps Create at the center and removes fantasy. Storage Drawers handles bulk materials, JEI and Ponder explain recipes and machines, and railways connect distant production sites. Food automation, ComputerCraft, and aircraft give a workshop somewhere to grow without a compulsory progression tree.
+Create is the center of the pack. Storage Drawers holds bulk materials, JEI and Ponder explain recipes and machines, and trains link distant sites. Farmer's Delight, ComputerCraft and the aircraft mods give players other things to automate. Terrain comes from Terralith, Tectonic and Streams Reflowing, with the Skylands turned off.
 
-Terralith, Tectonic, and Streams Reflowing shape the setting. Skylands are disabled and vanilla stone generation remains available for construction materials.
+## Removed content
 
-## Realism
+Countershaft has only the Overworld and no magic. It removes Nether and End content, hostile fantasy mobs, illagers, raids, enchanting, potions, elytra, sniffers and the structures tied to them. Naturalist predators replace the monsters, and Serene Seasons makes farming plan around the year. Real rocks like basalt, blackstone, obsidian, magma and quartz stay available for building.
 
-The pack is Overworld-only and has no magic. Nether and End content, hostile fantasy mobs, illagers and raids, enchanting, potions, elytra, sniffers, and their structures are removed. Naturalist predators and Serene Seasons replace the threat and pacing they gave.
+`pack/realism.toml` lists what to remove and what replaces it. `tools/realism.py` applies those rules to the recipes, tags, loot tables, advancements, bounty pools and world features of every locked mod, and writes the results to `pack/generated/`. When a mod feature places a Nether block in the Overworld, the generator swaps it for an Overworld block from the same file. A KubeJS script blocks removed mobs from spawning and players from changing dimension, and Item Obliterator hides removed items.
 
-- **Industry.** TFMG, Create Ironworks, Create New Age, and Create Big Cannons extend Create. Almost Unified merges their shared metals into one item each, preferring Create, then TFMG, then Ironworks.
-- **Power.** TFMG's grid is the only electrical system. Create New Age remains for its reactor and heat network into Create boilers; its own electricity items are removed. ComputerCraft needs no power.
-- **Ores.** Only coal, iron, and copper generate as ordinary ore. Tin, zinc, gold, lead, nickel, lithium, thorium, and sulfur come from rare surface outcrops and from Create Ore Excavation deposits.
-- **Tools.** Copper, bronze, steel, and diamond-tipped steel tiers follow stone. Diamond tools and armor are made from steel ones on a sequenced assembly line.
-- **Replacements.** Every recipe that used a removed item uses an industrial substitute or is disabled. The Blaze Burner is a coal burner, renamed and remodeled through the Countershaft resource pack.
-- **Villages.** Villagers keep emerald trades and gain names. Bountiful boards ask for goods and pay the remainder of each reward in Numismatics coins.
+## Industry
 
-`pack/realism.toml` declares the removals and substitutions. `tools/realism.py` applies them to every recipe, tag, loot table, advancement, bounty pool, and world feature in the locked mods, and writes the result to `pack/generated/`. A KubeJS script cancels banned spawns and dimension travel as a last guard, and Item Obliterator hides removed items.
+TFMG, Create Ironworks, Create New Age and Create Big Cannons add to Create. Almost Unified merges the metals they share, so each metal is one item. It prefers Create's version, then TFMG's, then Ironworks'.
+
+TFMG's grid is the only electrical system. New Age stays for its reactor and its heat pipes, which can heat Create boilers. Its own electrical items are removed. ComputerCraft needs no power.
+
+Coal, iron and copper are the only ores that generate normally. Tin, zinc, gold, lead, nickel, lithium, thorium and sulfur come from rare surface outcrops and from Create Ore Excavation deposits.
+
+The tool tiers after stone are copper, bronze, iron, steel and diamond-tipped steel. Diamond tools and armor come from steel ones on a sequenced assembly line. Recipes that used removed items use a real material instead, or are turned off. The blaze burner is a coal burner, with new models and names in the Countershaft resource pack.
+
+Villagers keep their emerald trades and get names. Bountiful boards ask for goods, including factory goods, and pay the rest of each reward in Numismatics coins.
 
 ## Tested preset
 
@@ -31,12 +34,12 @@ The pack is Overworld-only and has no magic. Nether and End content, hostile fan
 | Supplementaries generated road signs | Disabled | Avoids a background-generation block-entity failure; crafted way signs remain enabled |
 | Shader pack | None | The tested Aeronautics, Iris, and DH combination |
 
-The data pack uses Moonlight's global-data-pack loader, already present in the mod set. It supplies the handbook milestones, the realism data, the outcrops and deposits, repairs the Create Deco placard ingredient, conditions optional expansion loot tables on their required items, and supplies catwalk physics through a block tag. Mod JARs remain unchanged. See [third-party notices](THIRD-PARTY.md).
+The data pack loads through Moonlight's global data packs, so it applies to every world. Besides the realism data, the milestones, and the outcrops and deposits, it fixes three things in other mods. It corrects the Create Deco placard recipe, only enables optional loot tables when their items exist, and gives catwalks their collision through a block tag. No mod JARs are changed. See the [third-party notices](THIRD-PARTY.md).
 
-Aeronautics, Sable, and the Steam 'n' Rails beta are the most compatibility-sensitive parts of the pack. Shader combinations and dedicated servers need separate testing. This is a client pack verified in singleplayer; no server distribution is included.
+Aeronautics, Sable and the Steam 'n' Rails beta are the mods most likely to break. Shaders and dedicated servers haven't been tested. The pack is tested in singleplayer only, and there's no server download.
 
-## Verification scope
+## What gets tested
 
-The build checks archive contents against source, safe paths, mod dependencies, hashes, portable configuration, handbook links and milestones, and the generated realism data against its rules. Installer tests cover repeat installation, personal files, replaced-file backups, interrupted transactions, rejected symlinks, and corrupt downloads.
+The build compares the archive with the source and checks paths, mod dependencies, hashes, settings, the handbook's links and milestones, and the generated data against its rules. The installer tests cover reinstalling, personal files, backups of replaced files, interrupted installs, symlinks and corrupt downloads.
 
-Live Minecraft verification is recorded separately under the ignored `verification/` directory. A generated disposable world lets the check enter an actual game without UI automation. It does not test the Create New World screen or Prism's graphical Import dialog. Test-world settings are never included in the pack.
+Results from running the actual game go in the `verification/` folder, which Git ignores. The check generates a throwaway world so it can load into the game without clicking through menus. That means it doesn't test the Create New World screen or Prism's Import dialog. The test world's settings never ship in the pack.

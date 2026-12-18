@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "chipped:end_pumpkin",
+    "chipped:end_pumpkin_purple",
+    "chipped:nether_pumpkin"
+  ]
+}

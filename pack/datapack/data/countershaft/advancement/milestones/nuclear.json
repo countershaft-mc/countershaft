@@ -4,8 +4,8 @@
     "icon": {
       "id": "create_new_age:reactor_rod"
     },
-    "title": "Fission",
-    "description": "Build a reactor rod.",
+    "title": "Nuclear power",
+    "description": "Make a reactor rod.",
     "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": false

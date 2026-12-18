@@ -1,18 +1,17 @@
 {
-  "name": "Tool Tiers",
+  "name": "Tool tiers",
   "icon": "create_ironworks:steel_pickaxe",
   "category": "patchouli:materials",
   "sortnum": 10,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(li)Wood$(li)Stone$(li)Copper$(li)Bronze$(li)Iron$(li)Steel$(li)Diamond-tipped steel$(br2)There is no enchanting. Each tier lasts longer and digs faster than the one before it.",
-      "title": "From Stone to Steel"
+      "text": "From weakest to strongest:$(li)Wood$(li)Stone$(li)Copper$(li)Bronze$(li)Iron$(li)Steel$(li)Diamond-tipped steel$(br2)There's no enchanting, so moving up a tier is the only way to get better tools."
     },
     {
       "type": "patchouli:text",
-      "text": "Diamond tools are not crafted on a table. Run a steel tool through a sequenced assembly with a deployer holding diamonds and a press. Armor works the same way.",
-      "title": "Diamond Tipping"
+      "text": "You can't make diamond tools on a crafting table. Put a steel tool on a sequenced assembly line with a deployer holding diamonds and a press instead. Diamond armor works the same way, starting from steel armor.",
+      "title": "Diamond tools"
     }
   ]
 }

@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Burners replace Create's blaze burners. Build an $(item)empty burner$() from iron plates and bricks, then add coal and flint to light it.$(br2)Feed it any furnace fuel to heat mixers and boilers. Coal coke burns hot enough to $(thing)superheat$() it."
+      "text": "Burners replace Create's blaze burners. Craft an $(item)empty burner$() from iron sheets and bricks, then craft it with coal and flint to light it.$(br2)A lit burner runs on any furnace fuel and heats the mixer or boiler above it. Feed it coal coke to superheat it."
     },
     {
       "type": "patchouli:spotlight",
-      "item": "create:blaze_burner",
-      "text": "A burner over the right fuel heats anything a blaze burner used to."
+      "item": "tfmg:coal_coke",
+      "text": "Coal coke comes from a TFMG coke oven."
     }
   ]
 }

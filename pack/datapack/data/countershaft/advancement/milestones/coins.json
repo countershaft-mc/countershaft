@@ -4,8 +4,8 @@
     "icon": {
       "id": "numismatics:cog"
     },
-    "title": "Open for Business",
-    "description": "Earn a coin from a bounty.",
+    "title": "First coin",
+    "description": "Earn a coin.",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false

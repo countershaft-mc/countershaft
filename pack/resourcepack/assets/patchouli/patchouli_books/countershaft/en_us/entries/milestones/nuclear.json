@@ -1,5 +1,5 @@
 {
-  "name": "Fission",
+  "name": "Nuclear power",
   "icon": "create_new_age:reactor_rod",
   "category": "patchouli:milestones",
   "sortnum": 12,
@@ -7,7 +7,7 @@
     {
       "type": "patchouli:quest",
       "trigger": "countershaft:milestones/nuclear",
-      "text": "Drill thorium, make nuclear fuel and build a reactor. Its heat drives Create boilers on a scale no burner can match."
+      "text": "Turn drilled thorium into nuclear fuel and build a reactor. Its heat can run a lot of steam engines."
     }
   ]
 }

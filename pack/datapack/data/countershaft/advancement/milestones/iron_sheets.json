@@ -1,10 +1,10 @@
 {
-  "parent": "countershaft:milestones/first_rotation",
+  "parent": "countershaft:milestones/first_power",
   "display": {
     "icon": {
       "id": "create:iron_sheet"
     },
-    "title": "Pressed Into Service",
+    "title": "Iron sheets",
     "description": "Press an iron sheet.",
     "frame": "task",
     "show_toast": true,

@@ -1,17 +1,17 @@
 {
-  "name": "Bronze, Brass and Steel",
+  "name": "Alloys and steel",
   "icon": "create_ironworks:bronze_ingot",
   "category": "patchouli:materials",
   "sortnum": 9,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(li)$(thing)Bronze:$() mix copper and tin.$(li)$(thing)Brass:$() mix copper and zinc over a lit burner.$(li)$(thing)Steel:$() build a TFMG blast furnace, feed it iron with limesand flux, and cast the molten steel.$(br2)Crush limestone to make limesand. Bake coal into coke in a coke oven."
+      "text": "$(li)$(thing)Bronze$() is copper and tin, mixed in a mechanical mixer.$(li)$(thing)Brass$() is copper and zinc, mixed over a lit burner.$(li)$(thing)Steel$() comes from a TFMG blast furnace. Feed it iron and limesand, then cast the molten steel into ingots.$(br2)Crush limestone to make limesand."
     },
     {
       "type": "patchouli:text",
-      "text": "Each metal exists once. Ingots, plates and nuggets from different mods are merged into one item, so any recipe that needs steel accepts the same steel.",
-      "title": "One of Each"
+      "text": "Each metal exists as a single item. If two mods both add steel, you only ever get one kind, and it works in both mods' recipes.",
+      "title": "One of each"
     }
   ]
 }

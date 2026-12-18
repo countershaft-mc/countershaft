@@ -2,5 +2,5 @@ renderDistance:12
 simulationDistance:8
 autoJump:false
 onboardAccessibility:false
-resourcePacks:["vanilla","file/Countershaft"]
+resourcePacks:["vanilla","mod_resources","file/Countershaft"]
 incompatibleResourcePacks:[]
