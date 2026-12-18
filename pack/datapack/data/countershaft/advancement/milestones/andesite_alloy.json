@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/root",
+  "display": {
+    "icon": {
+      "id": "create:andesite_alloy"
+    },
+    "title": "Andesite Age",
+    "description": "Make andesite alloy.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create:andesite_alloy"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

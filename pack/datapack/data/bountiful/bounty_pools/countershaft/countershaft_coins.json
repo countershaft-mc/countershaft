@@ -1,0 +1,59 @@
+{
+  "currency": true,
+  "content": {
+    "spur": {
+      "type": "item",
+      "content": "numismatics:spur",
+      "amount": {
+        "min": 1,
+        "max": 64
+      },
+      "unitWorth": 16
+    },
+    "bevel": {
+      "type": "item",
+      "content": "numismatics:bevel",
+      "amount": {
+        "min": 1,
+        "max": 64
+      },
+      "unitWorth": 128
+    },
+    "sprocket": {
+      "type": "item",
+      "content": "numismatics:sprocket",
+      "amount": {
+        "min": 1,
+        "max": 64
+      },
+      "unitWorth": 256
+    },
+    "cog": {
+      "type": "item",
+      "content": "numismatics:cog",
+      "amount": {
+        "min": 1,
+        "max": 64
+      },
+      "unitWorth": 1024
+    },
+    "crown": {
+      "type": "item",
+      "content": "numismatics:crown",
+      "amount": {
+        "min": 1,
+        "max": 64
+      },
+      "unitWorth": 8192
+    },
+    "sun": {
+      "type": "item",
+      "content": "numismatics:sun",
+      "amount": {
+        "min": 1,
+        "max": 64
+      },
+      "unitWorth": 65536
+    }
+  }
+}

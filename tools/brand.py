@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Export the vector identity and design studies. Requires fonttools and rsvg-convert."""
+"""Export the vector identity, title panorama, and design studies.
+
+The identity needs fonttools and rsvg-convert. `brand.py panorama` needs only rsvg-convert.
+"""
 
 from pathlib import Path
 import math
+import random
 import subprocess
-
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.ttLib import TTFont
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BRAND = ROOT / "assets/brand"
@@ -51,6 +53,8 @@ def coupling():
 
 
 def wordmark(color, text="COUNTERSHAFT"):
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.ttLib import TTFont
     font = TTFont(BRAND / "font/BarlowSemiCondensed-Bold.ttf")
     glyphs = font.getGlyphSet()
     cmap = font.getBestCmap()
@@ -65,7 +69,43 @@ def wordmark(color, text="COUNTERSHAFT"):
     return f'<g fill="{color}" transform="translate(0 112) scale(.16 -.16)">' + ''.join(paths) + '</g>', round(advance * .16)
 
 
+def panorama_face(seed, size=1024, tiles=8):
+    # Square stone tiles with aligned seams, so the six faces read as one quiet tiled room.
+    rng = random.Random(seed)
+    step = size / tiles
+    body = [f'<rect width="{size}" height="{size}" fill="#0e1013"/>']
+    for row in range(tiles):
+        for column in range(tiles):
+            x, y = column * step + 3, row * step + 3
+            side = step - 6
+            shade = 0x1d + rng.randint(-4, 4)
+            fill = f"#{shade:02x}{shade + 2:02x}{shade + 5:02x}"
+            body.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{side:.0f}" height="{side:.0f}" fill="{fill}"/>'
+                        f'<path d="M{x:.0f} {y + side:.0f}V{y:.0f}H{x + side:.0f}" fill="none" '
+                        'stroke="#ffffff" stroke-opacity=".045" stroke-width="4"/>'
+                        f'<path d="M{x + side:.0f} {y:.0f}V{y + side:.0f}H{x:.0f}" fill="none" '
+                        'stroke="#000000" stroke-opacity=".28" stroke-width="4"/>')
+            for _ in range(rng.randint(0, 3)):
+                # Sparse flecks keep large flat tiles from looking like a UI grid.
+                fx, fy = x + rng.uniform(10, side - 10), y + rng.uniform(10, side - 10)
+                body.append(f'<rect x="{fx:.0f}" y="{fy:.0f}" width="4" height="4" fill="#000000" fill-opacity=".22"/>')
+    return svg("".join(body), size, size)
+
+
+def panorama():
+    folder = BRAND / "panorama"
+    folder.mkdir(parents=True, exist_ok=True)
+    for face in range(6):
+        source = folder / f"panorama_{face}.svg"
+        source.write_text(panorama_face(face))
+        subprocess.run(["rsvg-convert", str(source), "-o", str(folder / f"panorama_{face}.png")], check=True)
+
+
 def main():
+    if sys.argv[1:] == ["panorama"]:
+        panorama()
+        return
+    panorama()
     BRAND.mkdir(parents=True, exist_ok=True)
     tile = f'<rect width="256" height="256" rx="48" fill="{INK}"/>'
     (BRAND / "icon.svg").write_text(svg(tile + belt()))

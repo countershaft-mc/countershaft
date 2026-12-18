@@ -1,0 +1,13 @@
+{
+  "name": "Open for Business",
+  "icon": "numismatics:cog",
+  "category": "patchouli:milestones",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:quest",
+      "trigger": "countershaft:milestones/coins",
+      "text": "Fill a bounty board in a village. Rewards are topped up in coins, which buy goods at player vendors."
+    }
+  ]
+}

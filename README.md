@@ -40,7 +40,7 @@ The installer detects standard and Flatpak Prism locations on Linux. If both exi
 
 The build runs offline with Python's standard library. Find the `.mrpack`, SHA512 checksum, mod credits, and build report in `dist/`. Import the `.mrpack` through **Add Instance → Import** in Prism. This is also the installation method for Windows. Set the imported instance's memory limit to 6144 MiB.
 
-The archive includes the preset, field guide, compatibility data, and branding. It references official mod downloads rather than embedding JARs. Worlds, accounts, logs, caches, and local Java paths are excluded.
+The archive includes the preset, handbook, realism and compatibility data, and branding. It references official mod downloads rather than embedding JARs. Worlds, accounts, logs, caches, and local Java paths are excluded.
 
 ## Work on the pack
 

@@ -1,0 +1,17 @@
+{
+  "name": "Seasons",
+  "icon": "sereneseasons:calendar",
+  "category": "patchouli:world",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The year turns through spring, summer, autumn and winter. Each crop grows only in some seasons; hover a seed to see which.$(br2)A calendar shows the date. A season sensor gives a redstone signal you can use to switch farms."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sereneseasons:calendar",
+      "text": "Plan planting around the calendar, and store food before winter."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/burner",
+  "display": {
+    "icon": {
+      "id": "create:brass_ingot"
+    },
+    "title": "Brass Works",
+    "description": "Make brass from copper and zinc.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/brass"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

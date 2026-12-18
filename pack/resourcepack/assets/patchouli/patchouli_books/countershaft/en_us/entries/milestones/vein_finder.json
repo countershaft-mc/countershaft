@@ -1,0 +1,13 @@
+{
+  "name": "Survey Crew",
+  "icon": "createoreexcavation:vein_finder",
+  "category": "patchouli:milestones",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:quest",
+      "trigger": "countershaft:milestones/vein_finder",
+      "text": "Use a vein finder on the ground to see which deposit lies under the current chunk."
+    }
+  ]
+}

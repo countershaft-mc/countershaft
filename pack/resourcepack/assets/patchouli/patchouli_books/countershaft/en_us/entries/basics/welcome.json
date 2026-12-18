@@ -1,0 +1,22 @@
+{
+  "name": "Welcome",
+  "icon": "minecraft:book",
+  "category": "patchouli:basics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Countershaft keeps the parts of Minecraft that feel like work you could actually do: building, farming, mining and trade. It removes the magic around them.$(br2)The game is about machines. Start with one useful one, automate what you keep running short of, and grow from there."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(thing)Overworld only.$() Portals cannot be lit.$(li)$(thing)No monsters.$() Predators replace them.$(li)$(thing)No enchanting or potions.$() Better tools come from better metals.$(li)$(thing)Deposits.$() Most metals are drilled, not mined.$(li)$(thing)One grid.$() TFMG electricity powers everything electric.",
+      "title": "What Changed"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fantasy ingredients have industrial replacements. Recipes that used blaze rods, ender pearls, slime or similar now use rebar, transmitters, honey and other real materials.$(br2)Lost this handbook? Craft another from a book and a block of andesite.",
+      "title": "Replacements"
+    }
+  ]
+}

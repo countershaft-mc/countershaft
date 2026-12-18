@@ -81,18 +81,31 @@ class BuildTests(Fixture):
         build(self.pack)
         verify_archive(self.pack, self.pack.archive)
 
-    def test_generated_guide_and_replacement_recipe_match_the_source(self):
+    def test_handbook_is_given_once_and_can_be_recrafted(self):
         build(self.pack)
         with zipfile.ZipFile(self.pack.archive) as archive:
             prefix = "overrides/moonlight-global-datapacks/Countershaft/data/countershaft/"
-            loot = json.loads(archive.read(prefix + "loot_table/field_guide.json"))
-            components = loot["pools"][0]["entries"][0]["functions"][0]["components"]
-            book = components["minecraft:written_book_content"]
-            self.assertEqual(book["title"], self.pack.meta["name"])
-            self.assertEqual([json.loads(page)["text"] for page in book["pages"]],
-                             json.loads((self.root / "pack/guide.json").read_text()))
-            recipe = json.loads(archive.read(prefix + "recipe/field_guide.json"))
-            self.assertEqual(recipe["result"]["components"], components)
+            give = archive.read(prefix + "function/welcome.mcfunction").decode()
+            self.assertIn('patchouli:book="patchouli:countershaft"', give)
+            recipe = json.loads(archive.read(prefix + "recipe/handbook.json"))
+            self.assertEqual(recipe["result"]["components"], {"patchouli:book": "patchouli:countershaft"})
+            book = json.loads(archive.read("overrides/patchouli_books/countershaft/book.json"))
+            self.assertTrue(book["use_resource_pack"])
+            milestones = [name for name in archive.namelist() if "/advancement/milestones/" in name]
+            self.assertGreater(len(milestones), 5)
+            self.assertFalse(any("rewards" in json.loads(archive.read(name)) for name in milestones))
+
+    def test_broken_handbook_links_fail_the_build(self):
+        entry = self.root / "pack/resourcepack/assets/patchouli/patchouli_books/countershaft/en_us/entries/basics/broken.json"
+        entry.parent.mkdir(parents=True, exist_ok=True)
+        entry.write_text(json.dumps({"name": "Broken", "icon": "minecraft:stone", "category": "patchouli:basics",
+                                     "pages": [{"type": "patchouli:text", "text": "See $(l:basics/nowhere)this$()."}]}))
+        with self.assertRaisesRegex(PackError, "missing entry"):
+            build(self.pack)
+        entry.write_text(json.dumps({"name": "Broken", "icon": "minecraft:stone", "category": "patchouli:basics",
+                                     "pages": [{"type": "patchouli:quest", "trigger": "countershaft:milestones/none"}]}))
+        with self.assertRaisesRegex(PackError, "missing milestone"):
+            build(self.pack)
 
     def test_unsafe_or_personal_pack_inputs_are_rejected(self):
         secret = self.root / "pack/config/local.toml"

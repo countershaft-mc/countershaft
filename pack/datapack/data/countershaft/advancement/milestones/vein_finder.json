@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/brass",
+  "display": {
+    "icon": {
+      "id": "createoreexcavation:vein_finder"
+    },
+    "title": "Survey Crew",
+    "description": "Craft a vein finder.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createoreexcavation:vein_finder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

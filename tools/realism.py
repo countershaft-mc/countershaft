@@ -57,6 +57,7 @@ class Rules:
         self.local_substitutes = [(re.compile(r["recipes"]), r["item"], r["with"]) for r in recipes.get("substitute", [])]
         self.features = [f for f in data["worldgen"]["remove_features"] if f in dump["placed_features"]]
         self.biomes = sorted(dump["biomes"])
+        self.criteria = set(data.get("bounties", {}).get("ban_criteria", []))
         self.id_pattern = re.compile(r'"([a-z0-9_.-]+:[a-z0-9_./-]+)"')
 
     def mentions(self, text):
@@ -251,6 +252,17 @@ def clean_loot(table, rules):
 
 # ---------------------------------------------------------------- data JARs
 
+def clean_bounty_pool(pool, rules):
+    """Drop Bountiful objectives and rewards that name removed content; None when nothing changes."""
+    def removed(entry):
+        return (isinstance(entry, dict) and (entry.get("content") in rules.criteria
+                                             or rules.mentions(json.dumps(entry))))
+    kept = {key: entry for key, entry in pool["content"].items() if not removed(entry)}
+    if len(kept) == len(pool["content"]):
+        return None
+    return dict(pool, content=kept)
+
+
 def archives(jars):
     """Yield every mod archive, including JARs nested inside JARs (jar-in-jar)."""
     def walk(archive):
@@ -270,7 +282,7 @@ def read_data(jars):
         for name in archive.namelist():
             parts = name.split("/")
             if (len(parts) >= 4 and parts[0] == "data" and name.endswith(".json")
-                    and parts[2] in {"loot_table", "advancement", "worldgen", "loot_modifiers"}):
+                    and parts[2] in {"loot_table", "advancement", "worldgen", "loot_modifiers", "bounty_pools"}):
                 files[name] = archive.read(name).decode("utf-8", "replace")
     for name, text in sorted(files.items()):
         try:
@@ -358,8 +370,9 @@ def generate(root, dump_path, jars):
     for name in ENCHANTMENT_SOURCES:
         out[f"data/minecraft/tags/enchantment/{name}.json"] = {"replace": True, "values": []}
 
-    # Loot tables, structures, advancements and global loot modifiers from the data JARs.
+    # Loot tables, structures, advancements, loot modifiers and bounty pools from the data JARs.
     advancements, hidden = {}, set()
+    report["bounty_entries_removed"] = 0
     for name, data, text in read_data(jars):
         namespace, folder = name.split("/")[1:3]
         relative = "/".join(name.split("/")[3:])[:-5]
@@ -378,6 +391,11 @@ def generate(root, dump_path, jars):
                 hidden.add(identifier)
         elif folder == "loot_modifiers" and rules.mentions(text) and isinstance(data, dict):
             out[name] = dict(data, **{"neoforge:conditions": [{"type": "neoforge:false"}]})
+        elif folder == "bounty_pools" and isinstance(data, dict) and isinstance(data.get("content"), dict):
+            cleaned = clean_bounty_pool(data, rules)
+            if cleaned is not None:
+                out[name] = cleaned
+                report["bounty_entries_removed"] += len(data["content"]) - len(cleaned["content"])
     changed = True
     while changed:
         changed = False

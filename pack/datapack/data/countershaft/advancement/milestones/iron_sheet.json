@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/first_rotation",
+  "display": {
+    "icon": {
+      "id": "create:iron_sheet"
+    },
+    "title": "Pressed Into Service",
+    "description": "Press an iron sheet.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/iron"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

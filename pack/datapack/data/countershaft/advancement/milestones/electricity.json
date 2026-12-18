@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/steel",
+  "display": {
+    "icon": {
+      "id": "tfmg:generator"
+    },
+    "title": "Live Wire",
+    "description": "Build a generator.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tfmg:generator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

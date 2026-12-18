@@ -1,0 +1,13 @@
+{
+  "name": "Brass Works",
+  "icon": "create:brass_ingot",
+  "category": "patchouli:milestones",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:quest",
+      "trigger": "countershaft:milestones/brass",
+      "text": "Mix copper with zinc over a lit burner. Brass leads to precision mechanisms and the drilling machine."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "create:cogwheel"
+    },
+    "title": "Countershaft",
+    "description": "Milestones with no rewards and no required order.",
+    "background": "minecraft:textures/block/polished_deepslate.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "joined": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

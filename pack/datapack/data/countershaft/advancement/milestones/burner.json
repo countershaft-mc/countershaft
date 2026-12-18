@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/iron_sheet",
+  "display": {
+    "icon": {
+      "id": "create:blaze_burner"
+    },
+    "title": "Controlled Fire",
+    "description": "Light a burner.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create:blaze_burner"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

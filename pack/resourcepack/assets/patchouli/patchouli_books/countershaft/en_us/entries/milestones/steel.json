@@ -1,0 +1,13 @@
+{
+  "name": "Industrial Steel",
+  "icon": "tfmg:steel_ingot",
+  "category": "patchouli:milestones",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:quest",
+      "trigger": "countershaft:milestones/steel",
+      "text": "Build a blast furnace, feed it iron with limesand flux, and cast the molten steel. Steel opens steel tools, electricity and heavy industry."
+    }
+  ]
+}

@@ -1,17 +1,29 @@
 # Your first Countershaft workshop
 
-Make something useful, then make it run by itself. There is no required quest order.
+Countershaft is an industrial pack set entirely in the Overworld. There is no magic, no monsters, and no other dimensions. Better tools come from better metals, and machines run on rotation, heat, or one electrical grid.
 
-1. Gather wood, iron, and andesite. Use JEI to make andesite alloy and casings.
-2. Connect a water wheel to a mechanical press with shafts. Press iron into sheets.
-3. Automate an ingredient you keep running out of. Andesite alloy is a useful first production line.
-4. Store bulk materials in Storage Drawers. Add belts and funnels to move them between machines.
-5. Use trains when separate workshops need a reliable supply route.
+The **Countershaft Handbook** arrives once per player when entering a world. It explains what works differently and tracks optional milestones, which also appear in the Countershaft advancement tab. Milestones have no rewards and no required order. Craft another handbook with a book and one block of andesite.
 
-Hover an item and press **R** for recipes or **U** for uses. For Create items, hold **W** to Ponder a working example. Jade explains the block you point at. Search keybindings through **Options → Controls** if a key conflicts with another mod.
+## What is different
 
-When the workshop works, choose another project: an automated Farmer's Delight meal with Slice & Dice, a mine-to-factory freight route, a computer-controlled production line, or an aircraft. These are optional directions rather than tiers you must complete.
+- **One world.** Portals cannot be lit. Strongholds, fortresses, mansions, ancient cities, trial chambers, and ruined portals are gone.
+- **Real wildlife.** Zombies, skeletons, creepers, spiders, illagers, and raids are gone. Predators from Naturalist are the danger at night and in the wild. Animals drop bones.
+- **Seasons.** Crops grow only in some seasons. Hover a seed to see which, and check a calendar.
+- **No enchanting or potions.** Tools progress through wood, stone, copper, bronze, iron, steel, and diamond-tipped steel. Diamond tools and armor are made by tipping steel ones with diamonds on a sequenced assembly line.
+- **Deposits.** Only coal, iron, and copper generate as ordinary ore. Other metals appear as rare surface outcrops and as deposits you find with a vein finder and mine with a drilling machine.
+- **Industrial replacements.** Recipes that used fantasy items now use real materials. Burners replace Blaze Burners: light one with coal and flint, and superheat it with coal coke.
+- **One of each material.** Steel, bronze, tin, and the other metals exist once, whichever mod adds them.
+- **One grid.** TFMG electricity powers everything electric. Computers need no power.
+- **Trade.** Villagers trade emeralds. Village bounty boards ask for goods, including factory output, and top up rewards in Numismatics coins.
 
-A field guide arrives once per player when entering a world. Craft another with a book and one block of andesite.
+## First steps
+
+1. Gather wood, iron, and andesite. Make andesite alloy, then shafts, cogwheels, and casings.
+2. Put a water wheel in flowing water and press iron into sheets.
+3. Find a tin outcrop, mix bronze, and build a burner.
+4. Make brass, survey a deposit, and build a drilling machine.
+5. Build a blast furnace for steel, then a generator for electricity.
+
+Hover an item and press **R** for recipes or **U** for uses. For Create items, hold **W** to Ponder a working example. Jade explains the block you point at. Many recipes differ from their usual form, so trust JEI.
 
 Create a fresh world for this pack. Minecraft may show an experimental-settings notice because of modded terrain. Distant Horizons builds distant terrain in the background; the first views need time to fill in. Shaders are disabled in the tested preset.

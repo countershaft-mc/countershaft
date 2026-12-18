@@ -230,6 +230,10 @@ ban_patterns = [
 # A sequenced assembly with a banned step is disabled as well.
 ban = ["create:haunting", "minecraft:brewing", "create_new_age:energising"]
 
+[bounties]
+# Bountiful criteria objectives that can no longer happen. Item and entity bounties follow the bans above.
+ban_criteria = ["minecraft:cured_zombie_villager"]
+
 [worldgen]
 # Placed features removed from every biome: spawner rooms and ores that now come from deposits.
 remove_features = [

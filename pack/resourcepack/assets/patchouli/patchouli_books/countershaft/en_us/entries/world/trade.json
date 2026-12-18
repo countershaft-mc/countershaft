@@ -1,0 +1,17 @@
+{
+  "name": "Villages and Trade",
+  "icon": "numismatics:cog",
+  "category": "patchouli:world",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Villagers keep their names and their trades, and still deal in emeralds. Illagers, raids and witches are gone.$(br2)Bounty boards in villages post requests for goods. Fill them for rewards, topped up in coins. From smallest to largest: spur, bevel, sprocket, cog, crown and sun."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Selling Your Output",
+      "text": "Bounties ask for factory goods: alloys, sheets, casings, mechanisms and tools. A production line that covers them pays well.$(br2)Vendors and bank terminals let you trade coins with other players."
+    }
+  ]
+}

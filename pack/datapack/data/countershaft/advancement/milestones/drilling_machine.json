@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/vein_finder",
+  "display": {
+    "icon": {
+      "id": "createoreexcavation:drilling_machine"
+    },
+    "title": "Deep Deposits",
+    "description": "Build a drilling machine.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createoreexcavation:drilling_machine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/burner",
+  "display": {
+    "icon": {
+      "id": "tfmg:steel_ingot"
+    },
+    "title": "Industrial Steel",
+    "description": "Cast your first steel ingot.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/steel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

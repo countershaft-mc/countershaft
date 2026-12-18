@@ -1,0 +1,17 @@
+{
+  "name": "Ores and Deposits",
+  "icon": "minecraft:raw_iron",
+  "category": "patchouli:materials",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Only coal, iron and copper generate as ordinary ore.$(br2)Tin, zinc, gold, lead, nickel, lithium and thorium appear as rare surface $(thing)outcrops$(): small piles of ore rock you can mine by hand. Sulfur outcrops appear in volcanic and hot biomes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Outcrops are enough to get started. For a steady supply, find a $(l:materials/drilling)deposit$() and drill it.",
+      "title": "Steady Supply"
+    }
+  ]
+}

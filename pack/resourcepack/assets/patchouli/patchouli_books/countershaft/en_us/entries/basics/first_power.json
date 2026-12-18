@@ -1,0 +1,17 @@
+{
+  "name": "First Power",
+  "icon": "create:water_wheel",
+  "category": "patchouli:basics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Gather wood, iron and andesite. Make andesite alloy, then shafts, cogwheels and casings.$(br2)A water wheel in flowing water is the simplest power source. Carry its rotation to a mechanical press with shafts, and press iron into sheets."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:mechanical_press",
+      "text": "Most early machines need iron sheets. Automating them first pays off quickly."
+    }
+  ]
+}

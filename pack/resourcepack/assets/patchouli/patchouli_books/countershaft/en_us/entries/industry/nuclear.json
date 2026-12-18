@@ -1,0 +1,12 @@
+{
+  "name": "Nuclear Heat",
+  "icon": "create_new_age:reactor_rod",
+  "category": "patchouli:industry",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Drill thorium and process it into nuclear fuel. A New Age reactor turns that fuel into heat. Carry the heat with heat pipes into Create boilers to drive steam engines.$(br2)Keep the reactor cooled. An overheated core melts down."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Bronze Age",
+  "icon": "create_ironworks:bronze_ingot",
+  "category": "patchouli:milestones",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:quest",
+      "trigger": "countershaft:milestones/bronze",
+      "text": "Find a tin outcrop and mix tin with copper in a mechanical mixer. Bronze tools outlast iron ones."
+    }
+  ]
+}

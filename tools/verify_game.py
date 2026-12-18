@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check an actual installed game, generated LOD data, and saved field-guide state."""
+"""Check an actual installed game, generated LOD data, and saved handbook state."""
 
 import argparse
 import hashlib
@@ -48,19 +48,14 @@ def verify(pack, instance, world, saved):
     if saved:
         level = read_level(world / "level.dat")["Data"]
         player = level.get("Player", {})
-        books = [item for item in player.get("Inventory", []) if item.get("id") == "minecraft:written_book"
-                 and pack.meta["name"] in str(item.get("components", {}))]
-        checks["one_field_guide"] = len(books) == 1
-        if books:
-            book = books[0]["components"]["minecraft:written_book_content"]
-            pages = []
-            for page in book["pages"]:
-                raw = page.get("raw", page) if isinstance(page, dict) else page
-                component = json.loads(raw) if isinstance(raw, str) else raw
-                pages.append(component if isinstance(component, str) else component["text"])
-            checks["guide_pages_match_source"] = pages == json.loads((pack.root / "pack/guide.json").read_text())
-            book_info = {"books": len(books), "pages": len(pages)}
-        checks["replacement_recipe_unlocked"] = f"{pack.meta['slug']}:field_guide" in player.get("recipeBook", {}).get("recipes", [])
+        handbook = f"patchouli:{pack.meta['slug']}"
+        books = [item for item in player.get("Inventory", []) if item.get("id") == "patchouli:guide_book"
+                 and item.get("components", {}).get("patchouli:book") == handbook]
+        checks["one_handbook"] = len(books) == 1
+        book_info = {"books": len(books), "book": handbook}
+        checks["handbook_recipe_unlocked"] = f"{pack.meta['slug']}:handbook" in player.get("recipeBook", {}).get("recipes", [])
+        checks["milestone_tab_started"] = (world / "advancements").is_dir() and any(
+            f"{pack.meta['slug']}:milestones/root" in path.read_text() for path in (world / "advancements").glob("*.json"))
         checks["global_data_pack_enabled"] = f"file/{pack.meta['name']}" in level.get("DataPacks", {}).get("Enabled", [])
     return {"passed": all(checks.values()), "checks": checks, "lod_sections": sections,
             "guide": book_info, "errors": errors, "archive_sha512": archive_hash}
@@ -70,7 +65,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--instance", type=Path, required=True)
     parser.add_argument("--world", default="Countershaft Verification")
-    parser.add_argument("--saved", action="store_true", help="Check saved guide and recipe data after closing the game.")
+    parser.add_argument("--saved", action="store_true", help="Check saved handbook, milestone, and recipe data after closing the game.")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     try:

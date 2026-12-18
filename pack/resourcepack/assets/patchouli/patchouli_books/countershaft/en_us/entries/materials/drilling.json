@@ -1,0 +1,17 @@
+{
+  "name": "Surveying and Drilling",
+  "icon": "createoreexcavation:vein_finder",
+  "category": "patchouli:materials",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Use a $(item)vein finder$() on the ground to see whether a deposit lies under the current chunk.$(br2)Place a $(item)drilling machine$() in that chunk and give it rotation. It produces ore for as long as it turns. Some deposits also need drilling fluid; JEI lists the needs of each one."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "createoreexcavation:drilling_machine",
+      "text": "Every metal beyond coal, iron and copper has a deposit."
+    }
+  ]
+}

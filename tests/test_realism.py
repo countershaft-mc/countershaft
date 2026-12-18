@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from realism import Rules, clean_loot, rewrite_recipe  # noqa: E402
+from realism import Rules, clean_bounty_pool, clean_loot, rewrite_recipe  # noqa: E402
 
 
 def rules(**overrides):
@@ -20,6 +20,7 @@ def rules(**overrides):
         "structures": {"ban": ["m:mansion"]},
         "recipe_types": {"ban": ["m:energising"]},
         "worldgen": {"remove_features": []},
+        "bounties": {"ban_criteria": ["m:cured_zombie_villager"]},
     }
     data.update(overrides)
     dump = {"items": ["m:ender_pearl", "m:blaze_cake", "m:slime_ball", "m:honey_bottle", "m:crimson_planks",
@@ -100,6 +101,20 @@ class LootTest(unittest.TestCase):
 
     def test_untouched_table_is_not_rewritten(self):
         self.assertIsNone(clean_loot({"pools": [{"entries": [{"type": "minecraft:item", "name": "m:iron"}]}]}, rules()))
+
+
+class BountyPoolTest(unittest.TestCase):
+    def test_drops_removed_items_mobs_and_criteria(self):
+        pool = {"requires": ["m"], "content": {
+            "pearl": {"type": "item", "content": "m:ender_pearl"},
+            "zombie": {"type": "entity", "content": "m:zombie"},
+            "cure": {"type": "criteria", "content": "m:cured_zombie_villager"},
+            "iron": {"type": "item", "content": "m:iron"}}}
+        cleaned = clean_bounty_pool(pool, rules())
+        self.assertEqual(cleaned, {"requires": ["m"], "content": {"iron": {"type": "item", "content": "m:iron"}}})
+
+    def test_untouched_pool_is_not_rewritten(self):
+        self.assertIsNone(clean_bounty_pool({"content": {"iron": {"type": "item", "content": "m:iron"}}}, rules()))
 
 
 class GeneratedOutputTest(unittest.TestCase):

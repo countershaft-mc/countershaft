@@ -1,0 +1,17 @@
+{
+  "name": "Burners",
+  "icon": "create:blaze_burner",
+  "category": "patchouli:industry",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Burners replace Create's blaze burners. Build an $(item)empty burner$() from iron plates and bricks, then add coal and flint to light it.$(br2)Feed it any furnace fuel to heat mixers and boilers. Coal coke burns hot enough to $(thing)superheat$() it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:blaze_burner",
+      "text": "A burner over the right fuel heats anything a blaze burner used to."
+    }
+  ]
+}

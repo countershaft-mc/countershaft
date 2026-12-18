@@ -4,7 +4,7 @@
 
 Keep identity and version numbers in `pack.toml`. The builder reads that file for the archive name, manifest, guide title, resource-pack descriptions, launcher metadata, and publishing plan.
 
-Edit the presets in `pack/config/`, the guide pages in `pack/guide.json`, and the player documentation in `docs/`. Build output belongs in `dist/`; do not edit it. `pack/datapack/` holds adapted upstream compatibility data. `pack/compatibility-patches.json` records the patches to recheck when their mods change.
+Edit the presets in `pack/config/`, the handbook in `pack/patchouli_books/` and `pack/resourcepack/assets/patchouli/`, and the player documentation in `docs/`. Handbook milestones are advancements in `pack/datapack/data/countershaft/advancement/milestones/`; the build rejects broken links, missing categories, missing milestones, and milestone rewards. Build output belongs in `dist/`; do not edit it. `pack/datapack/` holds adapted upstream compatibility data. `pack/compatibility-patches.json` records the patches to recheck when their mods change.
 
 To change mods, test a separate Prism instance first. Then resolve its enabled JARs into a new lock:
 
@@ -16,6 +16,17 @@ The resolver matches file hashes against Modrinth, records the exact official fi
 
 Recheck compatibility data whenever Create Deco, Copycats+, Create: Connected, Steam 'n' Rails, or their optional integrations change. Remove obsolete patches instead of carrying stale overrides forward.
 
+## Regenerate the realism data
+
+Edit `pack/realism.toml`, not `pack/generated/`. The generator needs a dump of the loaded game data, taken from a dedicated server with every locked mod and a KubeJS dump script. Take the dump **without** `pack/generated/`, Almost Unified, and the Item Obliterator config: each hides recipes the generator must see. Then run:
+
+```sh
+./countershaft realism --dump baseline-dump.json --mods /path/to/locked/mods \
+  --minecraft-data /path/to/server-1.21.1-extra.jar
+```
+
+The command rewrites `pack/generated/`, the Item Obliterator config, and the KubeJS spawn list, and writes a review report to `.audit/realism-report.json`. Check its orphaned items and hand-written data problems. Recipes that mods generate at runtime cannot be overridden by file; the report lists them. Rerun the generator after any mod change, then boot a server with the built pack and confirm no loaded recipe or tag still names a removed item.
+
 ## Verify a release
 
 ```sh
@@ -25,7 +36,7 @@ python3 -m unittest discover -s tests -v
 ./countershaft install --instance "Countershaft QA"
 ```
 
-Close Prism and Minecraft before installing. Open the QA instance, create a fresh world, check Ponder and recipes, build a small powered machine, and wait for DH terrain. Save, restart, and confirm the guide was delivered once. Inspect `logs/latest.log` and `logs/debug.log` for new failures. Keep evidence in `verification/`, which is ignored by Git. Delete only the disposable QA instance after testing.
+Close Prism and Minecraft before installing. Open the QA instance, create a fresh world, check Ponder and recipes, build a small powered machine, and wait for DH terrain. Save, restart, and confirm the handbook was delivered once and its milestones appear. Inspect `logs/latest.log` and `logs/debug.log` for new failures. Keep evidence in `verification/`, which is ignored by Git. Delete only the disposable QA instance after testing.
 
 The local installer replaces the entire mod list and the pack's named data/resource directories. Additional JARs are backed up and removed from the active mod list. Saves and other personal folders remain.
 

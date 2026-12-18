@@ -1,0 +1,12 @@
+{
+  "name": "One World",
+  "icon": "minecraft:grass_block",
+  "category": "patchouli:world",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "There is no Nether and no End. Portals do not light, and nothing travels to another dimension.$(br2)Strongholds, fortresses, mansions, ancient cities, trial chambers and ruined portals are gone. Villages, mineshafts, temples and shipwrecks remain."
+    }
+  ]
+}

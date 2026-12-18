@@ -1,0 +1,30 @@
+{
+  "parent": "countershaft:milestones/iron_sheet",
+  "display": {
+    "icon": {
+      "id": "create_ironworks:bronze_ingot"
+    },
+    "title": "Bronze Age",
+    "description": "Mix copper and tin into bronze.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/bronze"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

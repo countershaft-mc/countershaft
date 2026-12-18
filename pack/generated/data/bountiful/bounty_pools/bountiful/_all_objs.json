@@ -1,0 +1,67 @@
+{
+  "content": {
+    "primary_currency": {
+      "type": "item",
+      "content": "minecraft:emerald",
+      "amount": {
+        "min": 1,
+        "max": 24
+      },
+      "unitWorth": 1000,
+      "weightMult": 0.65
+    },
+    "iron_block": {
+      "type": "item",
+      "rarity": "EPIC",
+      "content": "minecraft:iron_block",
+      "amount": {
+        "min": 1,
+        "max": 6
+      },
+      "unitWorth": 9000,
+      "weightMult": 0.1
+    },
+    "anvil": {
+      "type": "item",
+      "rarity": "EPIC",
+      "content": "minecraft:anvil",
+      "amount": {
+        "min": 1,
+        "max": 6
+      },
+      "unitWorth": 24000,
+      "weightMult": 0.1
+    },
+    "dirt": {
+      "type": "item",
+      "content": "minecraft:dirt",
+      "amount": {
+        "min": 24,
+        "max": 64
+      },
+      "unitWorth": 15,
+      "weightMult": 0.2
+    },
+    "cobblestone": {
+      "type": "item",
+      "content": "minecraft:cobblestone",
+      "amount": {
+        "min": 24,
+        "max": 64
+      },
+      "unitWorth": 25,
+      "weightMult": 0.2
+    },
+    "stonebrick": {
+      "type": "item",
+      "rarity": "UNCOMMON",
+      "content": "minecraft:stone_bricks",
+      "amount": {
+        "min": 12,
+        "max": 64
+      },
+      "unitWorth": 50,
+      "weightMult": 0.2
+    }
+  }
+}

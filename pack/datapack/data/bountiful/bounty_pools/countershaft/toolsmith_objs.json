@@ -1,0 +1,36 @@
+{
+  "requires": [
+    "create"
+  ],
+  "content": {
+    "wrench": {
+      "type": "item",
+      "content": "create:wrench",
+      "amount": {
+        "min": 1,
+        "max": 2
+      },
+      "unitWorth": 1500
+    },
+    "bronze_pickaxe": {
+      "type": "item",
+      "content": "create_ironworks:bronze_pickaxe",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 4000,
+      "rarity": "UNCOMMON"
+    },
+    "steel_pickaxe": {
+      "type": "item",
+      "content": "create_ironworks:steel_pickaxe",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 9000,
+      "rarity": "RARE"
+    }
+  }
+}

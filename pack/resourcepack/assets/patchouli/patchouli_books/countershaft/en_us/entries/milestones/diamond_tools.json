@@ -1,0 +1,13 @@
+{
+  "name": "Diamond Edge",
+  "icon": "minecraft:diamond_pickaxe",
+  "category": "patchouli:milestones",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:quest",
+      "trigger": "countershaft:milestones/diamond_tools",
+      "text": "Diamond tools are steel tools tipped with diamond. Run a steel tool through a deployer and press on a sequenced assembly line."
+    }
+  ]
+}

@@ -174,6 +174,9 @@ def make_payload(pack):
     for title in ["minecraft", "minceraft"]:
         files[f"{resource}/assets/minecraft/textures/gui/title/{title}.png"] = (pack.root / "assets/brand/title.png").read_bytes()
     files[f"{resource}/assets/minecraft/textures/gui/title/edition.png"] = (pack.root / "assets/brand/edition.png").read_bytes()
+    for face in range(6):
+        files[f"{resource}/assets/minecraft/textures/gui/title/background/panorama_{face}.png"] = (
+            pack.root / f"assets/brand/panorama/panorama_{face}.png").read_bytes()
     files[f"{resource}/pack.mcmeta"] = json_bytes({"pack": {
         "pack_format": meta["resource_pack_format"], "description": f"{name} · Make it run."}})
     files[f"{resource}/assets/minecraft/texts/splashes.txt"] = (
@@ -181,24 +184,18 @@ def make_payload(pack):
         "Leave room for the railway.\nStart with one useful machine.\n"
         "From the quarry to the kitchen.\nMind the stress capacity!\n").encode()
     files[f"{data}/pack.mcmeta"] = json_bytes({"pack": {
-        "pack_format": meta["data_pack_format"], "description": f"{name} field guide and compatibility data"}})
-    pages = json.loads((pack.root / "pack/guide.json").read_text())
-    if not pages or any(not isinstance(page, str) or not page.strip() for page in pages):
-        raise PackError("The field guide must contain non-empty text pages.")
-    book = {"minecraft:written_book_content": {
-        "title": name, "author": name, "generation": 0, "resolved": True,
-        "pages": [json.dumps({"text": page}, ensure_ascii=False) for page in pages]}}
+        "pack_format": meta["data_pack_format"], "description": f"{name} handbook milestones and compatibility data"}})
     prefix = f"{data}/data/{namespace}"
+    add_tree(files, pack.root / "pack/patchouli_books", "overrides/patchouli_books")
+    book = {"patchouli:book": f"patchouli:{namespace}"}
     files[f"{prefix}/advancement/welcome.json"] = json_bytes({
         "criteria": {"join": {"trigger": "minecraft:tick"}},
-        "rewards": {"function": f"{namespace}:welcome", "recipes": [f"{namespace}:field_guide"]}})
-    files[f"{prefix}/function/welcome.mcfunction"] = f"loot give @s loot {namespace}:field_guide\n".encode()
-    files[f"{prefix}/loot_table/field_guide.json"] = json_bytes({"type": "minecraft:generic", "pools": [
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:written_book",
-                                 "functions": [{"function": "minecraft:set_components", "components": book}]}]}]})
-    files[f"{prefix}/recipe/field_guide.json"] = json_bytes({
+        "rewards": {"function": f"{namespace}:welcome", "recipes": [f"{namespace}:handbook"]}})
+    files[f"{prefix}/function/welcome.mcfunction"] = (
+        f"give @s patchouli:guide_book[patchouli:book=\"patchouli:{namespace}\"]\n").encode()
+    files[f"{prefix}/recipe/handbook.json"] = json_bytes({
         "type": "minecraft:crafting_shapeless", "ingredients": [{"item": "minecraft:book"}, {"item": "minecraft:andesite"}],
-        "result": {"id": "minecraft:written_book", "count": 1, "components": book}})
+        "result": {"id": "patchouli:guide_book", "count": 1, "components": book}})
     files[f"{prefix}/tags/block/catwalks.json"] = json_bytes({"values": [
         {"id": "copycats:copycat_catwalk", "required": False},
         {"id": "create_connected:copycat_catwalk", "required": False}]})
@@ -207,8 +204,45 @@ def make_payload(pack):
     for document in ["PLAYER-GUIDE.md", "PACK-NOTES.md"]:
         files[f"overrides/{name}/{document}"] = (pack.root / "docs" / document).read_bytes()
     files[f"overrides/{name}/MODS.md"] = credits(pack)
+    check_handbook(files, namespace, data, resource)
     validate_payload(files)
     return files
+
+
+def check_handbook(files, namespace, data, resource):
+    """Reject a handbook whose categories, links, or milestone triggers do not resolve."""
+    content = f"{resource}/assets/patchouli/patchouli_books/{namespace}/en_us/"
+    if f"overrides/patchouli_books/{namespace}/book.json" not in files:
+        raise PackError("The handbook needs pack/patchouli_books/<slug>/book.json.")
+    advancements = {name.removeprefix(f"{data}/data/").replace("/advancement/", ":", 1).removesuffix(".json")
+                    for name in files if name.startswith(f"{data}/data/") and "/advancement/" in name}
+    categories = {"patchouli:" + name[len(content + "categories/"):-5] for name in files
+                  if name.startswith(content + "categories/")}
+    entries = {name[len(content + "entries/"):-5]: json.loads(files[name]) for name in files
+               if name.startswith(content + "entries/")}
+    if not entries:
+        raise PackError("The handbook has no entries.")
+    book = json.loads(files[f"overrides/patchouli_books/{namespace}/book.json"])
+    texts = [("book.json", book.get("landing_text", ""))]
+    for path, entry in entries.items():
+        if entry.get("category") not in categories:
+            raise PackError(f"Handbook entry {path} names a missing category.")
+        if not entry.get("pages"):
+            raise PackError(f"Handbook entry {path} has no pages.")
+        for page in entry["pages"]:
+            texts.append((path, page.get("text", "")))
+            if page.get("trigger") and page["trigger"] not in advancements:
+                raise PackError(f"Handbook entry {path} tracks a missing milestone: {page['trigger']}")
+    for path, text in texts:
+        for link in re.findall(r"\$\(l:([^)#]+)", text):
+            if link not in entries:
+                raise PackError(f"Handbook text in {path} links to a missing entry: {link}")
+    for name in advancements:
+        advancement = json.loads(files[f"{data}/data/{name.replace(':', '/advancement/', 1)}.json"])
+        if advancement.get("rewards") and name.startswith(f"{namespace}:milestones/"):
+            raise PackError(f"Milestones must not give rewards: {name}")
+        if advancement.get("parent") and advancement["parent"] not in advancements and advancement["parent"].startswith(namespace):
+            raise PackError(f"Milestone {name} has a missing parent.")
 
 
 def validate_payload(files):

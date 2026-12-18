@@ -1,0 +1,72 @@
+{
+  "requires": [
+    "create"
+  ],
+  "content": {
+    "andesite_alloy": {
+      "type": "item",
+      "content": "create:andesite_alloy",
+      "amount": {
+        "min": 8,
+        "max": 48
+      },
+      "unitWorth": 150
+    },
+    "iron_sheet": {
+      "type": "item",
+      "content": "create:iron_sheet",
+      "amount": {
+        "min": 4,
+        "max": 24
+      },
+      "unitWorth": 1100
+    },
+    "tin_ingot": {
+      "type": "item",
+      "content": "create_ironworks:tin_ingot",
+      "amount": {
+        "min": 3,
+        "max": 16
+      },
+      "unitWorth": 900
+    },
+    "zinc_ingot": {
+      "type": "item",
+      "content": "create:zinc_ingot",
+      "amount": {
+        "min": 3,
+        "max": 16
+      },
+      "unitWorth": 900
+    },
+    "bronze_ingot": {
+      "type": "item",
+      "content": "create_ironworks:bronze_ingot",
+      "amount": {
+        "min": 3,
+        "max": 16
+      },
+      "unitWorth": 1200
+    },
+    "brass_ingot": {
+      "type": "item",
+      "content": "create:brass_ingot",
+      "amount": {
+        "min": 3,
+        "max": 16
+      },
+      "unitWorth": 1400,
+      "rarity": "UNCOMMON"
+    },
+    "steel_ingot": {
+      "type": "item",
+      "content": "tfmg:steel_ingot",
+      "amount": {
+        "min": 2,
+        "max": 12
+      },
+      "unitWorth": 2500,
+      "rarity": "RARE"
+    }
+  }
+}

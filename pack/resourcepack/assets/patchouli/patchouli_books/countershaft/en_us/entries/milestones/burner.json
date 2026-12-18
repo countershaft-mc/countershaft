@@ -1,0 +1,13 @@
+{
+  "name": "Controlled Fire",
+  "icon": "create:blaze_burner",
+  "category": "patchouli:milestones",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:quest",
+      "trigger": "countershaft:milestones/burner",
+      "text": "Build an empty burner, then add coal and flint to light it. Burners heat mixers and boilers."
+    }
+  ]
+}
