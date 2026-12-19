@@ -74,9 +74,13 @@ def _modrinth_get(path, token):
 def modrinth_project_id(project, token):
     """Modrinth's ID for the project. Creating a version needs the ID, but pack.toml may hold the slug.
 
-    The token is sent because a project that hasn't been approved yet is only visible to its members.
+    A project that hasn't been approved yet is hidden from tokens without the "Read projects" scope,
+    so when the lookup fails the configured value is used as the ID.
     """
-    return _modrinth_get(f"/project/{quote(project.modrinth_project, safe='')}", token)["id"]
+    try:
+        return _modrinth_get(f"/project/{quote(project.modrinth_project, safe='')}", token)["id"]
+    except PackError:
+        return project.modrinth_project
 
 
 def modrinth_upload(project, archive, token, dry_run=False):

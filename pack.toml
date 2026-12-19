@@ -16,7 +16,7 @@ memory_mib = 6144
 
 [release]
 # Modrinth project ID or slug. Releases skip Modrinth while this is empty.
-modrinth_project = "countershaft"
+modrinth_project = "8FB4Zln1"
 
 [server]
 # Regular expressions for dev-server log errors that are expected. Each needs a reason.

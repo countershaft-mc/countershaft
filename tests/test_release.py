@@ -2,6 +2,7 @@ from datetime import date
 import io
 import json
 from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError
 
 from countershaft import release
 from countershaft.archive import build
@@ -80,6 +81,22 @@ class ReleaseTests(ProjectTestCase):
         self.assertEqual(lookup.get_header("Authorization"), "secret")
         self.assertIn(b'"project_id": "AbCd1234"', upload.data)
         self.assertEqual(result["version_id"], "VeRs5678")
+
+    def test_upload_uses_the_configured_id_when_the_project_is_hidden(self):
+        archive = self.root / build(self.project, "1.1.0")["archive"]
+        uploads = []
+
+        def fake_urlopen(request, timeout):
+            if "/project/" in request.full_url:
+                raise HTTPError(request.full_url, 404, "Not Found", {}, io.BytesIO(b'{"error":"not_found"}'))
+            uploads.append(request)
+            response = MagicMock()
+            response.__enter__.return_value = io.BytesIO(b'{"id": "VeRs5678"}')
+            return response
+
+        with patch.object(release, "urlopen", side_effect=fake_urlopen):
+            release.modrinth_upload(self.project, archive, token="secret")
+        self.assertIn(b'"project_id": "test-project"', uploads[0].data)
 
     def test_dev_builds_never_go_to_modrinth(self):
         archive = self.root / build(self.project, "1.2.0+dev.abc1234")["archive"]
