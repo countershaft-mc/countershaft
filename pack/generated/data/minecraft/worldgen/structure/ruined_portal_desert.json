@@ -1,18 +1,18 @@
 {
-  "type": "minecraft:ruined_portal",
   "biomes": [],
+  "spawn_overrides": {},
+  "step": "surface_structures",
   "setups": [
     {
-      "air_pocket_probability": 0.0,
-      "can_be_cold": false,
-      "mossiness": 0.0,
-      "overgrown": false,
-      "placement": "partly_buried",
-      "replace_with_blackstone": false,
       "vines": false,
-      "weight": 1.0
+      "can_be_cold": false,
+      "replace_with_blackstone": false,
+      "weight": 1.0,
+      "placement": "partly_buried",
+      "air_pocket_probability": 0.0,
+      "mossiness": 0.0,
+      "overgrown": false
     }
   ],
-  "spawn_overrides": {},
-  "step": "surface_structures"
+  "type": "minecraft:ruined_portal"
 }

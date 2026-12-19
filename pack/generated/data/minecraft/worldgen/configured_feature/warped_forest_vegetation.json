@@ -1,0 +1,68 @@
+{
+  "config": {
+    "state_provider": {
+      "enabled": {
+        "entries": [
+          {
+            "data": {
+              "Name": "minecraft:short_grass"
+            },
+            "weight": 85
+          },
+          {
+            "data": {
+              "Name": "minecraft:fern"
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "Name": "dynamictrees:warped_sapling"
+            },
+            "weight": 13
+          },
+          {
+            "data": {
+              "Name": "dynamictrees:crimson_sapling"
+            },
+            "weight": 1
+          }
+        ],
+        "type": "minecraft:weighted_state_provider"
+      },
+      "disabled": {
+        "entries": [
+          {
+            "data": {
+              "Name": "minecraft:short_grass"
+            },
+            "weight": 85
+          },
+          {
+            "data": {
+              "Name": "minecraft:fern"
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "Name": "minecraft:brown_mushroom"
+            },
+            "weight": 13
+          },
+          {
+            "data": {
+              "Name": "minecraft:red_mushroom"
+            },
+            "weight": 1
+          }
+        ],
+        "type": "minecraft:weighted_state_provider"
+      },
+      "type": "dynamictrees:replace_nylium_fungi"
+    },
+    "spread_width": 8,
+    "spread_height": 4
+  },
+  "type": "minecraft:nether_forest_vegetation"
+}

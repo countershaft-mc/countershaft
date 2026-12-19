@@ -1,0 +1,709 @@
+{
+  "processors": [
+    {
+      "processor_type": "betterjungletemples:empty_dispenser_processor"
+    },
+    {
+      "processor_type": "betterjungletemples:fireball_dispenser_processor"
+    },
+    {
+      "processor_type": "betterjungletemples:cave_vine_decoration_processor"
+    },
+    {
+      "processor_type": "betterjungletemples:torch_processor"
+    },
+    {
+      "processor_type": "betterjungletemples:item_frame_processor"
+    },
+    {
+      "target_block": {
+        "Name": "minecraft:blue_concrete"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:cobblestone"
+            },
+            "probability": 0.15
+          },
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_cobblestone"
+            },
+            "probability": 0.15
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "target_block": {
+        "Name": "minecraft:pink_concrete"
+      },
+      "output": {
+        "entries": [],
+        "defaultBlockState": {
+          "Name": "minecraft:cobblestone"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "pillar_states": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_cobblestone"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:cobblestone"
+        }
+      },
+      "target_block": {
+        "Name": "minecraft:orange_stained_glass"
+      },
+      "target_block_output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_cobblestone"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:cobblestone"
+        }
+      },
+      "processor_type": "betterjungletemples:pillar_processor"
+    },
+    {
+      "target_block": {
+        "Name": "minecraft:granite"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_cobblestone"
+            },
+            "probability": 0.4
+          },
+          {
+            "blockState": {
+              "Name": "minecraft:moss_block"
+            },
+            "probability": 0.05
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "snowy": "false"
+              },
+              "Name": "minecraft:grass_block"
+            },
+            "probability": 0.05
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:cobblestone_slab"
+            },
+            "probability": 0.1
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:mossy_cobblestone_slab"
+            },
+            "probability": 0.1
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:cobblestone"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "target_block": {
+        "Name": "minecraft:polished_granite"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_cobblestone"
+            },
+            "probability": 0.25
+          },
+          {
+            "blockState": {
+              "Name": "minecraft:cobblestone"
+            },
+            "probability": 0.05
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:cobblestone"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "target_block": {
+        "Name": "minecraft:smooth_red_sandstone"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_stone_bricks"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:stone_bricks"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:red_sandstone_slab"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:mossy_stone_brick_slab"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "waterlogged": "false",
+            "type": "bottom"
+          },
+          "Name": "minecraft:stone_brick_slab"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:smooth_red_sandstone_slab"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:mossy_stone_brick_slab"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "waterlogged": "false",
+            "type": "bottom"
+          },
+          "Name": "minecraft:stone_brick_slab"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:cut_red_sandstone_slab"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:mossy_stone_brick_slab"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "waterlogged": "false",
+            "type": "bottom"
+          },
+          "Name": "minecraft:stone_brick_slab"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "target_block": {
+        "Properties": {
+          "west": "none",
+          "waterlogged": "false",
+          "up": "true",
+          "south": "none",
+          "north": "none",
+          "east": "none"
+        },
+        "Name": "minecraft:red_sandstone_wall"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "west": "none",
+                "waterlogged": "false",
+                "up": "true",
+                "south": "none",
+                "north": "none",
+                "east": "none"
+              },
+              "Name": "minecraft:mossy_stone_brick_wall"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "west": "none",
+            "waterlogged": "false",
+            "up": "true",
+            "south": "none",
+            "north": "none",
+            "east": "none"
+          },
+          "Name": "minecraft:stone_brick_wall"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "target_block": {
+        "Name": "minecraft:chiseled_red_sandstone"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:chiseled_stone_bricks"
+            },
+            "probability": 0.25
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:chiseled_stone_bricks"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "target_block": {
+        "Name": "minecraft:red_sandstone"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_stone_bricks"
+            },
+            "probability": 0.4
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:stone_brick_slab"
+            },
+            "probability": 0.1
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:mossy_stone_brick_slab"
+            },
+            "probability": 0.1
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "shape": "straight",
+                "half": "bottom",
+                "facing": "north"
+              },
+              "Name": "minecraft:stone_brick_stairs"
+            },
+            "probability": 0.1
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "shape": "straight",
+                "half": "bottom",
+                "facing": "north"
+              },
+              "Name": "minecraft:mossy_stone_brick_stairs"
+            },
+            "probability": 0.1
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:stone_bricks"
+        }
+      },
+      "randomize_facing": true,
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "straight",
+          "half": "bottom",
+          "facing": "north"
+        },
+        "Name": "minecraft:red_sandstone_stairs"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "shape": "straight",
+                "half": "bottom",
+                "facing": "north"
+              },
+              "Name": "minecraft:mossy_stone_brick_stairs"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "waterlogged": "false",
+            "shape": "straight",
+            "half": "bottom",
+            "facing": "north"
+          },
+          "Name": "minecraft:stone_brick_stairs"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "straight",
+          "half": "bottom",
+          "facing": "north"
+        },
+        "Name": "minecraft:smooth_red_sandstone_stairs"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "shape": "straight",
+                "half": "bottom",
+                "facing": "north"
+              },
+              "Name": "minecraft:mossy_stone_brick_stairs"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "waterlogged": "false",
+            "shape": "straight",
+            "half": "bottom",
+            "facing": "north"
+          },
+          "Name": "minecraft:stone_brick_stairs"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "preserve_waterlog": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "straight",
+          "half": "bottom",
+          "facing": "north"
+        },
+        "Name": "minecraft:granite_stairs"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "shape": "straight",
+                "half": "bottom",
+                "facing": "north"
+              },
+              "Name": "minecraft:mossy_cobblestone_stairs"
+            },
+            "probability": 0.3
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:cobblestone_slab"
+            },
+            "probability": 0.1
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:mossy_cobblestone_slab"
+            },
+            "probability": 0.1
+          },
+          {
+            "blockState": {
+              "Name": "minecraft:air"
+            },
+            "probability": 0.2
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "waterlogged": "false",
+            "shape": "straight",
+            "half": "bottom",
+            "facing": "north"
+          },
+          "Name": "minecraft:cobblestone_stairs"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "randomize_half": true,
+      "copy_input_properties": true,
+      "preserve_waterlog": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "shape": "straight",
+          "half": "bottom",
+          "facing": "north"
+        },
+        "Name": "minecraft:polished_granite_stairs"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_cobblestone"
+            },
+            "probability": 0.3
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "shape": "straight",
+                "half": "bottom",
+                "facing": "north"
+              },
+              "Name": "minecraft:cobblestone_stairs"
+            },
+            "probability": 0.1
+          },
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "shape": "straight",
+                "half": "bottom",
+                "facing": "north"
+              },
+              "Name": "minecraft:mossy_cobblestone_stairs"
+            },
+            "probability": 0.1
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:cobblestone"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "target_block": {
+        "Name": "minecraft:bricks"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Name": "minecraft:mossy_cobblestone"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Name": "minecraft:cobblestone"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "preserve_waterlog": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:granite_slab"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:mossy_cobblestone_slab"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "waterlogged": "false",
+            "type": "bottom"
+          },
+          "Name": "minecraft:cobblestone_slab"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "preserve_waterlog": true,
+      "target_block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:polished_granite_slab"
+      },
+      "output": {
+        "entries": [
+          {
+            "blockState": {
+              "Properties": {
+                "waterlogged": "false",
+                "type": "bottom"
+              },
+              "Name": "minecraft:mossy_cobblestone_slab"
+            },
+            "probability": 0.6
+          }
+        ],
+        "defaultBlockState": {
+          "Properties": {
+            "waterlogged": "false",
+            "type": "bottom"
+          },
+          "Name": "minecraft:cobblestone_slab"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    },
+    {
+      "copy_input_properties": true,
+      "target_block": {
+        "Properties": {
+          "facing": "north"
+        },
+        "Name": "minecraft:wall_torch"
+      },
+      "output": {
+        "entries": [],
+        "defaultBlockState": {
+          "Properties": {
+            "facing": "north"
+          },
+          "Name": "minecraft:wall_torch"
+        }
+      },
+      "processor_type": "betterjungletemples:block_replace_processor"
+    }
+  ]
+}

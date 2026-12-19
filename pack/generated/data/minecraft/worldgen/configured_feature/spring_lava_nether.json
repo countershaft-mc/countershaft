@@ -1,0 +1,21 @@
+{
+  "config": {
+    "rock_count": 4,
+    "hole_count": 1,
+    "valid_blocks": [
+      "minecraft:granite",
+      "minecraft:mud",
+      "minecraft:gravel",
+      "minecraft:magma_block",
+      "minecraft:blackstone"
+    ],
+    "state": {
+      "Properties": {
+        "falling": "true"
+      },
+      "Name": "minecraft:lava"
+    },
+    "requires_block_below": true
+  },
+  "type": "minecraft:spring_feature"
+}

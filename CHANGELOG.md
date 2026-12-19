@@ -1,19 +1,28 @@
 # Changelog
 
-## Unreleased
+All notable changes to Countershaft are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [semantic versioning](https://semver.org/).
 
-- Removed the Nether, the End, monsters, illagers, raids, enchanting, brewing, and the items and structures that went with them.
-- Added TFMG, Create Ironworks, Create New Age, Create Big Cannons, Serene Seasons, Naturalist, Numismatics, Bountiful and Villager Names. Shared metals are merged into one item each.
-- Replaced fantasy ingredients in recipes and replaced the blaze burner with a coal burner.
-- Metals other than coal, iron and copper now come from surface outcrops and drilled deposits.
-- Added copper, bronze, steel and diamond-tipped steel tools.
-- Replaced the written guide with the Countershaft Handbook and a set of milestones.
-- Changed the title screen background to dark stone tiles.
+## [Unreleased]
 
-## 0.1.0
+First release: a Create automation pack with 99 mods for Minecraft 1.21.1 and NeoForge.
 
-- First version, a Create automation pack with 88 mods.
-- Added the belt-drive logo, launcher icon, title screen and an in-game guide.
-- Set up bulk storage, terrain settings, and fixes for Distant Horizons, C2ME and mod loading.
-- Fixed the Create Deco placard recipe, optional loot tables and catwalk collision without changing any mod JARs.
-- Added offline builds, a Prism installer and manual release workflows.
+### Added
+
+- TFMG, Create Ironworks, Create New Age, Create Big Cannons, Serene Seasons, Naturalist, Numismatics, Bountiful and Villager Names. Metals that several mods add are merged into one item each.
+- Copper, bronze, steel and diamond-tipped steel tools.
+- Dynamic Trees, Dynamic Trees Plus and Terralith support. Trees grow, thicken and spread, and Create's saws, drills and deployers cut them down.
+- The Countershaft Handbook, given once when you join, and a set of milestones from andesite alloy to nuclear power.
+- Rare surface outcrops and drilled deposits for tin, zinc, gold, lead, nickel, lithium, thorium and sulfur.
+- A belt-drive logo, launcher icon, and a title screen with a dark stone background.
+
+### Changed
+
+- Recipes that used fantasy ingredients use real materials instead.
+- The blaze burner is a coal burner.
+- Bounty boards pay in Numismatics coins.
+- Terrain and structures use Overworld blocks in place of Nether and End blocks, and structures hold no monsters or magic items.
+- The Countershaft Handbook is the only book you get when you join.
+
+### Removed
+
+- The Nether, the End, monsters, illagers, raids, enchanting, brewing, and the items and structures that go with them.

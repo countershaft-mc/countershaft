@@ -1,44 +1,66 @@
-from contextlib import redirect_stdout
-import copy
-from dataclasses import replace
-import io
-import json
-from pathlib import Path
-import sys
-import unittest
+from datetime import date
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from packlib import PackError, load_pack
-import publish
+from countershaft import release
+from countershaft.archive import build
+from countershaft.project import PackError, load_project
+
+from .support import ProjectTestCase
 
 
-class ReleaseTests(unittest.TestCase):
-    def test_default_release_preview_never_uploads(self):
-        output = io.StringIO()
-        with patch.object(sys, "argv", ["publish.py", "--target", "modrinth"]), \
-                patch.object(publish, "verify_archive"), \
-                patch.object(publish, "urlopen") as upload, \
-                patch.object(publish.subprocess, "run") as gh, redirect_stdout(output):
-            self.assertEqual(publish.main(), 0)
-        result = json.loads(output.getvalue())
-        self.assertTrue(result["dry_run"])
-        self.assertFalse(result["publication_enabled"])
-        upload.assert_not_called()
-        gh.assert_not_called()
+class ReleaseTests(ProjectTestCase):
+    def test_notes_come_from_the_version_section(self):
+        self.assertEqual(release.notes(self.project, "1.1.0"), "- First.\n")
+        with self.assertRaisesRegex(PackError, "no entries"):
+            release.notes(self.project, "9.9.9")
 
-    def test_publication_needs_both_source_enablement_and_exact_confirmation(self):
-        pack = load_pack()
-        confirmation = f"{pack.meta['slug']}-{pack.meta['version']}"
-        with self.assertRaisesRegex(PackError, "disabled"):
-            publish.require_publication(pack, confirmation)
-        meta = copy.deepcopy(pack.meta)
-        meta["publishing"]["enabled"] = True
-        enabled = replace(pack, meta=meta)
-        with self.assertRaisesRegex(PackError, "requires --confirm"):
-            publish.require_publication(enabled, "a different version")
-        publish.require_publication(enabled, confirmation)
+    def test_prepare_moves_unreleased_entries_and_sets_the_version(self):
+        result = release.prepare(self.project, "1.3.0", today=date(2026, 2, 3))
+        self.assertEqual(result["tag"], "v1.3.0")
+        changelog = (self.root / "CHANGELOG.md").read_text()
+        self.assertIn("## [Unreleased]\n\n## [1.3.0] - 2026-02-03\n\n- Added a thing.", changelog)
+        project = load_project(self.root)
+        self.assertEqual(project.version, "1.3.0")
+        self.assertEqual(release.notes(project), "- Added a thing.\n")
+        with self.assertRaisesRegex(PackError, "already has"):
+            release.prepare(project, "1.3.0")
+        with self.assertRaisesRegex(PackError, "Unreleased"):
+            release.prepare(project, "1.4.0")
 
+    def test_prepare_rejects_build_metadata_and_bad_versions(self):
+        for version in ["1.3.0+dev.abc", "1.3"]:
+            with self.subTest(version=version), self.assertRaises(PackError):
+                release.prepare(self.project, version)
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_version_type_follows_the_prerelease_label(self):
+        for version, kind in [
+            ("1.0.0", "release"),
+            ("1.0.0-beta.2", "beta"),
+            ("1.0.0-rc.1", "beta"),
+            ("1.0.0-alpha", "alpha"),
+            ("1.0.0-research.1", "alpha"),
+        ]:
+            self.assertEqual(release.version_type(version), kind)
+
+    def test_modrinth_dry_run_describes_the_upload_without_sending_it(self):
+        archive = self.root / build(self.project, "1.1.0")["archive"]
+        with patch.object(release, "urlopen") as request:
+            result = release.modrinth_upload(self.project, archive, token="", dry_run=True)
+        request.assert_not_called()
+        self.assertEqual(result["version_number"], "1.1.0")
+        self.assertEqual(result["project_id"], "test-project")
+        self.assertEqual(result["loaders"], ["neoforge"])
+        self.assertEqual(result["changelog"], "- First.\n")
+        self.assertTrue(result["featured"])
+
+    def test_prereleases_go_to_modrinth_unfeatured(self):
+        archive = self.root / build(self.project, "1.1.0-beta.1")["archive"]
+        with patch.object(release, "notes", return_value="- Testing.\n"):
+            result = release.modrinth_upload(self.project, archive, token="", dry_run=True)
+        self.assertEqual(result["version_type"], "beta")
+        self.assertFalse(result["featured"])
+
+    def test_dev_builds_never_go_to_modrinth(self):
+        archive = self.root / build(self.project, "1.2.0+dev.abc1234")["archive"]
+        with self.assertRaisesRegex(PackError, "--release"):
+            release.modrinth_upload(self.project, archive, token="token", dry_run=True)

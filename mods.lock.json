@@ -181,6 +181,29 @@
       "dependencies": []
     },
     {
+      "filename": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar",
+      "size": 530533,
+      "sha1": "9f261be4cb8f83ffbc126f7198cdbe297f2b2166",
+      "sha512": "e5ccd43fb43c6d1417fcc070f87a15a606ed062415bd00e72a8fb8ea30b195f5a23f5629e17844e232368653f0cd2bfd48d77b71aedd46fe64a92e7e7c731a76",
+      "project_id": "qaO9Dqpu",
+      "slug": "dynamictreesplus",
+      "title": "Dynamic Trees Plus",
+      "version_id": "LX5fWOvU",
+      "version_number": "1.3.2",
+      "download": "https://cdn.modrinth.com/data/qaO9Dqpu/versions/LX5fWOvU/DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "MIT",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "vdjF5PL5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
       "filename": "FarmersDelight-1.21.1-1.3.4.jar",
       "size": 3160490,
       "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
@@ -1203,6 +1226,41 @@
       ]
     },
     {
+      "filename": "dtterralith-1.3.0.jar",
+      "size": 502351,
+      "sha1": "0fb34ea2c594d6180eae9fd4cd6b416d662cf8a9",
+      "sha512": "216d3e65aff5f9b51fe78a81cd34e1c43dc786905dc95d715d7a5698172933e5abc3b337e4c6757349e83cd74f3ee53dabcc3ddddd189799b255908c1a2a32e2",
+      "project_id": "o8eM9Cnp",
+      "slug": "dynamic-trees-terralith",
+      "title": "Dynamic Trees - Terralith",
+      "version_id": "L7qfjzNn",
+      "version_number": "1.3.0",
+      "download": "https://cdn.modrinth.com/data/o8eM9Cnp/versions/L7qfjzNn/dtterralith-1.3.0.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "MIT",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "qaO9Dqpu",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "8oi3bsk5",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "vdjF5PL5",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
       "filename": "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
       "size": 220193,
       "sha1": "35b17e95b2b65930116ccc83e0cc358ac1bfcf9e",
@@ -1220,6 +1278,29 @@
         {
           "version_id": null,
           "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "filename": "dynamictrees-neoforge-1.21.1-1.7.2.jar",
+      "size": 3399913,
+      "sha1": "c16fae939c0f305af46ad585150a33565a06129e",
+      "sha512": "1faa5f292078fbae45fd8ee9873d22e13522a883f6650e71d1f4755ccfe5c363f606e0d4dc422384553483043883002136921ce5efb544c70d412affb2da076f",
+      "project_id": "vdjF5PL5",
+      "slug": "dynamictrees",
+      "title": "Dynamic Trees",
+      "version_id": "G4uJ0UA0",
+      "version_number": "1.7.2",
+      "download": "https://cdn.modrinth.com/data/vdjF5PL5/versions/G4uJ0UA0/dynamictrees-neoforge-1.21.1-1.7.2.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "MIT",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "qaO9Dqpu",
           "file_name": null,
           "dependency_type": "optional"
         }

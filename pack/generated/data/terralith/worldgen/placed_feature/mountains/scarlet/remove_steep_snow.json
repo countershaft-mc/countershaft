@@ -2,177 +2,170 @@
   "feature": "terralith:mountains/scarlet/remove_steep_snow",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": 20
+      "count": 20,
+      "type": "minecraft:count"
     },
     {
-      "type": "minecraft:count",
-      "count": 30
+      "count": 30,
+      "type": "minecraft:count"
     },
     {
       "type": "minecraft:in_square"
     },
     {
-      "type": "minecraft:random_offset",
       "xz_spread": {
-        "type": "minecraft:uniform",
         "min_inclusive": 0,
-        "max_inclusive": 0
+        "max_inclusive": 0,
+        "type": "minecraft:uniform"
       },
-      "y_spread": 0
+      "y_spread": 0,
+      "type": "minecraft:random_offset"
     },
     {
-      "type": "minecraft:heightmap",
-      "heightmap": "WORLD_SURFACE_WG"
+      "heightmap": "WORLD_SURFACE_WG",
+      "type": "minecraft:heightmap"
     },
     {
-      "type": "minecraft:block_predicate_filter",
       "predicate": {
-        "type": "minecraft:all_of",
         "predicates": [
           {
-            "type": "minecraft:matching_blocks",
+            "offset": [
+              0,
+              -1,
+              0
+            ],
             "blocks": [
               "minecraft:granite",
               "minecraft:deepslate",
               "minecraft:blackstone",
               "minecraft:podzol",
-              "tuff",
-              "deepslate_emerald_ore",
+              "minecraft:tuff",
+              "minecraft:deepslate_emerald_ore",
               "minecraft:snow_block",
-              "deepslate_redstone_ore"
+              "minecraft:deepslate_redstone_ore"
             ],
-            "offset": [
-              0,
-              -1,
-              0
-            ]
+            "type": "minecraft:matching_blocks"
           },
           {
-            "type": "minecraft:matching_blocks",
-            "blocks": [
-              "minecraft:snow"
-            ],
-            "offset": [
-              0,
-              0,
-              0
-            ]
+            "blocks": "minecraft:snow",
+            "type": "minecraft:matching_blocks"
           },
           {
-            "type": "minecraft:not",
             "predicate": {
-              "type": "minecraft:all_of",
               "predicates": [
                 {
-                  "type": "minecraft:matching_blocks",
-                  "blocks": [
-                    "minecraft:air",
-                    "minecraft:snow",
-                    "minecraft:fern"
-                  ],
                   "offset": [
                     1,
                     1,
                     0
-                  ]
-                },
-                {
-                  "type": "minecraft:matching_blocks",
+                  ],
                   "blocks": [
                     "minecraft:air",
                     "minecraft:snow",
                     "minecraft:fern"
                   ],
+                  "type": "minecraft:matching_blocks"
+                },
+                {
                   "offset": [
                     -1,
                     1,
                     0
-                  ]
-                },
-                {
-                  "type": "minecraft:matching_blocks",
+                  ],
                   "blocks": [
                     "minecraft:air",
                     "minecraft:snow",
                     "minecraft:fern"
                   ],
+                  "type": "minecraft:matching_blocks"
+                },
+                {
                   "offset": [
                     0,
                     1,
                     1
-                  ]
-                },
-                {
-                  "type": "minecraft:matching_blocks",
+                  ],
                   "blocks": [
                     "minecraft:air",
                     "minecraft:snow",
                     "minecraft:fern"
                   ],
+                  "type": "minecraft:matching_blocks"
+                },
+                {
                   "offset": [
                     0,
                     1,
                     -1
-                  ]
-                },
-                {
-                  "type": "minecraft:matching_blocks",
+                  ],
                   "blocks": [
                     "minecraft:air",
                     "minecraft:snow",
                     "minecraft:fern"
                   ],
+                  "type": "minecraft:matching_blocks"
+                },
+                {
                   "offset": [
                     1,
                     2,
                     0
-                  ]
-                },
-                {
-                  "type": "minecraft:matching_blocks",
+                  ],
                   "blocks": [
                     "minecraft:air",
                     "minecraft:snow",
                     "minecraft:fern"
                   ],
+                  "type": "minecraft:matching_blocks"
+                },
+                {
                   "offset": [
                     -1,
                     2,
                     0
-                  ]
-                },
-                {
-                  "type": "minecraft:matching_blocks",
+                  ],
                   "blocks": [
                     "minecraft:air",
                     "minecraft:snow",
                     "minecraft:fern"
                   ],
+                  "type": "minecraft:matching_blocks"
+                },
+                {
                   "offset": [
                     0,
                     2,
                     1
-                  ]
-                },
-                {
-                  "type": "minecraft:matching_blocks",
+                  ],
                   "blocks": [
                     "minecraft:air",
                     "minecraft:snow",
                     "minecraft:fern"
                   ],
+                  "type": "minecraft:matching_blocks"
+                },
+                {
                   "offset": [
                     0,
                     2,
                     -1
-                  ]
+                  ],
+                  "blocks": [
+                    "minecraft:air",
+                    "minecraft:snow",
+                    "minecraft:fern"
+                  ],
+                  "type": "minecraft:matching_blocks"
                 }
-              ]
-            }
+              ],
+              "type": "minecraft:all_of"
+            },
+            "type": "minecraft:not"
           }
-        ]
-      }
+        ],
+        "type": "minecraft:all_of"
+      },
+      "type": "minecraft:block_predicate_filter"
     },
     {
       "type": "minecraft:biome"

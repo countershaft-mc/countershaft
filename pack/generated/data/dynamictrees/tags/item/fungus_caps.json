@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "dynamictrees:crimson_seed",
+    "dynamictrees:mega_crimson_seed",
+    "dynamictrees:mega_warped_seed",
+    "dynamictrees:warped_seed"
+  ]
+}

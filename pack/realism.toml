@@ -27,6 +27,8 @@ ban = [
   "minecraft:glistering_melon_slice", "minecraft:rabbit_foot", "minecraft:totem_of_undying",
   "minecraft:enchanted_golden_apple", "minecraft:ominous_bottle", "minecraft:conduit", "minecraft:heart_of_the_sea",
   "minecraft:turtle_helmet", "minecraft:turtle_scute",
+  # Dynamic Trees' growth potion, brewed in the removed brewing stand
+  "dynamictrees:dendro_potion",
   # Fantasy creatures and their drops
   "minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:slime_ball", "minecraft:slime_block",
   "minecraft:phantom_membrane", "minecraft:glow_ink_sac", "minecraft:glow_item_frame", "minecraft:prismarine_shard",
@@ -84,7 +86,7 @@ ban_patterns = [
   "^[a-z0-9_]+:.*(froglight|froglass|infested_).*",
   "^railways:track_(incomplete_)?ender.*",
   # Chipped variants of removed blocks. Basalt, blackstone, obsidian, magma and quartz stay for building.
-  "^chipped:.*(ancient_debris|crying_obsidian|gilded_blackstone|nether_wart|nether_vine|nether_pumpkin|end_pumpkin|end_purple|soul_lantern|lodestone).*",
+  "^chipped:.*(ancient_debris|crying_obsidian|gilded_blackstone|nether_wart|nether_vine|nether_pumpkin|end_pumpkin|end_purple|soul_lantern|lodestone|nether_sprouts|sea_lantern).*",
   # Spawn eggs for every creature that no longer exists
   "^minecraft:(allay|blaze|bogged|breeze|cave_spider|creeper|drowned|elder_guardian|ender_dragon|enderman|endermite|evoker|ghast|giant|glow_squid|guardian|hoglin|husk|illusioner|iron_golem|magma_cube|mooshroom|phantom|piglin|piglin_brute|pillager|ravager|shulker|silverfish|skeleton|skeleton_horse|slime|sniffer|snow_golem|spider|stray|strider|vex|vindicator|warden|witch|wither|wither_skeleton|zoglin|zombie|zombie_horse|zombie_villager|zombified_piglin)_spawn_egg$",
   # Unrealistic Ironworks equipment
@@ -219,7 +221,7 @@ ban = [
   "minecraft:stronghold", "minecraft:swamp_hut", "minecraft:trial_chambers",
   "terralith:desert_outpost", "terralith:mage_complex", "terralith:spire", "terralith:witch_hut",
   "terralith:underground/frosted_dungeon", "terralith:underground/witch_hut",
-  "structory:graveyard", "towns_and_towers:mimic_desert", "towns_and_towers:exclusives/village_piglin",
+  "structory:graveyard", "supplementaries:galleon", "towns_and_towers:mimic_desert", "towns_and_towers:exclusives/village_piglin",
 ]
 ban_patterns = [
   "^minecraft:ruined_portal.*",
@@ -237,21 +239,133 @@ ban = ["create:haunting", "minecraft:brewing", "create_new_age:energising"]
 ban_criteria = ["minecraft:cured_zombie_villager"]
 
 [worldgen]
-# Placed features removed from every biome: spawner rooms and ores that now come from deposits.
+# Placed features removed from every biome: spawner rooms, sculk, and ores that now come from deposits.
 remove_features = [
   "minecraft:monster_room", "minecraft:monster_room_deep",
   "minecraft:ore_gold", "minecraft:ore_gold_lower", "minecraft:ore_gold_extra", "minecraft:ore_infested",
   "create:zinc_ore", "create_ironworks:tin_ore", "create_ironworks:deepslate_tin_ore", "create_ironworks:raw_tin_block",
   "tfmg:lead_ore", "tfmg:nickel_ore", "tfmg:lithium_ore", "create_new_age:thorium_ore", "create_new_age:magnetite_block",
   "terralith:cave/frostfire/frostfire_patch",
+  "minecraft:sculk_patch_deep_dark", "minecraft:sculk_patch_ancient_city", "terralith:cave/frostfire/sculk_patch",
 ]
 
-# Nether blocks that mod world features place in the Overworld, and what they place instead.
+# What generated terrain and structures use in place of removed blocks. These apply to mod world
+# features, surface rules, structure processors and structure templates. A replacement can set block
+# properties, like "minecraft:redstone_lamp[lit=true]". Removed blocks with no replacement are listed
+# in the realism report.
 [worldgen.replace_blocks]
-"minecraft:crimson_nylium" = "minecraft:podzol"
+# Nether ground and plants
 "minecraft:netherrack" = "minecraft:granite"
-"minecraft:crimson_roots" = "minecraft:fern"
+"minecraft:crimson_nylium" = "minecraft:podzol"
 "minecraft:warped_nylium" = "minecraft:moss_block"
-"minecraft:warped_roots" = "minecraft:cornflower"
-"minecraft:soul_lantern" = "minecraft:lantern"
+"minecraft:soul_sand" = "minecraft:mud"
+"minecraft:soul_soil" = "minecraft:coarse_dirt"
+"minecraft:crimson_roots" = "minecraft:fern"
+"minecraft:warped_roots" = "minecraft:short_grass"
+"minecraft:nether_sprouts" = "minecraft:short_grass"
+"minecraft:crimson_fungus" = "minecraft:red_mushroom"
+"minecraft:warped_fungus" = "minecraft:brown_mushroom"
+"minecraft:nether_wart" = "minecraft:beetroots"
+"minecraft:nether_wart_block" = "minecraft:red_mushroom_block"
+"minecraft:warped_wart_block" = "minecraft:moss_block"
+"minecraft:weeping_vines" = "minecraft:cave_vines"
+"minecraft:weeping_vines_plant" = "minecraft:cave_vines_plant"
+"minecraft:twisting_vines" = "minecraft:air"
+"minecraft:twisting_vines_plant" = "minecraft:air"
+"minecraft:gilded_blackstone" = "minecraft:blackstone"
+"minecraft:nether_gold_ore" = "minecraft:granite"
+"minecraft:nether_quartz_ore" = "minecraft:granite"
+"minecraft:ancient_debris" = "minecraft:granite"
+# Nether wood: warped becomes dark oak and crimson becomes mangrove (see replace_prefixes)
+"minecraft:warped_stem" = "minecraft:dark_oak_log"
 "minecraft:stripped_warped_stem" = "minecraft:stripped_dark_oak_log"
+"minecraft:warped_hyphae" = "minecraft:dark_oak_wood"
+"minecraft:stripped_warped_hyphae" = "minecraft:stripped_dark_oak_wood"
+"minecraft:crimson_stem" = "minecraft:mangrove_log"
+"minecraft:stripped_crimson_stem" = "minecraft:stripped_mangrove_log"
+"minecraft:crimson_hyphae" = "minecraft:mangrove_wood"
+"minecraft:stripped_crimson_hyphae" = "minecraft:stripped_mangrove_wood"
+# Soul fire
+"minecraft:soul_lantern" = "minecraft:lantern"
+"minecraft:soul_campfire" = "minecraft:campfire"
+"minecraft:soul_torch" = "minecraft:torch"
+"minecraft:soul_wall_torch" = "minecraft:wall_torch"
+"minecraft:soul_fire" = "minecraft:fire"
+# Light blocks from removed creatures and dimensions
+"minecraft:glowstone" = "minecraft:redstone_lamp[lit=true]"
+"minecraft:shroomlight" = "minecraft:redstone_lamp[lit=true]"
+"minecraft:sea_lantern" = "minecraft:redstone_lamp[lit=true]"
+"minecraft:ochre_froglight" = "minecraft:redstone_lamp[lit=true]"
+"minecraft:verdant_froglight" = "minecraft:redstone_lamp[lit=true]"
+"minecraft:pearlescent_froglight" = "minecraft:redstone_lamp[lit=true]"
+# End and ocean monument stone
+"minecraft:end_stone" = "minecraft:sandstone"
+"minecraft:end_stone_bricks" = "minecraft:smooth_sandstone"
+"minecraft:end_stone_brick_slab" = "minecraft:smooth_sandstone_slab"
+"minecraft:end_stone_brick_stairs" = "minecraft:smooth_sandstone_stairs"
+"minecraft:end_stone_brick_wall" = "minecraft:sandstone_wall"
+"minecraft:purpur_block" = "minecraft:quartz_block"
+"minecraft:purpur_pillar" = "minecraft:quartz_pillar"
+"minecraft:purpur_slab" = "minecraft:quartz_slab"
+"minecraft:purpur_stairs" = "minecraft:quartz_stairs"
+"minecraft:prismarine" = "minecraft:mossy_stone_bricks"
+"minecraft:prismarine_slab" = "minecraft:mossy_stone_brick_slab"
+"minecraft:prismarine_stairs" = "minecraft:mossy_stone_brick_stairs"
+"minecraft:prismarine_wall" = "minecraft:mossy_stone_brick_wall"
+"minecraft:prismarine_bricks" = "minecraft:stone_bricks"
+"minecraft:prismarine_brick_slab" = "minecraft:stone_brick_slab"
+"minecraft:prismarine_brick_stairs" = "minecraft:stone_brick_stairs"
+"minecraft:dark_prismarine" = "minecraft:deepslate_tiles"
+"minecraft:dark_prismarine_slab" = "minecraft:deepslate_tile_slab"
+"minecraft:dark_prismarine_stairs" = "minecraft:deepslate_tile_stairs"
+"minecraft:end_rod" = "minecraft:lightning_rod"
+"minecraft:chorus_plant" = "minecraft:air"
+"minecraft:chorus_flower" = "minecraft:air"
+# Infested stone is plain stone
+"minecraft:infested_stone" = "minecraft:stone"
+"minecraft:infested_cobblestone" = "minecraft:cobblestone"
+"minecraft:infested_stone_bricks" = "minecraft:stone_bricks"
+"minecraft:infested_mossy_stone_bricks" = "minecraft:mossy_stone_bricks"
+"minecraft:infested_cracked_stone_bricks" = "minecraft:cracked_stone_bricks"
+"minecraft:infested_chiseled_stone_bricks" = "minecraft:chiseled_stone_bricks"
+"minecraft:infested_deepslate" = "minecraft:deepslate"
+# Magic, monsters and spawners
+"minecraft:enchanting_table" = "minecraft:lectern"
+"minecraft:brewing_stand" = "minecraft:flower_pot"
+"minecraft:lodestone" = "minecraft:chiseled_stone_bricks"
+"minecraft:spawner" = "minecraft:air"
+"minecraft:trial_spawner" = "minecraft:air"
+"minecraft:vault" = "minecraft:air"
+"minecraft:skeleton_skull" = "minecraft:air"
+"minecraft:skeleton_wall_skull" = "minecraft:air"
+"minecraft:wither_skeleton_skull" = "minecraft:air"
+"minecraft:wither_skeleton_wall_skull" = "minecraft:air"
+"minecraft:zombie_head" = "minecraft:air"
+"minecraft:zombie_wall_head" = "minecraft:air"
+"minecraft:creeper_head" = "minecraft:air"
+"minecraft:creeper_wall_head" = "minecraft:air"
+"minecraft:piglin_head" = "minecraft:air"
+"minecraft:piglin_wall_head" = "minecraft:air"
+"minecraft:dragon_head" = "minecraft:air"
+"minecraft:dragon_wall_head" = "minecraft:air"
+# Sculk
+"minecraft:sculk" = "minecraft:deepslate"
+"minecraft:sculk_vein" = "minecraft:glow_lichen"
+"minecraft:sculk_sensor" = "minecraft:air"
+"minecraft:calibrated_sculk_sensor" = "minecraft:air"
+"minecraft:sculk_shrieker" = "minecraft:air"
+"minecraft:sculk_catalyst" = "minecraft:air"
+# Sniffer plants
+"minecraft:torchflower" = "minecraft:orange_tulip"
+"minecraft:pitcher_plant" = "minecraft:peony"
+"minecraft:wither_rose" = "minecraft:poppy"
+
+# Whole block families, matched by ID prefix: minecraft:warped_stairs becomes minecraft:dark_oak_stairs.
+# The exact entries above win, and a prefix only applies when the resulting block exists.
+[worldgen.replace_prefixes]
+"minecraft:warped_" = "minecraft:dark_oak_"
+"minecraft:crimson_" = "minecraft:mangrove_"
+
+# Removed entities in structures that become something else instead of disappearing.
+[worldgen.replace_entities]
+"minecraft:glow_item_frame" = "minecraft:item_frame"

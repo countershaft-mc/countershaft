@@ -1,21 +1,28 @@
+import gzip
 import json
-from pathlib import Path
-import sys
+import re
+from types import SimpleNamespace
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+from countershaft.project import ROOT, PackError
+from countershaft.realism import Rules, check_trees, clean_bounty_pool, clean_loot, rewrite_recipe
 
-from realism import Rules, clean_bounty_pool, clean_loot, replace_blocks, rewrite_recipe  # noqa: E402
+IDENTIFIER = re.compile(rb"[a-z0-9_.-]+:[a-z0-9_/.-]+")
 
 
 def rules(**overrides):
     data = {
-        "items": {"ban": ["m:ender_pearl", "m:blaze_cake", "m:slime_ball", "m:gold_sword"], "ban_patterns": ["^m:.*crimson.*"],
-                  "substitute": {"m:slime_ball": {"item": "m:honey_bottle"}}},
+        "items": {
+            "ban": ["m:ender_pearl", "m:blaze_cake", "m:slime_ball", "m:gold_sword"],
+            "ban_patterns": ["^m:.*crimson.*"],
+            "substitute": {"m:slime_ball": {"item": "m:honey_bottle"}},
+        },
         "fluids": {"ban": ["m:potion"]},
-        "recipes": {"skip": [], "disable": ["m:disabled"],
-                    "substitute": [{"recipes": "^m:bulb$", "item": "m:ender_pearl", "with": {"item": "m:torch"}}]},
+        "recipes": {
+            "skip": [],
+            "disable": ["m:disabled"],
+            "substitute": [{"recipes": "^m:bulb$", "item": "m:ender_pearl", "with": {"item": "m:torch"}}],
+        },
         "entities": {"ban": ["m:zombie"]},
         "structures": {"ban": ["m:mansion"]},
         "recipe_types": {"ban": ["m:energising"]},
@@ -23,10 +30,24 @@ def rules(**overrides):
         "bounties": {"ban_criteria": ["m:cured_zombie_villager"]},
     }
     data.update(overrides)
-    dump = {"items": ["m:ender_pearl", "m:blaze_cake", "m:slime_ball", "m:honey_bottle", "m:crimson_planks",
-                      "m:torch", "m:iron", "m:gold_sword", "m:iron_sword", "m:stick"],
-            "entities": ["m:zombie", "m:cow"], "structures": ["m:mansion", "m:village"],
-            "placed_features": [], "biomes": ["m:plains"]}
+    dump = {
+        "items": [
+            "m:ender_pearl",
+            "m:blaze_cake",
+            "m:slime_ball",
+            "m:honey_bottle",
+            "m:crimson_planks",
+            "m:torch",
+            "m:iron",
+            "m:gold_sword",
+            "m:iron_sword",
+            "m:stick",
+        ],
+        "entities": ["m:zombie", "m:cow"],
+        "structures": ["m:mansion", "m:village"],
+        "placed_features": [],
+        "biomes": ["m:plains"],
+    }
     return Rules(data, dump)
 
 
@@ -51,20 +72,29 @@ class RecipeRewriteTest(unittest.TestCase):
         self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
 
     def test_drops_removed_byproduct_but_keeps_recipe(self):
-        recipe = {"type": "m:crushing", "ingredients": [{"item": "m:iron"}],
-                  "results": [{"id": "m:iron"}, {"id": "m:blaze_cake", "chance": 0.5}]}
+        recipe = {
+            "type": "m:crushing",
+            "ingredients": [{"item": "m:iron"}],
+            "results": [{"id": "m:iron"}, {"id": "m:blaze_cake", "chance": 0.5}],
+        }
         new, _ = rewrite_recipe(recipe, rules(), {})
         self.assertEqual(new["results"], [{"id": "m:iron"}])
 
     def test_drops_removed_alternative(self):
-        recipe = {"type": "m:crushing", "ingredients": [[{"item": "m:gold_sword"}, {"item": "m:iron_sword"}]],
-                  "results": [{"id": "m:iron"}]}
+        recipe = {
+            "type": "m:crushing",
+            "ingredients": [[{"item": "m:gold_sword"}, {"item": "m:iron_sword"}]],
+            "results": [{"id": "m:iron"}],
+        }
         new, _ = rewrite_recipe(recipe, rules(), {})
         self.assertEqual(new["ingredients"], [[{"item": "m:iron_sword"}]])
 
     def test_slots_are_not_alternatives(self):
-        recipe = {"type": "m:shapeless", "ingredients": [{"item": "m:gold_sword"}, {"item": "m:stick"}],
-                  "result": {"id": "m:iron"}}
+        recipe = {
+            "type": "m:shapeless",
+            "ingredients": [{"item": "m:gold_sword"}, {"item": "m:stick"}],
+            "result": {"id": "m:iron"},
+        }
         self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
 
     def test_disables_banned_step_in_sequence(self):
@@ -72,8 +102,11 @@ class RecipeRewriteTest(unittest.TestCase):
         self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
 
     def test_disables_removed_fluid(self):
-        recipe = {"type": "m:filling", "ingredients": [{"item": "m:iron"}, {"fluids": "m:potion", "amount": 25}],
-                  "results": [{"id": "m:iron"}]}
+        recipe = {
+            "type": "m:filling",
+            "ingredients": [{"item": "m:iron"}, {"fluids": "m:potion", "amount": 25}],
+            "results": [{"id": "m:iron"}],
+        }
         self.assertIsNone(rewrite_recipe(recipe, rules(), {})[0])
 
     def test_tag_of_only_removed_items_is_dead(self):
@@ -85,16 +118,29 @@ class RecipeRewriteTest(unittest.TestCase):
         self.assertIsNone(rewrite_recipe(recipe, rules(), {}, "m:disabled")[0])
 
     def test_unknown_substitute_is_rejected(self):
-        with self.assertRaises(Exception):
+        with self.assertRaisesRegex(PackError, "substitute"):
             rules(items={"ban": ["m:slime_ball"], "substitute": {"m:slime_ball": {"item": "m:missing"}}})
 
 
 class LootTest(unittest.TestCase):
     def test_removes_items_enchantments_and_empty_pools(self):
-        table = {"pools": [
-            {"entries": [{"type": "minecraft:item", "name": "m:ender_pearl"}]},
-            {"entries": [{"type": "minecraft:item", "name": "m:iron",
-                          "functions": [{"function": "minecraft:enchant_randomly"}, {"function": "minecraft:set_count"}]}]}]}
+        table = {
+            "pools": [
+                {"entries": [{"type": "minecraft:item", "name": "m:ender_pearl"}]},
+                {
+                    "entries": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "m:iron",
+                            "functions": [
+                                {"function": "minecraft:enchant_randomly"},
+                                {"function": "minecraft:set_count"},
+                            ],
+                        }
+                    ]
+                },
+            ]
+        }
         cleaned = clean_loot(table, rules())
         self.assertEqual(len(cleaned["pools"]), 1)
         self.assertEqual(cleaned["pools"][0]["entries"][0]["functions"], [{"function": "minecraft:set_count"}])
@@ -105,23 +151,20 @@ class LootTest(unittest.TestCase):
 
 class BountyPoolTest(unittest.TestCase):
     def test_drops_removed_items_mobs_and_criteria(self):
-        pool = {"requires": ["m"], "content": {
-            "pearl": {"type": "item", "content": "m:ender_pearl"},
-            "zombie": {"type": "entity", "content": "m:zombie"},
-            "cure": {"type": "criteria", "content": "m:cured_zombie_villager"},
-            "iron": {"type": "item", "content": "m:iron"}}}
+        pool = {
+            "requires": ["m"],
+            "content": {
+                "pearl": {"type": "item", "content": "m:ender_pearl"},
+                "zombie": {"type": "entity", "content": "m:zombie"},
+                "cure": {"type": "criteria", "content": "m:cured_zombie_villager"},
+                "iron": {"type": "item", "content": "m:iron"},
+            },
+        }
         cleaned = clean_bounty_pool(pool, rules())
         self.assertEqual(cleaned, {"requires": ["m"], "content": {"iron": {"type": "item", "content": "m:iron"}}})
 
     def test_untouched_pool_is_not_rewritten(self):
         self.assertIsNone(clean_bounty_pool({"content": {"iron": {"type": "item", "content": "m:iron"}}}, rules()))
-
-
-class WorldFeatureTest(unittest.TestCase):
-    def test_replaces_whole_block_ids_only(self):
-        feature = {"state": {"Name": "minecraft:netherrack"}, "targets": ["minecraft:netherrack_slab", "minecraft:stone"]}
-        self.assertEqual(replace_blocks(feature, {"minecraft:netherrack": "minecraft:granite"}),
-                         {"state": {"Name": "minecraft:granite"}, "targets": ["minecraft:netherrack_slab", "minecraft:stone"]})
 
 
 class GeneratedOutputTest(unittest.TestCase):
@@ -144,11 +187,47 @@ class GeneratedOutputTest(unittest.TestCase):
             named = {value for value in path.read_text().replace('"', " ").split() if ":" in value}
             self.assertFalse(named & self.removed, path)
 
+    def test_generated_templates_hold_no_removed_blocks_or_mobs(self):
+        entities = set(json.loads((ROOT / "pack/kubejs/config/countershaft-realism.json").read_text())["entities"])
+        templates = sorted((ROOT / "pack/generated/data").glob("*/structure/**/*.nbt"))
+        self.assertTrue(templates)
+        for path in templates:
+            names = {name.decode() for name in IDENTIFIER.findall(gzip.decompress(path.read_bytes()))}
+            self.assertFalse(names & (self.removed | entities), path)
+
+    def test_generated_tree_packs_use_no_removed_blocks(self):
+        trees = sorted((ROOT / "pack/generated/trees").rglob("*.json"))
+        self.assertTrue(trees)
+        for path in trees:
+            names = {
+                name if ":" in name else f"minecraft:{name}"
+                for name in re.findall(r'"([a-z0-9_:/.-]+)"', path.read_text())
+            }
+            self.assertFalse(names & self.removed, path)
+
     def test_spawn_guard_matches_rules(self):
         guard = json.loads((ROOT / "pack/kubejs/config/countershaft-realism.json").read_text())
-        modifier = json.loads((ROOT / "pack/generated/data/countershaft/neoforge/biome_modifier/remove_fantasy_spawns.json").read_text())
+        modifier = json.loads(
+            (ROOT / "pack/generated/data/countershaft/neoforge/biome_modifier/remove_fantasy_spawns.json").read_text()
+        )
         self.assertEqual(guard["entities"], modifier["entity_types"])
         self.assertIn("minecraft:creeper", guard["entities"])
+
+
+class TreeCheckTest(unittest.TestCase):
+    def test_loaded_trees_that_can_grow_must_not_use_removed_blocks(self):
+        trees = {
+            "families": {
+                "dt:mirage": {"branch_item": "dt:mirage_branch", "blocks": ["m:stripped_crimson_stem"]},
+                "dt:crimson": {"branch_item": "m:crimson_branch", "blocks": ["m:crimson_stem"]},
+            },
+            "species": {"dt:mirage": {"family": "dt:mirage", "leaves_properties": "dt:null", "seed": None}},
+            "leaves_properties": {},
+        }
+        found = check_trees(
+            trees, SimpleNamespace(items={"m:stripped_crimson_stem", "m:crimson_branch", "m:crimson_stem"})
+        )
+        self.assertEqual(found, {"families dt:mirage": ["m:stripped_crimson_stem"]})
 
 
 if __name__ == "__main__":

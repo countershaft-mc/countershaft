@@ -1,16 +1,16 @@
 {
-  "type": "minecraft:nether_fossil",
   "biomes": [],
+  "spawn_overrides": {},
+  "step": "underground_decoration",
+  "terrain_adaptation": "beard_thin",
   "height": {
-    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": 32
+    },
     "max_inclusive": {
       "below_top": 2
     },
-    "min_inclusive": {
-      "absolute": 32
-    }
+    "type": "minecraft:uniform"
   },
-  "spawn_overrides": {},
-  "step": "underground_decoration",
-  "terrain_adaptation": "beard_thin"
+  "type": "minecraft:nether_fossil"
 }

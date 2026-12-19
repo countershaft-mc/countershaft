@@ -1,8 +1,12 @@
 {
-  "type": "minecraft:jigsaw",
-  "biomes": [],
+  "use_expansion_hack": false,
   "max_distance_from_center": 116,
+  "start_jigsaw_name": "minecraft:city_anchor",
   "size": 7,
+  "start_height": {
+    "absolute": -27
+  },
+  "biomes": [],
   "spawn_overrides": {
     "ambient": {
       "bounding_box": "full",
@@ -37,12 +41,8 @@
       "spawns": []
     }
   },
-  "start_height": {
-    "absolute": -27
-  },
-  "start_jigsaw_name": "minecraft:city_anchor",
-  "start_pool": "minecraft:ancient_city/city_center",
   "step": "underground_decoration",
   "terrain_adaptation": "beard_box",
-  "use_expansion_hack": false
+  "start_pool": "minecraft:ancient_city/city_center",
+  "type": "minecraft:jigsaw"
 }

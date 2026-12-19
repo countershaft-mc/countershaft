@@ -1,15 +1,26 @@
+# The pack definition. The build, installer, dev server and release tooling read their settings from here.
+
+[pack]
 name = "Countershaft"
 slug = "countershaft"
+# Semantic version of the next or current release. See docs/RELEASING.md.
 version = "0.1.0"
-summary = "A Create automation pack for a more realistic Minecraft, with no Nether, End, monsters or magic."
+summary = "Build an industry with Create, from the first water wheel to railways, aircraft and a nuclear reactor, in a world with seasons and wildlife."
+
+[game]
 minecraft = "1.21.1"
 neoforge = "21.1.268"
 java = 21
+# Memory the installer gives the Prism instance.
 memory_mib = 6144
-data_pack_format = 48
-resource_pack_format = 34
 
-[publishing]
-enabled = false
-modrinth_project = ""
-channel = "alpha"
+[release]
+# Modrinth project ID or slug. Releases skip Modrinth while this is empty.
+modrinth_project = "countershaft"
+
+[server]
+# Regular expressions for dev-server log errors that are expected. Each needs a reason.
+known_errors = [
+  # Some mods reference client classes. NeoForge strips them on a dedicated server and logs this.
+  "RuntimeDistCleaner/DISTXFORM",
+]

@@ -1,6 +1,6 @@
 {
-  "type": "minecraft:end_city",
   "biomes": [],
   "spawn_overrides": {},
-  "step": "surface_structures"
+  "step": "surface_structures",
+  "type": "minecraft:end_city"
 }

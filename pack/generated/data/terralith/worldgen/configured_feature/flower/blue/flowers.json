@@ -1,20 +1,16 @@
 {
-  "type": "minecraft:nether_forest_vegetation",
   "config": {
-    "spread_height": 4,
-    "spread_width": 8,
     "state_provider": {
-      "type": "minecraft:weighted_state_provider",
       "entries": [
         {
           "data": {
-            "Name": "minecraft:cornflower"
+            "Name": "minecraft:short_grass"
           },
           "weight": 3
         },
         {
           "data": {
-            "Name": "minecraft:nether_sprouts"
+            "Name": "minecraft:short_grass"
           },
           "weight": 7
         },
@@ -42,7 +38,11 @@
           },
           "weight": 50
         }
-      ]
-    }
-  }
+      ],
+      "type": "minecraft:weighted_state_provider"
+    },
+    "spread_width": 8,
+    "spread_height": 4
+  },
+  "type": "minecraft:nether_forest_vegetation"
 }

@@ -178,6 +178,9 @@
     "tfmg:lithium_ore",
     "create_new_age:thorium_ore",
     "create_new_age:magnetite_block",
-    "terralith:cave/frostfire/frostfire_patch"
+    "terralith:cave/frostfire/frostfire_patch",
+    "minecraft:sculk_patch_deep_dark",
+    "minecraft:sculk_patch_ancient_city",
+    "terralith:cave/frostfire/sculk_patch"
   ]
 }

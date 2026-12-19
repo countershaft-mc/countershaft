@@ -1,8 +1,10 @@
 #!/bin/sh
+# Runs the pack tooling from a checkout. Needs Python 3.11 or newer and nothing else.
 set -eu
-if ! command -v python3 >/dev/null 2>&1 || ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
-    printf '%s\n' 'Countershaft requires Python 3.11 or newer. Install it and run this command again.' >&2
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+python=${PYTHON:-python3}
+if ! "$python" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
+    echo "countershaft: Python 3.11 or newer is required. Set PYTHON to use a different interpreter." >&2
     exit 1
 fi
-COUNTERSHAFT_PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-exec python3 "$COUNTERSHAFT_PROJECT_DIR/tools/pack.py" "$@"
+PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}" exec "$python" -m countershaft "$@"

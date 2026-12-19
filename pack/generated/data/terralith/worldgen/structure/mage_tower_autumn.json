@@ -1,15 +1,15 @@
 {
-  "type": "minecraft:jigsaw",
-  "biomes": [],
+  "liquid_settings": "ignore_waterlogging",
+  "use_expansion_hack": false,
   "max_distance_from_center": 80,
   "size": 1,
-  "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
   "start_height": {
     "absolute": 243
   },
-  "start_pool": "terralith:mage/autumn",
+  "biomes": [],
+  "spawn_overrides": {},
   "step": "fluid_springs",
-  "use_expansion_hack": false,
-  "liquid_settings": "ignore_waterlogging"
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "terralith:mage/autumn",
+  "type": "minecraft:jigsaw"
 }

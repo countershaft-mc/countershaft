@@ -1,86 +1,84 @@
 {
-  "type": "minecraft:random_patch",
   "config": {
+    "tries": 35,
+    "xz_spread": 3,
+    "y_spread": 3,
     "feature": {
       "feature": {
-        "type": "minecraft:ore",
         "config": {
-          "discard_chance_on_air_exposure": 0,
-          "size": 23,
           "targets": [
             {
-              "state": {
-                "Name": "minecraft:snow_block"
-              },
               "target": {
                 "block": "minecraft:podzol",
-                "predicate_type": "minecraft:random_block_match",
-                "probability": 0.4
+                "probability": 0.4,
+                "predicate_type": "minecraft:random_block_match"
+              },
+              "state": {
+                "Name": "minecraft:snow_block"
               }
             },
             {
-              "state": {
-                "Name": "minecraft:snow_block"
-              },
               "target": {
                 "block": "minecraft:granite",
-                "predicate_type": "minecraft:random_block_match",
-                "probability": 0.4
+                "probability": 0.4,
+                "predicate_type": "minecraft:random_block_match"
+              },
+              "state": {
+                "Name": "minecraft:snow_block"
               }
             },
             {
-              "state": {
-                "Name": "minecraft:snow_block"
-              },
               "target": {
                 "block": "minecraft:blackstone",
-                "predicate_type": "minecraft:random_block_match",
-                "probability": 0.5
+                "probability": 0.5,
+                "predicate_type": "minecraft:random_block_match"
+              },
+              "state": {
+                "Name": "minecraft:snow_block"
               }
             },
             {
-              "state": {
-                "Name": "minecraft:snow_block"
-              },
               "target": {
                 "block": "minecraft:deepslate",
-                "predicate_type": "minecraft:random_block_match",
-                "probability": 0.6
+                "probability": 0.6,
+                "predicate_type": "minecraft:random_block_match"
+              },
+              "state": {
+                "Name": "minecraft:snow_block"
               }
             }
-          ]
-        }
+          ],
+          "size": 23,
+          "discard_chance_on_air_exposure": 0.0
+        },
+        "type": "minecraft:ore"
       },
       "placement": [
         {
-          "type": "minecraft:heightmap",
-          "heightmap": "WORLD_SURFACE_WG"
+          "heightmap": "WORLD_SURFACE_WG",
+          "type": "minecraft:heightmap"
         },
         {
-          "type": "minecraft:random_offset",
           "xz_spread": 0,
           "y_spread": {
-            "type": "minecraft:uniform",
             "min_inclusive": -3,
-            "max_inclusive": 0
-          }
+            "max_inclusive": 0,
+            "type": "minecraft:uniform"
+          },
+          "type": "minecraft:random_offset"
         },
         {
-          "type": "minecraft:block_predicate_filter",
           "predicate": {
-            "type": "minecraft:not",
             "predicate": {
-              "type": "minecraft:matching_blocks",
-              "blocks": [
-                "minecraft:air"
-              ]
-            }
-          }
+              "blocks": "minecraft:air",
+              "type": "minecraft:matching_blocks"
+            },
+            "type": "minecraft:not"
+          },
+          "type": "minecraft:block_predicate_filter"
         }
       ]
-    },
-    "tries": 35,
-    "xz_spread": 3,
-    "y_spread": 3
-  }
+    }
+  },
+  "type": "minecraft:random_patch"
 }

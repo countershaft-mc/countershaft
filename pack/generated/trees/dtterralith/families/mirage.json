@@ -1,0 +1,7 @@
+{
+  "common_leaves": "dtterralith:dark_oak_canopy_mirage",
+  "common_species": "dtterralith:mirage",
+  "primitive_log": "minecraft:stripped_dark_oak_log",
+  "generate_stripped_branch": false,
+  "max_branch_radius": 8
+}
