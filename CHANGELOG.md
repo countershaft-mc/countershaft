@@ -4,6 +4,10 @@ All notable changes to Countershaft are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-19
+
+The first build on Modrinth. It has the same content as 0.1.0-alpha.1.
+
 ## [0.1.0-alpha.1] - 2026-12-19
 
 First release: a Create automation pack with 99 mods for Minecraft 1.21.1 and NeoForge.
