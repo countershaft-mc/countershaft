@@ -23,3 +23,6 @@ Thumbs.db
 /.idea/
 /.vscode/
 *.swp
+
+# Personal Claude Code settings
+/.claude/settings.local.json

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Removes author and AI credit trailers from the message, and refuses commits made under another identity.
+set -eu
+. "$(git rev-parse --show-toplevel)/.githooks/identity"
+author=$(git var GIT_AUTHOR_IDENT | sed 's/ [0-9]* [-+][0-9]*$//')
+committer=$(git var GIT_COMMITTER_IDENT | sed 's/ [0-9]* [-+][0-9]*$//')
+for ident in "$author" "$committer"; do
+    if [ "$ident" != "$COUNTERSHAFT_IDENT" ]; then
+        echo "commit-msg: commits here must be made as $COUNTERSHAFT_IDENT, not $ident." >&2
+        echo "Run: git config user.name \"Countershaft\" && git config user.email \"dev@countershaft.invalid\"" >&2
+        exit 1
+    fi
+done
+grep -viE "$COUNTERSHAFT_CREDIT" "$1" > "$1.tmp" || true
+# Drop blank lines left at the end.
+awk 'NF { for (; blank > 0; blank--) print ""; print; next } { blank++ }' "$1.tmp" > "$1"
+rm -f "$1.tmp"

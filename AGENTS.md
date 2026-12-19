@@ -9,4 +9,5 @@
 - Use `./countershaft server` to check data and world generation changes on a dedicated server. Test installer changes against temporary launcher folders before the real launcher.
 - Use the standard library in the tools. Development-only tools go in a `pyproject.toml` dependency group.
 - Use conventional commits, and add a player-facing line to `CHANGELOG.md` under `## [Unreleased]`.
+- Commit as `Countershaft <dev@countershaft.invalid>` only. Never add `Co-Authored-By`, `Signed-off-by` or "Generated with" lines, or any other author or AI credit, to commits, pull requests, releases or files. Never write a contributor's name or email into the repository.
 - Don't add a remote, push, tag, or publish without explicit instructions from the user.

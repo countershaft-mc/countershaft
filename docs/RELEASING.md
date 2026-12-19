@@ -68,11 +68,7 @@ Without the secret, releases still go to GitHub and skip Modrinth.
 
 The `.mrpack` holds only the pack's files and its version. It carries no Git history, author names or emails, and the build fails if a file contains a path from someone's computer or account data. Release builds have no commit hash. GitHub releases are created by the `github-actions` bot, and Modrinth versions are credited to the Modrinth account that owns the token.
 
-Git commits still record their author's name and email, and anyone who can read the repository can see them. To keep your email private, turn on **Keep my email addresses private** in GitHub's email settings and commit with the `noreply` address it gives you:
-
-```sh
-git config user.email "ID+USERNAME@users.noreply.github.com"
-```
+Commits are made under the project's name, `Countershaft <dev@countershaft.invalid>`, and hooks refuse any other identity and strip credit trailers. See [setting up a checkout](DEVELOPMENT.md#set-up-a-checkout).
 
 ## Before the first public release
 

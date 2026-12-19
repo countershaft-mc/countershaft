@@ -4,6 +4,20 @@ You need Python 3.11 or newer. Building and testing the pack use only the standa
 
 Run commands through `./countershaft` on macOS and Linux, or `countershaft.cmd` on Windows. If you use [uv](https://docs.astral.sh/uv/), `uv run countershaft` works too, and `uv run ruff check` runs the linter at the version CI uses.
 
+## Set up a checkout
+
+Commits in this repository are made under the project's name, not a personal one. After cloning, run:
+
+```sh
+git config user.name "Countershaft"
+git config user.email "dev@countershaft.invalid"
+git config core.hooksPath .githooks
+```
+
+The hooks in `.githooks/` enforce this. `commit-msg` refuses commits under any other name or email and removes `Co-Authored-By`, `Signed-off-by` and similar credit lines. `pre-push` refuses to push a commit that slipped past it. `.claude/settings.json` turns off Claude Code's commit and pull request attribution.
+
+Merging a pull request on github.com writes a commit under your GitHub account. Merge locally and push instead, or use **Rebase and merge**, which keeps the original commits.
+
 ## Layout
 
 | Path | What it holds |

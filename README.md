@@ -37,6 +37,10 @@ See [development](docs/DEVELOPMENT.md) to work on the pack, and [releasing](docs
 - [Third-party data](docs/THIRD-PARTY.md)
 - [Changelog](CHANGELOG.md)
 
+## How it's made
+
+Countershaft is made by people. The mod selection, progression, recipes, world design and handbook are our own work. We used AI tools to help write parts of the build and release tooling, and to help track down and resolve conflicts between mods.
+
 ## License
 
 See [LICENSE](LICENSE). Mods keep their own licenses, which the pack lists in `MODS.md`. The pack doesn't include any mod files.

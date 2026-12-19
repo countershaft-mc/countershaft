@@ -1,0 +1,4 @@
+# The only identity allowed on commits in this repository. See docs/DEVELOPMENT.md.
+COUNTERSHAFT_IDENT="Countershaft <dev@countershaft.invalid>"
+# Trailers and lines that credit a person or a tool other than the project.
+COUNTERSHAFT_CREDIT='^(co-authored-by|signed-off-by|claude-session|generated-by):|generated with \[?(claude|codex|copilot|chatgpt)'
