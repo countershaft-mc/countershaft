@@ -4,6 +4,7 @@ from datetime import date
 import json
 import re
 from urllib.error import HTTPError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 import uuid
 
@@ -60,6 +61,24 @@ def version_type(version):
     return "beta" if label in {"beta", "rc"} else "alpha"
 
 
+def _modrinth_get(path, token):
+    request = Request(f"{MODRINTH_API}{path}", headers={"Authorization": token, "User-Agent": USER_AGENT})
+    try:
+        with urlopen(request, timeout=60) as response:
+            return json.load(response)
+    except HTTPError as error:
+        detail = error.read().decode(errors="replace")[:500]
+        raise PackError(f"Modrinth request {path} failed (HTTP {error.code}): {detail}") from error
+
+
+def modrinth_project_id(project, token):
+    """Modrinth's ID for the project. Creating a version needs the ID, but pack.toml may hold the slug.
+
+    The token is sent because a project that hasn't been approved yet is only visible to its members.
+    """
+    return _modrinth_get(f"/project/{quote(project.modrinth_project, safe='')}", token)["id"]
+
+
 def modrinth_upload(project, archive, token, dry_run=False):
     """Upload an archive as a Modrinth version. Modrinth reads the mod list from the .mrpack itself.
 
@@ -89,6 +108,7 @@ def modrinth_upload(project, archive, token, dry_run=False):
         return {"dry_run": True, **metadata}
     if not token:
         raise PackError("Set the MODRINTH_TOKEN environment variable to a token that can create versions.")
+    metadata["project_id"] = modrinth_project_id(project, token)
     boundary = "countershaft-" + uuid.uuid4().hex
     body = (
         (

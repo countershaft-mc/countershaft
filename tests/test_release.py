@@ -1,5 +1,7 @@
 from datetime import date
-from unittest.mock import patch
+import io
+import json
+from unittest.mock import MagicMock, patch
 
 from countershaft import release
 from countershaft.archive import build
@@ -59,6 +61,25 @@ class ReleaseTests(ProjectTestCase):
             result = release.modrinth_upload(self.project, archive, token="", dry_run=True)
         self.assertEqual(result["version_type"], "beta")
         self.assertFalse(result["featured"])
+
+    def test_upload_sends_the_project_id_looked_up_from_the_slug(self):
+        archive = self.root / build(self.project, "1.1.0")["archive"]
+        responses = [{"id": "AbCd1234"}, {"id": "VeRs5678"}]
+        requests = []
+
+        def fake_urlopen(request, timeout):
+            requests.append(request)
+            response = MagicMock()
+            response.__enter__.return_value = io.BytesIO(json.dumps(responses.pop(0)).encode())
+            return response
+
+        with patch.object(release, "urlopen", side_effect=fake_urlopen):
+            result = release.modrinth_upload(self.project, archive, token="secret")
+        lookup, upload = requests
+        self.assertTrue(lookup.full_url.endswith("/project/test-project"))
+        self.assertEqual(lookup.get_header("Authorization"), "secret")
+        self.assertIn(b'"project_id": "AbCd1234"', upload.data)
+        self.assertEqual(result["version_id"], "VeRs5678")
 
     def test_dev_builds_never_go_to_modrinth(self):
         archive = self.root / build(self.project, "1.2.0+dev.abc1234")["archive"]
