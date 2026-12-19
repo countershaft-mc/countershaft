@@ -4,7 +4,7 @@
 name = "Countershaft"
 slug = "countershaft"
 # Semantic version of the next or current release. See docs/RELEASING.md.
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 summary = "Build an industry with Create, from the first water wheel to railways, aircraft and a nuclear reactor, in a world with seasons and wildlife."
 
 [game]
