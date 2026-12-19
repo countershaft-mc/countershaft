@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest a mod, recipe, or change to the pack.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should change, and why it fits a realistic Create pack.
+    validations:
+      required: true

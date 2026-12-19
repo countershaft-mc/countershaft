@@ -1,0 +1,35 @@
+name: Bug report
+description: Something crashes, doesn't work, or looks wrong in the pack.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Pack version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: launcher
+    attributes:
+      label: Launcher
+      options: [Prism Launcher, Modrinth App, Other]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and memory
+      placeholder: Windows 11, 8 GB for the game
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Link `logs/latest.log` and any crash report, uploaded to https://mclo.gs/.
