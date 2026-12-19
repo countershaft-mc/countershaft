@@ -1,6 +1,6 @@
 # Player guide
 
-Countershaft is a Create pack set in a more realistic Minecraft. The Nether, the End, monsters and magic are gone. You make progress by building machines and making better metals.
+Countershaft is a Create pack about building up an industry. You start with a water wheel and a few shafts, and work toward steel mills, railways, aircraft and a nuclear reactor. Villages buy what your factories make, crops follow the seasons, and the wilderness is full of animals. There's one Overworld and no magic, so you get further by building better machines and making better metals.
 
 You get the Countershaft Handbook the first time you join a world. It covers the same things as this page and has a list of milestones to work toward. If you lose it, craft a new one from a book and a block of andesite.
 
@@ -9,11 +9,12 @@ You get the Countershaft Handbook the first time you join a world. It covers the
 - Portals won't light, so the Overworld is the only dimension. Strongholds, fortresses, mansions, ancient cities, trial chambers and ruined portals don't generate.
 - Zombies, skeletons, creepers, spiders and illagers are gone, and there are no raids. Bears, big cats, alligators and snakes from Naturalist will attack you instead.
 - Crops only grow in some seasons. Hover over a seed to see which.
+- Trees grow over time with Dynamic Trees, and their trunks thicken as they age. Cut the trunk and the whole tree falls. Leaves drop seeds instead of saplings. Craft a seed with a dirt bucket to get a sapling.
 - Enchanting and brewing are gone. Tools go from wood and stone to copper, bronze, iron, steel and then diamond-tipped steel. You make diamond tools and armor by putting steel ones on a sequenced assembly line with a deployer holding diamonds.
 - Coal, iron and copper are the only ores that generate normally. Other metals show up as small surface outcrops, and you can drill a steady supply from deposits with a vein finder and a drilling machine.
 - Recipes that used fantasy items use real materials instead. The blaze burner is now a coal burner. Light it by crafting it with coal and flint, and feed it coal coke to superheat it.
 - Each metal exists as a single item, even when several mods add it.
-- TFMG is the only electrical system. Computers don't need power.
+- Electricity comes from TFMG's generators and grid. Computers don't need power.
 - Villagers still trade for emeralds. Bounty boards in villages ask for goods and pay part of the reward in Numismatics coins.
 
 ## Getting started

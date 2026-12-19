@@ -1,9 +1,12 @@
 # Working in this repository
 
-- Read `pack.toml` for pack identity and game versions. Keep version metadata there.
-- Edit source in `pack/`, `assets/`, `docs/`, and `tools/`; never edit generated `dist/` files.
-- Run `python3 -m unittest discover -s tests -v`, `./countershaft build`, and `./countershaft check` before committing.
-- Keep official mod downloads pinned in `mods.lock.json`. Never commit mod JARs, worlds, credentials, logs, caches, or machine-specific Java paths.
-- Preserve the tested DH, C2ME, and NeoForge workarounds unless an actual game run supports changing them.
-- Prefer small standard-library tools. Test installer behavior against temporary launcher folders before touching the real launcher.
-- Use conventional commits. This repository is local and private; do not add a remote, push, or publish without explicit user instructions.
+- `pack.toml` holds the pack's name, version, game versions and release settings. Keep version metadata there.
+- Edit `pack/`, `assets/`, `docs/`, `src/` and `tests/`. Never edit `dist/` or `.cache/`, and regenerate `pack/generated/` with `./countershaft realism` instead of editing it.
+- See `docs/DEVELOPMENT.md` for the layout and commands, and `docs/RELEASING.md` for versions and releases.
+- Before committing, run `python3 -m unittest`, `./countershaft build`, `./countershaft check`, `uv run ruff check` and `uv run ruff format --check`.
+- Keep mod downloads pinned in `mods.lock.json`. Never commit mod JARs, worlds, credentials, logs, caches, or paths from a particular machine. Pass a local Java with `--java` instead of writing it into a file.
+- Keep the tested Distant Horizons, C2ME and NeoForge workarounds unless a game run shows a change works.
+- Use `./countershaft server` to check data and world generation changes on a dedicated server. Test installer changes against temporary launcher folders before the real launcher.
+- Use the standard library in the tools. Development-only tools go in a `pyproject.toml` dependency group.
+- Use conventional commits, and add a player-facing line to `CHANGELOG.md` under `## [Unreleased]`.
+- Don't add a remote, push, tag, or publish without explicit instructions from the user.

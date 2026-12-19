@@ -2,54 +2,41 @@
 
 ![Countershaft](assets/brand/lockup.png)
 
-Countershaft is a Create automation pack for Minecraft 1.21.1 and NeoForge. It removes the Nether, the End, monsters and magic. Metals come from drilled deposits, tools improve as you make better alloys, and TFMG provides the only electrical grid.
+Countershaft is a Create pack for Minecraft 1.21.1 about building up an industry. You start with a water wheel and a few shafts, and work toward steel mills, railways, aircraft and a nuclear reactor. Villages buy the goods your factories make, crops follow the seasons, forests grow and spread, and the wilderness is full of animals, from deer and bears to alligators.
 
-The [player guide](docs/PLAYER-GUIDE.md) explains what's different and how to get started. The same information is in the handbook you get in game.
+It all happens in one large Overworld with no magic, so the way forward is to build better machines and make better metals. The [player guide](docs/PLAYER-GUIDE.md) covers how to get started, and the handbook you get in game has the same information and a set of milestones.
 
-## Build and install locally
+## Install
 
-Requires Python 3.11 or newer and an existing [Prism Launcher](https://prismlauncher.org/) installation. The local installer supports macOS and Linux. Java 21 runs the game; Prism can manage Java for you.
+Download the `.mrpack` from the latest release on GitHub or Modrinth and import it in [Prism Launcher](https://prismlauncher.org/) (**Add Instance**, then **Import**), the Modrinth App, or any launcher that reads Modrinth packs. The launcher downloads the mods from Modrinth.
 
-Close Minecraft and Prism, then run these commands from this repository:
+The pack needs Java 21 and at least 6 GB of memory for the game. In Prism, set this under **Edit**, **Settings**, **Java**.
+
+New versions can change world generation, so back up your worlds before you update.
+
+## Build from source
+
+You need Python 3.11 or newer. On macOS or Linux, with Prism closed:
 
 ```sh
 ./countershaft install
 ```
 
-This builds the pack, checks or downloads its exact mods, and creates or updates the **Countershaft** instance in Prism. The installer sets a 6 GiB memory limit and uses a bundled Java 21 runtime when available.
+This builds the pack, downloads its mods, and creates or updates a **Countershaft** instance in Prism. Your worlds, controls and changed settings are kept. To only build the `.mrpack`, run `./countershaft build`. On Windows, run `countershaft.cmd build` and import the file from `dist/`.
 
-The installer sets the exact mod list and Countershaft resources. If a pack preset hasn't changed since the last install, your own settings for it stay. If it has changed, the new preset replaces your file, and the old one goes to Prism's `backups/countershaft/` folder. Saves, screenshots, maps, other resource packs and your controls are left alone. New pack versions can change world generation, so old worlds may not carry over.
+See [development](docs/DEVELOPMENT.md) to work on the pack, and [releasing](docs/RELEASING.md) to publish a version.
 
-To restore the complete settings preset, use `./countershaft install --reset-config`.
+## Docs
 
-For a different launcher location or reusable mod downloads:
+- [Player guide](docs/PLAYER-GUIDE.md)
+- [Pack notes](docs/PACK-NOTES.md): what the pack changes and why
+- [Development](docs/DEVELOPMENT.md)
+- [Releasing](docs/RELEASING.md)
+- [Contributing](CONTRIBUTING.md)
+- [Brand](docs/BRAND.md)
+- [Third-party data](docs/THIRD-PARTY.md)
+- [Changelog](CHANGELOG.md)
 
-```sh
-./countershaft install --prism-dir "/path/to/PrismLauncher"
-./countershaft install --reuse-mods "/path/to/existing/minecraft/mods"
-```
+## License
 
-The installer detects standard and Flatpak Prism locations on Linux. If both exist, select one with `--prism-dir`.
-
-## Build an importable pack
-
-```sh
-./countershaft build
-./countershaft check
-```
-
-The build runs offline with Python's standard library. Find the `.mrpack`, SHA512 checksum, mod credits, and build report in `dist/`. Import the `.mrpack` through **Add Instance → Import** in Prism. This is also the installation method for Windows. Set the imported instance's memory limit to 6144 MiB.
-
-The archive contains the settings, handbook, data changes and branding. It links to the official mod downloads instead of including the JARs. Worlds, accounts, logs, caches and local Java paths are left out.
-
-## Work on the pack
-
-```sh
-python3 -m unittest discover -s tests -v
-```
-
-`pack.toml` defines the pack identity, game versions, and release settings. `mods.lock.json` pins each mod. `pack/` contains the game configuration and data. See [maintenance](docs/MAINTAINING.md), [pack notes](docs/PACK-NOTES.md), and the [brand sources](docs/BRAND.md).
-
-The [verification record](docs/verification.json) records the tested source commit, archive checksum, installation checks, and live fresh-world/restart results. Detailed game logs and screenshots stay local in the ignored `verification/` folder.
-
-GitHub Actions can test and build the archive after the repository is hosted. The release workflow defaults to an artifact build. Publication requires explicit configuration and a manual run; it is disabled in this repository. Nothing needs to be published to use the local installer.
+See [LICENSE](LICENSE). Mods keep their own licenses, which the pack lists in `MODS.md`. The pack doesn't include any mod files.
