@@ -81,13 +81,12 @@ def wordmark(color, text="COUNTERSHAFT"):
     )
 
 
-def panorama_face(seed, size=1024, tiles=8):
+def stone(seed, width, height, step):
     # Square stone tiles with aligned seams, so the six faces read as one quiet tiled room.
     rng = random.Random(seed)
-    step = size / tiles
-    body = [f'<rect width="{size}" height="{size}" fill="#0e1013"/>']
-    for row in range(tiles):
-        for column in range(tiles):
+    body = [f'<rect width="{width}" height="{height}" fill="#0e1013"/>']
+    for row in range(math.ceil(height / step)):
+        for column in range(math.ceil(width / step)):
             x, y = column * step + 3, row * step + 3
             side = step - 6
             shade = 0x1D + rng.randint(-4, 4)
@@ -103,7 +102,70 @@ def panorama_face(seed, size=1024, tiles=8):
                 # Sparse flecks keep large flat tiles from looking like a UI grid.
                 fx, fy = x + rng.uniform(10, side - 10), y + rng.uniform(10, side - 10)
                 body.append(f'<rect x="{fx:.0f}" y="{fy:.0f}" width="4" height="4" fill="#000000" fill-opacity=".22"/>')
-    return svg("".join(body), size, size)
+    return "".join(body)
+
+
+def panorama_face(seed, size=1024, tiles=8):
+    return svg(stone(seed, size, size, size / tiles), size, size)
+
+
+def caption(color, text, cap_height, x, y):
+    """Text in the brand face, drawn as paths, with its cap line at y."""
+    letters, width = wordmark(color, text)
+    scale = cap_height / 112
+    return f'<g transform="translate({x} {y}) scale({scale:.4f})">{letters}</g>', width * scale
+
+
+def shade(width, height, start=0.92, end=0.25):
+    return (
+        '<defs><linearGradient id="shade"><stop offset="0" stop-color="#191c20" '
+        f'stop-opacity="{start}"/><stop offset="1" stop-color="#191c20" stop-opacity="{end}"/>'
+        f'</linearGradient></defs><rect width="{width}" height="{height}" fill="url(#shade)"/>'
+    )
+
+
+MODRINTH_SECTIONS = {
+    "industry": "THE INDUSTRY",
+    "world": "THE WORLD",
+    "removed": "WHAT'S GONE",
+    "start": "GETTING STARTED",
+    "install": "INSTALL",
+}
+
+
+def modrinth():
+    """The Modrinth page banner and section headers, in assets/modrinth/."""
+    folder = ROOT / "assets/modrinth"
+    folder.mkdir(parents=True, exist_ok=True)
+    width, height = 1600, 500
+    tile = f'<rect width="256" height="256" rx="48" fill="{INK}"/>'
+    letters, _ = wordmark(PAPER)
+    tagline, _ = caption(AMBER, "FROM THE FIRST WATER WHEEL TO A NUCLEAR REACTOR", 31, 420, 300)
+    details, _ = caption(PAPER, "A CREATE INDUSTRY PACK  /  MINECRAFT 1.21.1  /  NEOFORGE", 22, 422, 362)
+    banner = (
+        stone(7, width, height, 125)
+        + shade(width, height)
+        + f'<g transform="translate(110 122)">{tile}{belt()}</g>'
+        + f'<g transform="translate(420 120)">{letters}</g>'
+        + tagline
+        + f'<g opacity=".75">{details}</g>'
+        + f'<rect x="422" y="404" width="120" height="6" fill="{AMBER}"/>'
+    )
+    outputs = {"banner": svg(banner, width, height)}
+    for name, title in MODRINTH_SECTIONS.items():
+        text, _ = caption(PAPER, title, 50, 76, 45)
+        outputs[f"section-{name}"] = svg(
+            stone(len(name), width, 140, 70)
+            + shade(width, 140, 0.9, 0.55)
+            + f'<rect x="40" y="35" width="8" height="70" fill="{AMBER}"/>'
+            + text,
+            width,
+            140,
+        )
+    for name, content in outputs.items():
+        (folder / f"{name}.svg").write_text(content)
+        subprocess.run(["rsvg-convert", str(folder / f"{name}.svg"), "-o", str(folder / f"{name}.png")], check=True)
+    return sorted(outputs)
 
 
 def panorama():
@@ -175,4 +237,5 @@ def export(panorama_only=False):
     )
     for name in ["title", "edition"]:
         subprocess.run(["rsvg-convert", str(BRAND / f"{name}.svg"), "-o", str(BRAND / f"{name}.png")], check=True)
+    modrinth()
     return {"exported": "all"}
