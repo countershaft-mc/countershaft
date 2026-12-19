@@ -1,6 +1,18 @@
 * text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
 *.png binary
+*.jpg binary
+*.ogg binary
+*.nbt binary
 *.ttf binary
+*.otf binary
+
+# Upstream files are kept byte for byte, so don't flag their whitespace.
 pack/config/** -whitespace
 licenses/** -whitespace
 assets/brand/font/OFL.txt -whitespace
+
+# Written by `countershaft realism`. Collapse them in diffs.
+pack/generated/** linguist-generated

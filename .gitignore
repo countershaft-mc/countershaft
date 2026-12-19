@@ -1,11 +1,25 @@
-/.cache/
+# Build output and downloaded files (mods, the NeoForge server, scratch data)
 /dist/
-/.audit/
-/verification/
+/.cache/
+
+# Python
 __pycache__/
 *.py[cod]
-.DS_Store
-.env
-.env.*
+/.venv/
+/.ruff_cache/
+/build/
+*.egg-info/
+
+# Never commit mods, packs, logs or secrets
 *.jar
 *.mrpack
+*.log
+.env
+.env.*
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
+*.swp
