@@ -18,7 +18,7 @@ The SVGs and PNGs are checked in, so building the pack doesn't need any graphics
 
 The title texture holds both lines of text. Minecraft 1.21.1 only shows the top 44 of its 64 texture rows, so everything fits in the top 176 pixels of the 1024×256 image. A blank edition texture hides the game's own subtitle. Check the title in game after changing it.
 
-The same command draws the Modrinth banner and section headers in `assets/modrinth/`. See its [README](../assets/modrinth/README.md) for where each one goes.
+The same command draws the Modrinth gallery banner in `assets/modrinth/`. See its [README](../assets/modrinth/README.md) for where each one goes.
 
 The title screen background is six images of dark stone tiles. Each tile has a slightly different shade so the wall looks like stone instead of a flat grid. To redraw them, run `./countershaft brand --panorama`, which only needs `rsvg-convert`.
 

@@ -33,7 +33,7 @@ Merging a pull request on github.com writes a commit under your GitHub account. 
 | `pack/realism.toml` | What the realism generator removes and replaces |
 | `pack/options.txt` | Default game options |
 | `assets/brand/` | Logo, icons, title screen and their sources |
-| `assets/modrinth/` | The Modrinth page: description, banner, section headers and listing settings |
+| `assets/modrinth/` | The Modrinth page: description, gallery banner and listing settings |
 | `docs/` | Player guide, pack notes, and these docs. The player guide ships in the pack |
 | `licenses/` | Licenses for third-party data in `pack/` |
 | `src/countershaft/` | The command-line tools |

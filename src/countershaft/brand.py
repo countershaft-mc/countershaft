@@ -124,17 +124,8 @@ def shade(width, height, start=0.92, end=0.25):
     )
 
 
-MODRINTH_SECTIONS = {
-    "industry": "THE INDUSTRY",
-    "world": "THE WORLD",
-    "removed": "WHAT'S GONE",
-    "start": "GETTING STARTED",
-    "install": "INSTALL",
-}
-
-
 def modrinth():
-    """The Modrinth page banner and section headers, in assets/modrinth/."""
+    """The Modrinth gallery banner, in assets/modrinth/."""
     folder = ROOT / "assets/modrinth"
     folder.mkdir(parents=True, exist_ok=True)
     width, height = 1600, 500
@@ -151,21 +142,8 @@ def modrinth():
         + f'<g opacity=".75">{details}</g>'
         + f'<rect x="422" y="404" width="120" height="6" fill="{AMBER}"/>'
     )
-    outputs = {"banner": svg(banner, width, height)}
-    for name, title in MODRINTH_SECTIONS.items():
-        text, _ = caption(PAPER, title, 50, 76, 45)
-        outputs[f"section-{name}"] = svg(
-            stone(len(name), width, 140, 70)
-            + shade(width, 140, 0.9, 0.55)
-            + f'<rect x="40" y="35" width="8" height="70" fill="{AMBER}"/>'
-            + text,
-            width,
-            140,
-        )
-    for name, content in outputs.items():
-        (folder / f"{name}.svg").write_text(content)
-        subprocess.run(["rsvg-convert", str(folder / f"{name}.svg"), "-o", str(folder / f"{name}.png")], check=True)
-    return sorted(outputs)
+    (folder / "banner.svg").write_text(svg(banner, width, height))
+    subprocess.run(["rsvg-convert", str(folder / "banner.svg"), "-o", str(folder / "banner.png")], check=True)
 
 
 def panorama():

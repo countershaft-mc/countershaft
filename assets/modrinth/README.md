@@ -4,19 +4,18 @@ What goes on the [Modrinth project page](https://modrinth.com/modpack/8FB4Zln1).
 
 | File | Where it goes |
 | --- | --- |
-| `description.md` | **Description** tab. Paste it as is |
-| `banner.png` | Top of the description, and a good first gallery image |
-| `section-*.png` | Section headers in the description |
-| `../brand/icon-512.png` | Project **icon** |
+| `description.md` | The **Description** tab. Paste it as is |
+| `banner.png` | The featured **gallery** image |
+| `../brand/icon-512.png` | The project **icon** |
 
-The images are drawn by `uv run --group brand ./countershaft brand`, from `src/countershaft/brand.py`. The description links them from this repository on GitHub, which only works while the repository is public. If it goes private, upload each image with the description editor's image button and swap in the new links.
+`uv run --group brand ./countershaft brand` draws the banner, from `src/countershaft/brand.py`.
 
 ## Settings
 
 | Field | Value |
 | --- | --- |
 | Name | Countershaft |
-| Summary | Build an industry with Create, from the first water wheel to steel mills, railways, aircraft and a nuclear reactor. One Overworld, no magic, with seasons, growing forests and wildlife. |
+| Summary | A Create modpack about building an industry. Start with a water wheel, then make steel, lay railways, build aircraft and run a nuclear reactor, in a world with seasons, growing forests and wildlife. |
 | Categories | Technology (primary), Quests, Challenging |
 | Client side | Required |
 | Server side | Unsupported, until there's a server pack |
