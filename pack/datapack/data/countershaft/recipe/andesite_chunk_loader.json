@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create_power_loader:empty_andesite_chunk_loader"
+    },
+    {
+      "item": "create:transmitter"
+    }
+  ],
+  "result": {
+    "id": "create_power_loader:andesite_chunk_loader",
+    "count": 1
+  }
+}
