@@ -2,13 +2,13 @@
 
 Countershaft is a Create pack about building up an industry. You start with a water wheel and a few shafts, and work toward steel mills, railways, aircraft and a nuclear reactor. Villages buy what your factories make, crops follow the seasons, and the wilderness is full of animals. There's one Overworld and no magic, so you get further by building better machines and making better metals.
 
-You get the Countershaft Handbook the first time you join a world. It covers the same things as this page and has a list of milestones to work toward. If you lose it, craft a new one from a book and a block of andesite.
+You get the Countershaft Handbook the first time you join a world. It covers the same things as this page in more detail, with a roadmap of what to build next, and you can search it. Your milestones are in the Countershaft tab of the advancements screen. If you lose the handbook, craft a new one from a book and a block of andesite.
 
 ## What's different
 
 - Portals won't light, so the Overworld is the only dimension. Strongholds, fortresses, mansions, ancient cities, trial chambers and ruined portals don't generate.
 - Zombies, skeletons, creepers, spiders and illagers are gone, and there are no raids. Bears, big cats, alligators and snakes from Naturalist will attack you instead.
-- Crops only grow in some seasons. Hover over a seed to see which.
+- Crops grow at full speed only in some seasons, and slowly in the rest. Hover over a seed to see which.
 - Trees grow over time with Dynamic Trees, and their trunks thicken as they age. Cut the trunk and the whole tree falls. Leaves drop seeds instead of saplings. Craft a seed with a dirt bucket to get a sapling.
 - Enchanting and brewing are gone. Tools go from wood and stone to copper, bronze, iron, steel and then diamond-tipped steel. You make diamond tools and armor by putting steel ones on a sequenced assembly line with a deployer holding diamonds.
 - Coal, iron and copper are the only ores that generate normally. Other metals show up as small surface outcrops, and you can drill a steady supply from deposits with a vein finder and a drilling machine.

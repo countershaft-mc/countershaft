@@ -26,10 +26,9 @@ Merging a pull request on github.com writes a commit under your GitHub account. 
 | `mods.lock.json` | Every mod, pinned to its Modrinth file and hashes. Written by `countershaft lock` |
 | `pack/config/` | Mod settings, copied into the instance's `config/` |
 | `pack/kubejs/` | KubeJS scripts and the spawn guard's entity list |
-| `pack/datapack/` | Hand-written data: milestones, handbook recipe, ore outcrops, fixes for other mods |
+| `pack/datapack/` | Hand-written data: milestones, the handbook's recipe and welcome gift, ore outcrops, fixes for other mods |
 | `pack/generated/` | Written by `countershaft realism`: `data/` joins the data pack, and `trees/` is a Dynamic Trees tree pack for the game folder. Don't edit it by hand |
-| `pack/resourcepack/` | Textures, models, names and the handbook pages |
-| `pack/patchouli_books/` | The handbook's `book.json` |
+| `pack/resourcepack/` | Textures, models, names and the handbook. See [edit the handbook](#edit-the-handbook) |
 | `pack/realism.toml` | What the realism generator removes and replaces |
 | `pack/options.txt` | Default game options |
 | `assets/brand/` | Logo, icons, title screen and their sources |
@@ -99,6 +98,22 @@ The command fails if the server doesn't start, crashes, or logs an error. Errors
 
 The dedicated server checks data, recipes and world generation. It can't check rendering, resource packs, the handbook's look or client mods, so look at those in game.
 
+## Edit the handbook
+
+The handbook is a [GuideME](https://guideme.appliedenergistics.org/) guide with the ID `countershaft:handbook`. `pack/resourcepack/assets/countershaft/guideme_guides/handbook.json` defines it, and its pages are the Markdown files in `pack/resourcepack/assets/countershaft/guides/countershaft/handbook/`. Each page starts with front matter that gives its sidebar title, its parent page and position, and the items whose tooltip hotkey opens it. GuideME's [authoring docs](https://guideme.appliedenergistics.org/authoring/) list the tags a page can use, such as `<ItemLink>`, `<Recipe>` and `<KeyBind>`.
+
+Write what's different in this pack and what to build next. Leave recipes to JEI and how a Create machine works to Ponder. Check a fact against the pack's data or the mod's JAR before you write it.
+
+To see edits as you save them, add this Java argument to a test instance in Prism, with the path to your checkout:
+
+```text
+-Dguideme.countershaft.handbook.sources=/path/to/countershaft/pack/resourcepack/assets/countershaft/guides/countershaft/handbook
+```
+
+Add `-Dguideme.showOnStartup=countershaft:handbook` to open the handbook when the game starts. Keep both arguments out of the repository.
+
+The build rejects a page without front matter, a sidebar title or a heading, a link or parent to a missing page, an unknown tag, two pages that claim the same item, and a milestone missing from `roadmap.md`. `countershaft realism` also reports item IDs and recipe IDs in the pages that don't exist or were removed.
+
 ## Change the mods
 
 Test the new mod list in a separate Prism instance first. Then lock it:
@@ -141,6 +156,7 @@ Install the build into a test instance and:
 2. Check Ponder, a few recipes in JEI, and the coal burner's model and name.
 3. Build a small powered machine, and cut down a tree with a mechanical saw.
 4. Save, quit, and reopen the world. You should have one handbook, and the milestones should show progress.
-5. Look through `logs/latest.log` for new errors.
+5. Open the handbook. Check that every page in the sidebar opens without errors, search finds a word, and holding the guide key over andesite alloy opens its page.
+6. Look through `logs/latest.log` for new errors.
 
 Then delete the test instance.

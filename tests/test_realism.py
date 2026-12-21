@@ -1,11 +1,13 @@
 import gzip
 import json
+from pathlib import Path
 import re
+import tempfile
 from types import SimpleNamespace
 import unittest
 
 from countershaft.project import ROOT, PackError
-from countershaft.realism import Rules, check_trees, clean_bounty_pool, clean_loot, rewrite_recipe
+from countershaft.realism import Rules, check_hand_data, check_trees, clean_bounty_pool, clean_loot, rewrite_recipe
 
 IDENTIFIER = re.compile(rb"[a-z0-9_.-]+:[a-z0-9_/.-]+")
 
@@ -187,6 +189,13 @@ class GeneratedOutputTest(unittest.TestCase):
             named = {value for value in path.read_text().replace('"', " ").split() if ":" in value}
             self.assertFalse(named & self.removed, path)
 
+    def test_handbook_names_no_removed_items(self):
+        pages = sorted((ROOT / "pack/resourcepack/assets").glob("*/guides/**/*.md"))
+        self.assertTrue(pages)
+        for path in pages:
+            named = set(re.findall(r"[a-z0-9_.-]+:[a-z0-9_./-]+", path.read_text()))
+            self.assertFalse(named & self.removed, path)
+
     def test_generated_templates_hold_no_removed_blocks_or_mobs(self):
         entities = set(json.loads((ROOT / "pack/kubejs/config/countershaft-realism.json").read_text())["entities"])
         templates = sorted((ROOT / "pack/generated/data").glob("*/structure/**/*.nbt"))
@@ -232,3 +241,25 @@ class TreeCheckTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HandDataCheckTest(unittest.TestCase):
+    def test_reports_unknown_and_removed_items_and_recipes_in_the_handbook(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            recipe = root / "pack/datapack/data/countershaft/recipe/handbook.json"
+            recipe.parent.mkdir(parents=True)
+            recipe.write_text(json.dumps({"result": {"id": "minecraft:stone"}}))
+            page = root / "pack/resourcepack/assets/countershaft/guides/countershaft/handbook/index.md"
+            page.parent.mkdir(parents=True)
+            page.write_text(
+                "---\nnavigation:\n  icon: minecraft:stone\nitem_ids:\n  - minecraft:gone\n---\n\n"
+                '<ItemLink id="minecraft:stone" /> <ItemImage id="minecraft:blaze_rod" />\n'
+                '<Recipe id="countershaft:handbook" /> <Recipe id="minecraft:missing" />\n'
+            )
+            dump = {"items": ["minecraft:stone", "minecraft:blaze_rod"], "item_tags": {}, "recipes": {}}
+            problems = check_hand_data(root, dump, {"minecraft:blaze_rod"})
+        self.assertCountEqual(
+            [problem.split(": ", 1)[1] for problem in problems],
+            ["unknown item minecraft:gone", "removed item minecraft:blaze_rod", "unknown recipe minecraft:missing"],
+        )

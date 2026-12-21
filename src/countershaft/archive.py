@@ -2,7 +2,8 @@
 
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import posixpath
 import re
 import tomllib
 import zipfile
@@ -91,7 +92,6 @@ def make_payload(project, version=None):
     files = {"modrinth.index.json": json_bytes(make_index(project, version or project.version))}
     add_tree(files, root / "pack/config", "overrides/config")
     add_tree(files, root / "pack/kubejs", "overrides/kubejs")
-    add_tree(files, root / "pack/patchouli_books", "overrides/patchouli_books")
     add_tree(files, root / "pack/datapack", data)
     add_generated(files, root, data)
     add_tree(files, root / "licenses", f"{data}/licenses")
@@ -114,43 +114,77 @@ def make_payload(project, version=None):
     return files
 
 
+# The MDX tags GuideME 21.1 understands. A misspelled tag would show as an error on the page.
+GUIDE_TAGS = {
+    "BlockImage", "Color", "Column", "CommandLink", "ItemGrid", "ItemIcon", "ItemImage", "ItemLink",
+    "KeyBind", "Recipe", "RecipeFor", "RecipesFor", "Row", "SubPages",
+}  # fmt: skip
+
+
+def guide_front_matter(text, path):
+    """Read the small YAML subset the handbook uses: top-level keys, one level of keys, and lists."""
+    if not text.startswith("---\n") or "\n---\n" not in text[3:]:
+        raise PackError(f"Handbook page {path} needs front matter between --- lines.")
+    header, body = text[4:].split("\n---\n", 1)
+    data, key = {}, None
+    for line in header.splitlines():
+        if not line.strip():
+            continue
+        if not line.startswith(" "):
+            key, _, value = (part.strip() for part in line.partition(":"))
+            data[key] = value or None
+        elif key is None:
+            raise PackError(f"Handbook page {path} has front matter that can't be read.")
+        elif line.strip().startswith("- "):
+            data[key] = data[key] if isinstance(data[key], list) else []
+            data[key].append(line.strip()[2:].strip())
+        else:
+            name, _, value = (part.strip() for part in line.partition(":"))
+            data[key] = data[key] if isinstance(data[key], dict) else {}
+            data[key][name] = value
+    return data, body
+
+
 def check_handbook(files, namespace, data, resource):
-    """Reject a handbook whose categories, links or milestones don't resolve, or milestones with rewards."""
-    book_path = f"overrides/patchouli_books/{namespace}/book.json"
-    if book_path not in files:
-        raise PackError(f"The handbook needs pack/patchouli_books/{namespace}/book.json.")
-    content = f"{resource}/assets/patchouli/patchouli_books/{namespace}/en_us/"
+    """Reject a handbook whose pages, links, tags or milestones don't resolve, or milestones with rewards."""
+    definition = f"{resource}/assets/{namespace}/guideme_guides/handbook.json"
+    if definition not in files:
+        raise PackError(f"The handbook needs pack/resourcepack/assets/{namespace}/guideme_guides/handbook.json.")
+    json.loads(files[definition])
+    folder = f"{resource}/assets/{namespace}/guides/{namespace}/handbook/"
+    pages = {name[len(folder) :]: files[name].decode() for name in files if name.startswith(folder)}
+    if "index.md" not in pages or "roadmap.md" not in pages:
+        raise PackError("The handbook needs an index.md and a roadmap.md page.")
+    owners = {}
+    for path, text in pages.items():
+        if not path.endswith(".md") or path != path.lower():
+            raise PackError(f"Handbook pages must be lowercase .md files: {path}")
+        front, body = guide_front_matter(text, path)
+        navigation = front.get("navigation")
+        if not isinstance(navigation, dict) or not navigation.get("title"):
+            raise PackError(f"Handbook page {path} needs a navigation title.")
+        if navigation.get("parent") and navigation["parent"] not in pages:
+            raise PackError(f"Handbook page {path} has a missing parent: {navigation['parent']}")
+        if not body.lstrip().startswith("# "):
+            raise PackError(f"Handbook page {path} must start with a # heading.")
+        for item in front.get("item_ids") or []:
+            if item in owners:
+                raise PackError(f"Handbook pages {owners[item]} and {path} both claim {item}.")
+            owners[item] = path
+        for tag in re.findall(r"<([A-Z][A-Za-z]*)", body):
+            if tag not in GUIDE_TAGS:
+                raise PackError(f"Handbook page {path} uses an unknown tag: <{tag}>")
+        for target in re.findall(r"\]\(([^)\s]+)\)", body):
+            if re.match(r"https?://", target):
+                continue
+            linked = posixpath.normpath(str(PurePosixPath(path).parent / target.split("#")[0]))
+            if linked not in pages:
+                raise PackError(f"Handbook page {path} links to a missing page: {target}")
     advancements = {}
     for name in files:
         match = re.fullmatch(rf"{re.escape(data)}/data/([^/]+)/advancement/(.+)\.json", name)
         if match:
             advancements[f"{match[1]}:{match[2]}"] = json.loads(files[name])
-    categories = {
-        "patchouli:" + name[len(content + "categories/") : -5]
-        for name in files
-        if name.startswith(content + "categories/")
-    }
-    entries = {
-        name[len(content + "entries/") : -5]: json.loads(files[name])
-        for name in files
-        if name.startswith(content + "entries/")
-    }
-    if not entries:
-        raise PackError("The handbook has no entries.")
-    texts = [("book.json", json.loads(files[book_path]).get("landing_text", ""))]
-    for path, entry in entries.items():
-        if entry.get("category") not in categories:
-            raise PackError(f"Handbook entry {path} names a missing category.")
-        if not entry.get("pages"):
-            raise PackError(f"Handbook entry {path} has no pages.")
-        for page in entry["pages"]:
-            texts.append((path, page.get("text", "")))
-            if page.get("trigger") and page["trigger"] not in advancements:
-                raise PackError(f"Handbook entry {path} tracks a missing milestone: {page['trigger']}")
-    for path, text in texts:
-        for link in re.findall(r"\$\(l:([^)#]+)", text):
-            if link not in entries:
-                raise PackError(f"Handbook text in {path} links to a missing entry: {link}")
     for identifier, advancement in advancements.items():
         if not identifier.startswith(f"{namespace}:milestones/"):
             continue
@@ -158,6 +192,9 @@ def check_handbook(files, namespace, data, resource):
             raise PackError(f"Milestones must not give rewards: {identifier}")
         if advancement.get("parent") and advancement["parent"] not in advancements:
             raise PackError(f"Milestone {identifier} has a missing parent.")
+        title = advancement.get("display", {}).get("title")
+        if advancement.get("parent") and f"| {title} |" not in pages["roadmap.md"]:
+            raise PackError(f"The handbook roadmap doesn't list the milestone {identifier}.")
 
 
 def validate_payload(files):

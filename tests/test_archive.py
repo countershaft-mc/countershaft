@@ -58,29 +58,29 @@ class BuildTests(ProjectTestCase):
             check(self.project)
 
     def test_broken_handbook_fails_the_build(self):
-        entry = self.root / BOOK / "entries/basics/broken.json"
+        page = self.root / BOOK / "broken.md"
+        header = "---\nnavigation:\n  title: Broken\n---\n\n"
         cases = [
-            (
-                {
-                    "category": "patchouli:basics",
-                    "pages": [{"type": "patchouli:text", "text": "$(l:basics/nowhere)x$()"}],
-                },
-                "missing entry",
-            ),
-            (
-                {
-                    "category": "patchouli:basics",
-                    "pages": [{"type": "patchouli:quest", "trigger": "countershaft:none"}],
-                },
-                "missing milestone",
-            ),
-            ({"category": "patchouli:nowhere", "pages": [{"type": "patchouli:text"}]}, "missing category"),
-            ({"category": "patchouli:basics", "pages": []}, "no pages"),
+            (header + "# Broken\n\nSee [nowhere](nowhere.md).\n", "missing page"),
+            (header + '# Broken\n\n<ItemLnk id="minecraft:stone" />\n', "unknown tag"),
+            (header + "No heading.\n", "# heading"),
+            ("# Broken\n", "front matter"),
+            ("---\nnavigation:\n  parent: index.md\n---\n\n# Broken\n", "navigation title"),
+            ("---\nnavigation:\n  title: Broken\n  parent: gone.md\n---\n\n# Broken\n", "missing parent"),
+            ("---\nnavigation:\n  title: Broken\nitem_ids:\n  - minecraft:stone\n---\n\n# Broken\n", "both claim"),
         ]
         for content, message in cases:
-            entry.write_text(json.dumps({"name": "Broken", "icon": "minecraft:stone", **content}))
+            page.write_text(content)
             with self.subTest(message=message), self.assertRaisesRegex(PackError, message):
                 make_payload(self.project)
+        page.unlink()
+        make_payload(self.project)
+
+    def test_every_milestone_is_on_the_roadmap(self):
+        milestone = self.root / "pack/datapack/data/countershaft/advancement/milestones/second.json"
+        milestone.write_text(json.dumps({"parent": "countershaft:milestones/root", "display": {"title": "Second"}}))
+        with self.assertRaisesRegex(PackError, "roadmap doesn't list"):
+            make_payload(self.project)
 
     def test_milestones_cannot_give_rewards(self):
         milestone = self.root / "pack/datapack/data/countershaft/advancement/milestones/paid.json"
@@ -121,10 +121,12 @@ class RealPackTests(ProjectTestCase):
     def test_the_real_pack_builds_and_keeps_its_handbook(self):
         files = make_payload(load_project())
         prefix = f"{DATA}/data/countershaft/"
-        self.assertIn('patchouli:book="patchouli:countershaft"', files[prefix + "function/welcome.mcfunction"].decode())
+        guide = 'guideme:guide[guideme:guide_id="countershaft:handbook"]'
+        self.assertIn(guide, files[prefix + "function/give_handbook.mcfunction"].decode())
         recipe = json.loads(files[prefix + "recipe/handbook.json"])
-        self.assertEqual(recipe["result"]["components"], {"patchouli:book": "patchouli:countershaft"})
-        self.assertTrue(json.loads(files["overrides/patchouli_books/countershaft/book.json"])["use_resource_pack"])
+        self.assertEqual(recipe["result"]["components"], {"guideme:guide_id": "countershaft:handbook"})
+        self.assertIn(f"{RESOURCES}/assets/countershaft/guideme_guides/handbook.json", files)
+        self.assertFalse(any("patchouli" in name for name in files))
         self.assertGreater(sum("/advancement/milestones/" in name for name in files), 5)
         options = files["overrides/options.txt"].decode()
         self.assertIn('"mod_resources","file/Countershaft"]', options)

@@ -4,7 +4,7 @@
 
 Countershaft is a Create pack for Minecraft 1.21.1 about building up an industry. You start with a water wheel and a few shafts, and work toward steel mills, railways, aircraft and a nuclear reactor. Villages buy the goods your factories make, crops follow the seasons, forests grow and spread, and the wilderness is full of animals, from deer and bears to alligators.
 
-It all happens in one large Overworld with no magic, so the way forward is to build better machines and make better metals. The [player guide](docs/PLAYER-GUIDE.md) covers how to get started, and the handbook you get in game has the same information and a set of milestones.
+It all happens in one large Overworld with no magic, so the way forward is to build better machines and make better metals. The [player guide](docs/PLAYER-GUIDE.md) covers how to get started, and the handbook you get in game covers it in more detail, with a roadmap of milestones.
 
 ## Install
 

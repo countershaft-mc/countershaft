@@ -1,0 +1,14 @@
+{
+  "item_settings": {
+    "display_name": {
+      "type": "translatable",
+      "translate": "item.countershaft.handbook"
+    },
+    "tooltip_lines": [
+      {
+        "translate": "item.countershaft.handbook.tooltip",
+        "color": "gray"
+      }
+    ]
+  }
+}

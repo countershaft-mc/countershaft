@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "join": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "function": "countershaft:give_handbook",
+    "recipes": [
+      "countershaft:handbook"
+    ]
+  }
+}

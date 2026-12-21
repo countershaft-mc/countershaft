@@ -12,7 +12,9 @@ Countershaft has only the Overworld and no magic. It removes Nether and End cont
 
 TFMG, Create Ironworks, Create New Age and Create Big Cannons add to Create. Almost Unified merges the metals they share, so each metal is one item. It prefers Create's version, then TFMG's, then Ironworks'.
 
-TFMG's grid is the only electrical system. New Age stays for its reactor and its heat pipes, which can heat Create boilers. Its own electrical items are removed. ComputerCraft needs no power.
+TFMG's grid is the only electrical system. New Age stays for its reactor and its heat pipes, which can heat Create boilers. Its own electrical items are removed. ComputerCraft needs no power. A generator needs a magnet, and the polarizer that makes magnets needs power, so the first magnet comes from TFMG's lightning mechanic: lightning that strikes a dropped magnetic alloy ingot turns it into magnets. The handbook explains this.
+
+Create Power Loader's chunk loaders are finished by crafting the empty loader with a transmitter, because capturing a ghast is impossible here. The resource pack rewrites the loader's Ponder text to match.
 
 Coal, iron and copper are the only ores that generate normally. Tin, zinc, gold, lead, nickel, lithium, thorium and sulfur come from rare surface outcrops and from Create Ore Excavation deposits.
 

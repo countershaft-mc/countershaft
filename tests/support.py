@@ -44,7 +44,7 @@ modrinth_project = "test-project"
 [server]
 known_errors = ["Harmless/KNOWN"]
 """
-BOOK = "pack/resourcepack/assets/patchouli/patchouli_books/countershaft/en_us"
+BOOK = "pack/resourcepack/assets/countershaft/guides/countershaft/handbook"
 FILES = {
     "pack.toml": PACK_TOML,
     "mods.lock.json": json.dumps({"format": 1, "mods": [MOD]}),
@@ -59,20 +59,14 @@ FILES = {
     "pack/generated/data/countershaft/tags/item/example.json": json.dumps({"values": []}),
     "pack/generated/trees/countershaft/families/example.json": json.dumps({"primitive_log": "oak_log"}),
     "pack/resourcepack/pack.mcmeta": json.dumps({"pack": {"pack_format": 34, "description": "resources"}}),
-    "pack/patchouli_books/countershaft/book.json": json.dumps(
-        {"name": "Handbook", "landing_text": "Start at $(l:basics/welcome)Welcome$()."}
+    "pack/datapack/data/countershaft/advancement/milestones/first.json": json.dumps(
+        {"parent": "countershaft:milestones/root", "display": {"title": "First"}, "criteria": {}}
     ),
-    f"{BOOK}/categories/basics.json": json.dumps(
-        {"name": "Basics", "description": "Basics.", "icon": "minecraft:stone"}
-    ),
-    f"{BOOK}/entries/basics/welcome.json": json.dumps(
-        {
-            "name": "Welcome",
-            "icon": "minecraft:stone",
-            "category": "patchouli:basics",
-            "pages": [{"type": "patchouli:quest", "trigger": "countershaft:milestones/root", "text": "Hi."}],
-        }
-    ),
+    "pack/resourcepack/assets/countershaft/guideme_guides/handbook.json": json.dumps({"item_settings": {}}),
+    f"{BOOK}/index.md": "---\nnavigation:\n  title: Start\n---\n\n# Start\n\nSee the [roadmap](roadmap.md).\n",
+    f"{BOOK}/roadmap.md": "---\nnavigation:\n  title: Roadmap\n  parent: index.md\n"
+    "item_ids:\n  - minecraft:stone\n---\n\n"
+    '# Roadmap\n\n| Milestone | Goal |\n| --- | --- |\n| First | <ItemLink id="minecraft:stone" /> |\n',
     "licenses/example-LICENSE.txt": "License text.\n",
     "docs/THIRD-PARTY.md": "# Third-party data\n",
     "docs/PLAYER-GUIDE.md": "# Player guide\n",

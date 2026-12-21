@@ -12,13 +12,13 @@ Several of the mods add the same metals. The pack merges them, so each metal is 
 
 Steam 'n' Rails, Create Aeronautics and ComputerCraft are there when you want to move goods by train, fly, or control your factory with code.
 
-You get the Countershaft Handbook the first time you join. It explains how the pack works and tracks a list of milestones for each stage.
+You get the Countershaft Handbook the first time you join. It explains how the pack works and has a roadmap of what to build next, and the advancements screen tracks your milestones.
 
 ## The world
 
 Terralith and Tectonic shape the terrain, and Distant Horizons draws it all the way to the horizon. Every tree grows with Dynamic Trees. Trunks thicken as they age, forests spread on their own, and a mechanical saw brings down a whole tree at once.
 
-Crops grow only in certain seasons. Hover over a seed to see which ones. Deer, bears, big cats, alligators and snakes live in the wild, and some of them will attack you.
+Crops grow at full speed only in certain seasons, and slowly in the rest. Hover over a seed to see which ones. Deer, bears, big cats, alligators and snakes live in the wild, and some of them will attack you.
 
 Villagers have names and trade for emeralds. Bounty boards in villages ask for goods, including the ones your factories make, and pay in coins.
 

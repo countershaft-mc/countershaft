@@ -369,22 +369,6 @@
       "dependencies": []
     },
     {
-      "filename": "Patchouli-1.21.1-93-NEOFORGE.jar",
-      "size": 646777,
-      "sha1": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140",
-      "sha512": "0b5c172db9a6eeecb5ca44b359a83548c3a60be7ff313959acdfc1e5b8039736c18e57e947d435b52d06da31159d2d02ea36e5742668dbc826308a4c99e4039f",
-      "project_id": "nU0bVIaL",
-      "slug": "patchouli",
-      "title": "Patchouli",
-      "version_id": "BIogJv2D",
-      "version_number": "1.21.1-93-neoforge",
-      "download": "https://cdn.modrinth.com/data/nU0bVIaL/versions/BIogJv2D/Patchouli-1.21.1-93-NEOFORGE.jar",
-      "client_side": "required",
-      "server_side": "required",
-      "license": "CC-BY-NC-SA-3.0",
-      "dependencies": []
-    },
-    {
       "filename": "Searchables-neoforge-1.21.1-1.0.2.jar",
       "size": 77326,
       "sha1": "5b8a0b43a474c066371b2e16f9bfb88622552a74",
@@ -1391,6 +1375,22 @@
       "client_side": "required",
       "server_side": "optional",
       "license": "MIT",
+      "dependencies": []
+    },
+    {
+      "filename": "guideme-21.1.22.jar",
+      "size": 9332340,
+      "sha1": "eb2f531c91566a0f119b4b3a3acd927b48b6b27e",
+      "sha512": "2a7b29143c1bef18375f221c337c6e744d04b79bc3cc10cadac46b7d6bb217ad78c51a3c33cd802b221cc7b38ff04a3f7064bd63d292e53bf9f3e09047eeda24",
+      "project_id": "Ck4E7v7R",
+      "slug": "guideme",
+      "title": "GuideME",
+      "version_id": "QeYKsstN",
+      "version_number": "21.1.22",
+      "download": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/QeYKsstN/guideme-21.1.22.jar",
+      "client_side": "required",
+      "server_side": "required",
+      "license": "LicenseRef-Multiple-OSS-Licenses",
       "dependencies": []
     },
     {

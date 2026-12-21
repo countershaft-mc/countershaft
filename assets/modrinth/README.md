@@ -36,4 +36,4 @@ Screenshots sell a modpack more than anything else. Take them in game with the p
 7. **Forest.** Dynamic Trees woodland in autumn, or a mechanical saw felling a tree.
 8. **Wildlife.** A bear or deer in a seasonal landscape.
 9. **Village trade.** A bounty board and named villagers.
-10. **Handbook.** The handbook open on the milestones page.
+10. **Handbook.** The handbook open on the roadmap page.

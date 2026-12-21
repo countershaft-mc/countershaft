@@ -698,6 +698,23 @@ def check_hand_data(root, dump, banned):
                 problems.append(f"{path.relative_to(root)}: removed item {value}")
             elif value not in items and not value.startswith("countershaft:") and "/" not in value:
                 problems.append(f"{path.relative_to(root)}: unknown item {value}")
+    # The handbook's item IDs and recipes, which GuideME would otherwise show as errors in game.
+    recipes = set(dump["recipes"])
+    for path in (root / "pack/datapack/data").glob("*/recipe/**/*.json"):
+        namespace, _, *rest = path.relative_to(root / "pack/datapack/data").with_suffix("").parts
+        recipes.add(f"{namespace}:{'/'.join(rest)}")
+    for path in sorted((root / "pack/resourcepack/assets").glob("*/guides/**/*.md")):
+        text = path.read_text()
+        names = re.findall(r'<(?:ItemLink|ItemImage|ItemIcon|BlockImage)\b[^>]*\bid="([^"]+)"', text)
+        names += re.findall(r"^\s+(?:icon:|-)\s*([a-z0-9_.-]+:[a-z0-9_./-]+)\s*$", text, re.MULTILINE)
+        for value in names:
+            if value in banned:
+                problems.append(f"{path.relative_to(root)}: removed item {value}")
+            elif value not in items:
+                problems.append(f"{path.relative_to(root)}: unknown item {value}")
+        for value in re.findall(r'<Recipe\b[^>]*\bid="([^"]+)"', text):
+            if value not in recipes:
+                problems.append(f"{path.relative_to(root)}: unknown recipe {value}")
     return problems
 
 

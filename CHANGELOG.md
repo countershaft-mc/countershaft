@@ -4,6 +4,20 @@ All notable changes to Countershaft are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- A recipe to finish chunk loaders. Craft an empty chunk loader with a transmitter, since there are no ghasts to capture.
+
+### Changed
+
+- The handbook explains how to get the first magnet for a generator from lightning, since the polarizer needs electricity to run.
+- The Countershaft Handbook is rewritten as a searchable guide with a sidebar, a roadmap of what to build next, and pages on seasons, wildlife, outcrops, deposits, alloys, steel, electricity, nuclear power, trains and aircraft. Hold the guide key over an item to open its page.
+- Existing worlds get the new handbook on the next join.
+
+### Removed
+
+- Patchouli. The guidebooks that Dynamic Trees, Storage Drawers and Advanced Peripherals added with it are gone too.
+
 ## [0.1.0-alpha.2] - 2026-12-19
 
 The first build on Modrinth. It has the same content as 0.1.0-alpha.1.
